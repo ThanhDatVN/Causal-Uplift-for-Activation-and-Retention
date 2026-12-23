@@ -54,7 +54,14 @@ def score_snapshot(frozen: Path, decision: Path, source: Path, output: Path) -> 
                 else bundle["models"]["treated_logistic"].predict_proba(x)[:, 1] - p0
             )
     else:
-        scores = predict_scores(bundle, frame[list(FEATURES)])[rule["family"]]
+        if rule["family"] in {"s_catboost", "t_catboost"}:
+            scores = predict_scores(bundle, frame[list(FEATURES)])[rule["family"]]
+        else:
+            from .criteo_expanded import predict_scores as expanded_scores
+
+            scores = expanded_scores(bundle, frame[list(FEATURES)], families=(rule["family"],))[
+                rule["family"]
+            ]
     contact = decisions(scores, rule["threshold"])
     if contact.mean() > 0.2:
         raise ValueError("frozen rule exceeds the 20% cohort contact cap; recalibration required")

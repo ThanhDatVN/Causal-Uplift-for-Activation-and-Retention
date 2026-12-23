@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import time
+import urllib.request
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -14,6 +16,18 @@ def main() -> None:
     parser.add_argument("--channel", default=None)
     parser.add_argument("--output", type=Path, default=Path("reports/v4/browser_smoke/console.png"))
     args = parser.parse_args()
+    deadline = time.monotonic() + 30
+    while True:
+        try:
+            with urllib.request.urlopen(args.base_url, timeout=1) as response:
+                if response.status == 200:
+                    break
+        except (OSError, TimeoutError):
+            if time.monotonic() >= deadline:
+                raise RuntimeError(
+                    "Research console did not become ready within 30 seconds"
+                ) from None
+            time.sleep(0.25)
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True, channel=args.channel)
         page = browser.new_page(viewport={"width": 1440, "height": 1000})

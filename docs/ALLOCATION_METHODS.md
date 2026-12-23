@@ -1,56 +1,58 @@
-# Phân bổ theo giá trị và hai trần ngân sách
+# Value allocation under two budget limits
 
-`value_allocation.py` nhận ước lượng chênh lệch xác suất của **kết quả mong muốn** khi liên hệ so với không liên hệ. Người dùng cung cấp giá trị của kết quả, chi phí liên hệ và eligibility theo từng khách hàng. Công cụ hỗ trợ một hành động liên hệ cho mỗi ID.
+**English** | [Tiếng Việt](vi/ALLOCATION_METHODS.md)
 
-## Giá trị và điều kiện
+`value_allocation.py` accepts estimated differences in the probability of a **desirable outcome** under contact versus no contact. Users supply each customer's outcome value, contact cost, and eligibility. The tool supports one contact action per identifier.
 
-Với ước lượng tác động `tau_i`, giá trị kết quả `v_i` và chi phí `c_i`, net ước lượng là `tau_i × v_i − c_i`. Chọn `x_i` bằng 0 hoặc 1 để tối đa tổng net, thỏa đồng thời:
+## Objective and constraints
 
-- Tổng `c_i × x_i` không vượt `budget_minor`.
-- Tổng `x_i` không vượt `max_contacts`.
-- Chỉ chọn hàng eligible và net ước lượng dương.
+For effect estimate `tau_i`, outcome value `v_i`, and cost `c_i`, estimated net value is `tau_i × v_i − c_i`. Choose binary `x_i` to maximize total estimated net value subject to:
 
-Tiền dùng số nguyên theo cùng một đơn vị nhỏ nhất do người dùng chọn. Ví dụ dùng cents thì 5.000 nghĩa là 50 đơn vị tiền. Giá trị kết quả nên phản ánh phần đóng góp kinh tế phù hợp với campaign. Không trộn đơn vị giữa các hàng.
+- Total `c_i × x_i` does not exceed `budget_minor`.
+- Total `x_i` does not exceed `max_contacts`.
+- Selected rows are eligible and have positive estimated net value.
 
-[SciPy/HiGHS MILP](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html) giải bài toán với biến nhị phân, giới hạn thời gian mặc định 5 giây và relative gap yêu cầu bằng 0. Đầu vào được sắp theo ID trước khi giải để kết quả không phụ thuộc thứ tự CSV. Sau khi giải, kiểm tra lại chi phí nguyên, số lượt, eligibility và dấu của net. Một incumbent hết thời gian được ghi `feasible_time_limit` cùng gap; không được gọi là tối ưu. Không có incumbent thì trả kế hoạch trống với trạng thái riêng.
+Money uses integers in the same user-chosen minor unit. With cents, 5,000 means 50 currency units. Outcome values should reflect the campaign's relevant economic contribution. Do not mix units across rows.
 
-Đây là phân bổ batch theo các ước lượng đầu vào. Net xuất ra là giá trị ước lượng theo model hoặc scenario ghi trong `effect_source`. Hiệu quả campaign cần được đo riêng. Khoảng Clopper–Pearson của [quy tắc cá nhân cố định](FROZEN_POLICY_PROTOCOL.md) không tự chuyển thành khoảng tin cậy cho bộ tối ưu batch này.
+[SciPy/HiGHS MILP](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html) solves the binary problem with a default five-second time limit and requested relative gap zero. Inputs are sorted by ID before solving to remove CSV row-order dependence. Integer spending, contact count, eligibility, and net-value sign are checked afterward. A time-limited incumbent is marked `feasible_time_limit` with its gap, rather than optimal. Without an incumbent, the tool returns an empty plan with a separate status.
+
+This is batch allocation from supplied estimates. Exported net value depends on the model or scenario identified by `effect_source`; campaign effectiveness needs separate measurement. The Clopper–Pearson intervals for [fixed individual rules](FROZEN_POLICY_PROTOCOL.md) do not automatically become confidence intervals for this batch optimizer.
 
 ## CSV
 
-| Cột | Ý nghĩa |
+| Column | Meaning |
 |---|---|
-| `unit_id` | ID duy nhất, giữ số 0 ở đầu |
-| `incremental_probability` | `P(kết quả mong muốn khi liên hệ) − P(khi không liên hệ)`, trong [−1, 1] |
-| `outcome_value_minor` | Giá trị mỗi kết quả, số nguyên không âm |
-| `contact_cost_minor` | Chi phí mỗi liên hệ, số nguyên không âm |
+| `unit_id` | Unique identifier; leading zeros are preserved |
+| `incremental_probability` | `P(desirable outcome with contact) − P(without contact)`, within [−1, 1] |
+| `outcome_value_minor` | Nonnegative integer value per outcome |
+| `contact_cost_minor` | Nonnegative integer cost per contact |
 | `eligible` | 0/1 |
 
-Điểm churn hoặc `outcome_ranking` không phải `incremental_probability`. Nguồn effect phải được ghi rõ bằng `--effect-source`.
+A churn score or `outcome_ranking` is not an `incremental_probability`. Declare the effect source using `--effect-source`.
 
 ```powershell
 python -m telco_churn.value_allocation --input examples/value_allocation.csv --output runs/value-plan.csv --budget-minor 5000 --max-contacts 3 --effect-source illustrative_scenario
 ```
 
-Output gồm kế hoạch CSV và `.metadata.json`: chi phí đã dùng/còn lại, net ước lượng, trạng thái/gap, phiên bản solver, nguồn effect và digest của input/output/source. CSV hỗ trợ tối đa 5.000 hàng; API tối đa 1.000 hàng mỗi yêu cầu.
+Outputs include plan CSV and `.metadata.json`: spent/unspent budget, estimated net value, status/gap, solver version, effect source, and input/output/source digests. CSV input supports up to 5,000 rows; the API accepts up to 1,000 per request.
 
 ## API
 
-Với API ở cổng 8000:
+With the API running on port 8000:
 
 ```powershell
 $body = Get-Content examples/value_allocation_request.json -Raw
 Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/v2/uplift/allocate -ContentType application/json -Body $body
 ```
 
-Endpoint nhận cùng dữ liệu và hai trần; `eligible` trong JSON là Boolean. Chức năng phân bổ này hoạt động độc lập với model churn IBM. Schema tương tác nằm ở `/docs`.
+The endpoint accepts the same records and two limits; JSON `eligible` is Boolean. Allocation works independently of the IBM churn model. Interactive schemas are available at `/docs`.
 
-## Ví dụ và kiểm chứng
+## Example and verification
 
-[Ví dụ minh họa](../examples/value_allocation.csv) có ba khách hàng với net ước lượng 5.000, 8.000 và 9.000; chi phí 1.000, 2.000 và 3.000; ngân sách 5.000. Xếp theo tỷ lệ net/chi phí chọn hai người đầu, đạt 13.000. Bộ giải chọn **0002 và 0003**, dùng đúng **5.000**, net ước lượng **17.000**. Đây là fixture minh họa tối ưu hóa, không phải kết quả campaign thực.
+The [illustrative input](../examples/value_allocation.csv) has three customers with estimated net values 5,000, 8,000, and 9,000; costs 1,000, 2,000, and 3,000; and budget 5,000. Ranking by net/cost selects the first two for 13,000. The solver selects **0002 and 0003**, spends exactly **5,000**, and achieves estimated net **17,000**. This is an optimization fixture, not a measured campaign result.
 
-Kiểm thử đối chiếu với phép duyệt độc lập mọi tập con trên các cohort nhỏ, kiểm tra eligibility, budget, trường hợp hết thời gian, ID và API. Source: [core](../src/telco_churn/value_allocation.py), [tests](../tests/test_value_allocation.py).
+Tests compare against independent exhaustive subset enumeration on small cohorts and check eligibility, budgets, time-limit behavior, identifiers, and API validation. See the [core](../src/telco_churn/value_allocation.py) and [tests](../tests/test_value_allocation.py).
 
-## Thí nghiệm hai mức giá lịch sử
+## Historical two-price experiment
 
-`exact_allocator_study.py` giữ benchmark tổng hợp R4: 30 worlds, 50 batch/world, 20 hàng/batch, trần 20%, hai mức giá 20/120 cents và trần 200 cents. Solver theo số lượng ở từng mức giá chỉ áp dụng cho cấu hình đó. Báo cáo lịch sử giữ nguyên [kết quả R4](../reports/v4/exact_allocator_study/RESULT.json); các lần chạy mới dùng tài liệu phương pháp này làm reference công khai và ghi hash mới trong manifest.
+`exact_allocator_study.py` retains the synthetic R4 benchmark: 30 worlds, 50 batches/world, 20 rows/batch, 20% contact cap, two costs of 20/120 cents, and a 200-cent monetary cap. Its count-based solver applies to that configuration. The historical [R4 result](../reports/v4/exact_allocator_study/RESULT.json) remains unchanged; new runs use this public methods document as their reference and record its current hash in the manifest.

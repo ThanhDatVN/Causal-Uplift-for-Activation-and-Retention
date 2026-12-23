@@ -20,7 +20,7 @@ def _path_parts(node: ast.AST) -> list[str]:
 
 
 def main() -> int:
-    paths = [ROOT / "README.md"]
+    paths = sorted(ROOT.glob("README*.md"))
     for directory in ("docs", "reports", "kaggle", "artifacts", "examples"):
         paths.extend(sorted((ROOT / directory).rglob("*.md")))
     errors = []

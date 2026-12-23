@@ -1,78 +1,80 @@
-# Kết quả thực nghiệm
+# Experimental results
 
-## Criteo: chính sách cố định có chi phí
+**English** | [Tiếng Việt](vi/RESULTS.md)
 
-Trên 2.098.237 hàng train và 838.977 hàng validation, so sánh control-Logistic, T-Logistic, DR-Ridge và S/T-CatBoost qua ba seed. Chọn family và ngưỡng trên validation, công bố [selection](../reports/criteo_cost_aware/SELECTION.json), rồi mới đánh giá 3.142.412 hàng confirmation tách theo nhóm đặc trưng.
+## Criteo: fixed policies with contact costs
 
-Ở `c/m=0,001`, T-Logistic chọn 157.570 lượt liên hệ (5,01%), net **+0,898/1.000** so với không liên hệ; khoảng đồng thời 95% **[+0,649; +1,148]**. Baseline control-Logistic tự tối ưu ngưỡng chọn 314.442 lượt (10,01%), net **+0,901/1.000**. Chênh lệch challenger–baseline là **−0,003/1.000**, khoảng **[−0,129; +0,122]**. Quyết định giữ **`NO_PROMOTION`**.
+The initial study compared control-Logistic, T-Logistic, DR-Ridge, and S/T-CatBoost across three seeds, using 2,098,237 training rows and 838,977 validation rows. Model family and threshold were selected on validation; the [selection](../reports/criteo_cost_aware/SELECTION.json) was published before evaluating 3,142,412 feature-group-isolated confirmation rows.
 
-Giảm gần một nửa số lượt liên hệ với giá trị quan sát gần bằng nhau là một đánh đổi vận hành, chưa phải bằng chứng noninferiority hay ưu thế thống kê. S/T-CatBoost không đạt điều kiện thay thế đã định trước. Xem [toàn bộ recipe, đồ thị chi phí và lịch sử thực thi](../reports/criteo_cost_aware/REPORT.md). Dữ liệu được subsample không đồng nhất cho riêng tư; diễn giải causal có điều kiện trên các giả định của bản benchmark được phát hành.
+At `c/m=0.001`, T-Logistic selected 157,570 contacts (5.01%) with net **+0.898/1,000** versus no contact and simultaneous 95% interval **[+0.649, +1.148]**. The separately threshold-optimized control-Logistic reference selected 314,442 contacts (10.01%), with net **+0.901/1,000**. The challenger-reference difference was **−0.003/1,000**, interval **[−0.129, +0.122]**. The recorded decision is **`NO_PROMOTION`**.
 
-![Hai đối chiếu confirmation Criteo](../reports/criteo_cost_aware/primary_contrasts.png)
+Nearly halving contacts with similar observed value is an operational trade-off, not evidence of noninferiority or statistical superiority. S/T-CatBoost did not satisfy the declared replacement criteria. See [all recipes, cost curves, and execution history](../reports/criteo_cost_aware/REPORT.md). The released data uses nonuniform privacy subsampling; causal interpretation is conditional on its benchmark assumptions.
 
-Đợt [mở rộng](../reports/criteo_expanded/REPORT.md) tăng train lên **5.257.767** hàng, validation **2.021.994**, bổ sung cây sâu và R/X-learner. Dành **3.557.419** hàng confirmation mới từ các nhóm chưa dùng; cách ly toàn bộ confirmation đầu. Validation chọn S-CatBoost depth 6/400; các cấu hình sâu, R/X không được thay thế sau khi nhìn confirmation.
+![Two primary Criteo confirmation contrasts](../reports/criteo_cost_aware/primary_contrasts.png)
 
-Trên cohort mới, S-CatBoost đạt net **+1,018/1.000**, reference **+0,991/1.000**. Chênh lệch **+0,027**, khoảng đồng thời 95% **[−0,046; +0,100]** không đạt điều kiện thay thế. Quyết định tiếp tục là **`NO_PROMOTION`**. Đây là so sánh trong từng cohort; giá trị tuyệt đối giữa hai đợt không phải learning curve vì confirmation khác nhau. Tất cả chín recipe và 324 ô chi phí được giữ trong báo cáo.
+The [expanded study](../reports/criteo_expanded/REPORT.md) increased training to **5,257,767** rows and validation to **2,021,994**, adding deeper trees and R/X-learners. It reserved **3,557,419 fresh confirmation rows** from previously unused groups and quarantined the entire original confirmation cohort. Validation selected S-CatBoost depth 6/400; deeper models and R/X-learners could not replace it after confirmation was observed.
 
-## IBM: dự báo rủi ro
+On the fresh cohort, S-CatBoost achieved net **+1.018/1,000** versus the reference's **+0.991/1,000**. The difference, **+0.027**, had simultaneous 95% interval **[−0.046, +0.100]** and did not meet replacement criteria. The decision remains **`NO_PROMOTION`**. Contrasts are within each cohort; absolute values across the two studies are not a learning curve. All nine recipes and 324 descriptive cost cells remain in the report.
 
-Kết quả trên cùng frozen test 1.409 hàng:
+## IBM: risk prediction
 
-| Mô hình | AP | ROC-AUC | Brier | AP repeated CV, mean ± SD |
+Results on the same frozen 1,409-row test set:
+
+| Model | AP | ROC-AUC | Brier | Repeated-CV AP, mean ± SD |
 |---|---:|---:|---:|---:|
-| Prior baseline | 0,2654 | 0,5000 | 0,1950 | 0,2654 ± 0,0001 |
-| Logistic L2 | 0,6396 | 0,8499 | 0,1345 | 0,6592 ± 0,0243 |
-| HistGradientBoosting | 0,6646 | 0,8547 | 0,1328 | 0,6659 ± 0,0302 |
-| CatBoost | 0,6766 | 0,8557 | 0,1315 | 0,6680 ± 0,0269 |
+| Prior baseline | 0.2654 | 0.5000 | 0.1950 | 0.2654 ± 0.0001 |
+| Logistic L2 | 0.6396 | 0.8499 | 0.1345 | 0.6592 ± 0.0243 |
+| HistGradientBoosting | 0.6646 | 0.8547 | 0.1328 | 0.6659 ± 0.0302 |
+| CatBoost | 0.6766 | 0.8557 | 0.1315 | 0.6680 ± 0.0269 |
 
-Nguồn: [bảng benchmark](../reports/benchmark/benchmark_table.csv). Logistic được giữ theo ngưỡng thay thế development 0,010 AP. Test score của CatBoost không được dùng để đổi quyết định sau khi nhìn test.
+Source: [benchmark table](../reports/benchmark/benchmark_table.csv). Logistic is retained under the 0.010 development-AP replacement threshold. CatBoost's test score does not change the decision after test inspection.
 
-Ở diagnostic top 10%, 141 khách hàng chứa 101/374 nhãn churn: precision 71,63%, recall 27,01%, lift 2,70. Diagnostic dùng `ceil`; planner dùng hard cap `floor`, tương ứng 140 người ở cohort 1.409. Xem [budget metrics](../reports/benchmark/budget_metrics.csv). Các số liệu đo khả năng xếp hạng nhãn churn trong sample.
+In the top-10% diagnostic, 141 customers contain 101/374 churn labels: precision 71.63%, recall 27.01%, lift 2.70. The diagnostic uses `ceil`; the Planner enforces `floor`, yielding 140 contacts for 1,409 customers. See [budget metrics](../reports/benchmark/budget_metrics.csv). These metrics describe churn-label ranking in the sample.
 
-![Calibration của benchmark IBM](../reports/benchmark/figures/calibration_curve.png)
+![IBM benchmark calibration](../reports/benchmark/figures/calibration_curve.png)
 
-## Orange: quyết định chính sách
+## Orange: policy decision
 
-Chính sách `risk_logistic` và tỷ lệ liên hệ 30% được chọn trên development OOF, rồi đánh giá holdout. Uplift DR trong nhóm được chọn là **+0,03331**, CI 95% **[−0,01507; +0,08269]**. Nhóm control được chọn có 15 churn events, dưới ngưỡng hỗ trợ 20. Quyết định được lưu là **`no_launch`**.
+The `risk_logistic` policy and 30% contact fraction were selected using development OOF predictions, then evaluated on holdout. DR uplift among selected customers was **+0.03331**, 95% CI **[−0.01507, +0.08269]**. Selected controls contained 15 churn events, below the support threshold of 20. The stored decision is **`no_launch`**.
 
-[Audit phân bổ](../reports/v4/assignment_audit.json) cho OOF treatment AUC khoảng 0,6355 và permutation p khoảng 0,0099 dưới pooled-IID null. Vì thiếu campaign ID để khôi phục thiết kế, các ước lượng causal giữ diễn giải có điều kiện. Xem [quyết định](../reports/uplift/locked_policy_decision.json) và [data card](ORANGE_UPLIFT_DATA_CARD.md).
+The [assignment audit](../reports/v4/assignment_audit.json) reports OOF treatment AUC around 0.6355 and permutation p around 0.0099 under a pooled-IID null. Campaign identifiers are unavailable to reconstruct the design, so causal interpretations remain conditional. See the [decision](../reports/uplift/locked_policy_decision.json) and [data card](ORANGE_UPLIFT_DATA_CARD.md).
 
-## Hillstrom và Lenta: so sánh learner
+## Hillstrom and Lenta: learner comparison
 
-Nested comparison chọn M03/M05/M07 trên inner folds rồi đánh giá với M01 trên outer fold chưa dùng để fit:
+Nested comparison selects among M03/M05/M07 on inner folds and compares the selection with M01 on outer folds excluded from fitting:
 
-| Nhánh development | Recipe chọn theo outer fold | Chênh lệch mean, conversion/1.000 | Khoảng giữa fold |
+| Development branch | Recipe by outer fold | Mean difference, conversions/1,000 | Fold range |
 |---|---|---:|---:|
-| Hillstrom Mens | M07, M03, M05 | −1,373 | −2,743 đến +0,379 |
-| Hillstrom Womens | M03, M03, M03 | +0,681 | −0,155 đến +1,103 |
-| Lenta SMS, 60.000 hàng | M07, M07, M03 | +1,389 | −0,195 đến +2,969 |
+| Hillstrom Mens | M07, M03, M05 | −1.373 | −2.743 to +0.379 |
+| Hillstrom Womens | M03, M03, M03 | +0.681 | −0.155 to +1.103 |
+| Lenta SMS, 60,000 rows | M07, M07, M03 | +1.389 | −0.195 to +2.969 |
 
-Nguồn: [learner report](../reports/v4/learner_comparison/LEARNER_REPORT.md), [lần tái lập](../reports/v4/learner_reproduction_20261002/REPRODUCTION_REPORT.md). Khoảng là min/max ba fold, không phải population CI. Lenta dùng propensity giả định. Việc chọn learner cần xét giá trị chính sách và độ ổn định trên từng chiến dịch; số sự kiện không giải thích hết khác biệt giữa các nhánh.
+Sources: [learner report](../reports/v4/learner_comparison/LEARNER_REPORT.md), [reproduction](../reports/v4/learner_reproduction_20261002/REPRODUCTION_REPORT.md). Ranges are the minimum and maximum of three folds, not population confidence intervals. Lenta's propensity is assumed. Learner selection depends on policy value and campaign-specific stability; event counts alone do not explain branch differences.
 
-## Độ nhạy chi phí và tỷ lệ liên hệ
+## Cost and contact-rate sensitivity
 
-[Thí nghiệm bổ sung](../reports/decision_sensitivity/REPORT.md) đối chiếu M01, M03, M05, random và no-contact trên Hillstrom development với cùng fold. Báo cáo ghi conversion incremental/1.000, DR so với IPW, điểm hòa vốn chi phí và giá trị theo từng kịch bản. [Giao thức](DECISION_SENSITIVITY_PROTOCOL.md) mô tả lưới đánh giá. Đây là exploratory trên development đã được sử dụng.
+The [sensitivity analysis](../reports/decision_sensitivity/REPORT.md) compares M01, M03, M05, random, and no-contact on the same Hillstrom development folds. It reports incremental conversions/1,000, DR versus IPW, break-even costs, and scenario values. The [protocol](DECISION_SENSITIVITY_PROTOCOL.md) defines the grid. This is exploratory analysis on previously used development data.
 
-Ở trần liên hệ 20%, M01 đạt điểm hòa vốn ước lượng `c/m=0,01084` ở Mens và `0,00714` ở Womens. Nếu mỗi liên hệ tốn 1% giá trị một conversion (`c/m=0,01`), net ước lượng lần lượt là **+0,168** và **−0,571 conversion-equivalent/1.000 khách hàng**. Khoảng net giữa fold đều qua 0. Kết quả cho thấy conversion tăng không tự bảo đảm đủ bù chi phí và cùng một ngân sách cần được đánh giá lại theo từng chiến dịch.
+At a 20% contact cap, M01's estimated break-even ratios are `c/m=0.01084` for Mens and `0.00714` for Womens. If each contact costs 1% of a conversion's value (`c/m=0.01`), estimated net values are **+0.168** and **−0.571 conversion-equivalents/1,000 customers**, respectively. Both fold ranges cross zero. Positive incremental conversion does not necessarily cover contact costs; the same budget requires campaign-specific evaluation.
 
-![Giá trị theo chi phí và tỷ lệ liên hệ](../reports/decision_sensitivity/frontier.png)
+![Value across cost and contact-rate scenarios](../reports/decision_sensitivity/frontier.png)
 
-## Temporal lab: chính sách sau drift
+## Temporal lab: policies after drift
 
-Ở tỷ lệ liên hệ 20%, simulator chọn 1.836 khách hàng mỗi chính sách:
+At a 20% contact rate, each policy selects 1,836 customers:
 
-| Chính sách | Giá trị thật trong simulator | Tỷ lệ liên hệ có CATE âm |
+| Policy | Simulator truth value | Contacts with negative CATE |
 |---|---:|---:|
-| Random | −7.624,00 | 62,96% |
-| Risk-HGB | −2.813,34 | 40,47% |
-| S-HGB | +1.133,39 | 25,76% |
-| Oracle-value | +5.814,90 | 0,00% |
-| No-contact | 0,00 | — |
+| Random | −7,624.00 | 62.96% |
+| Risk-HGB | −2,813.34 | 40.47% |
+| S-HGB | +1,133.39 | 25.76% |
+| Oracle-value | +5,814.90 | 0.00% |
+| No-contact | 0.00 | — |
 
-Nguồn: [test policy truth](../reports/temporal_lab/test_policy_truth.csv). Đây là một cơ chế drift do dự án thiết kế, giá trị theo đơn vị mô phỏng. Nó minh họa tác hại của phân bổ sai khi biết truth; không đo tiết kiệm của doanh nghiệp.
+Source: [test policy truth](../reports/temporal_lab/test_policy_truth.csv). Values use simulation units under a project-defined drift mechanism. This illustrates allocation errors under known truth; it does not measure business savings.
 
-## Kiểm tra estimator
+## Estimator checks
 
-[R1 repair](../reports/v4/r1_repair_20261002/REPORT.md) dùng 2.000 thế giới mỗi ô. Candidate coverage đạt 95,6% tại `F2_fixed_rare`; năm ô còn lại đạt 68,3%–89,3%. Bounded reference đạt 100% nhưng half-width khoảng 182–466 conversion/1.000. Kết quả giải thích vì sao bảng development không đi kèm khẳng định chính sách đã được xác nhận độc lập.
+[R1 repair](../reports/v4/r1_repair_20261002/REPORT.md) uses 2,000 worlds per cell. Candidate coverage is 95.6% for `F2_fixed_rare`; the other five cells reach 68.3%–89.3%. The bounded reference covers 100% but has half-widths around 182–466 conversions/1,000. These findings explain why development tables do not establish independently confirmed policies.
 
-[Kiểm định chính sách cố định](../reports/frozen_policy_validation/REPORT.md) dùng một phương pháp riêng: ghép khoảng nhị thức Clopper–Pearson bằng Bonferroni, áp dụng cho quy tắc cá nhân đã chốt và khách hàng IID với phân bổ ngẫu nhiên xác suất không đổi. Cả sáu thiết kế × 2.000 thế giới đều có coverage 100%, Wilson lower 99,81%. Ở hai thiết kế ít sự kiện và lệch phân bổ, normal reference chỉ đạt 82,2% và 80,4%. Khoảng mới bảo thủ: độ rộng trung bình từ 35,97 đến 570,67 conversion-equivalent/1.000 trong các thiết kế này. Kết quả không thay đổi trạng thái của bộ R1 cũ và không áp dụng cho batch top-k.
+[Fixed-rule validation](../reports/frozen_policy_validation/REPORT.md) evaluates a separate construction: Clopper–Pearson binomial intervals combined with Bonferroni, for frozen individual rules, IID customers, and constant-probability randomized assignment. All six designs × 2,000 worlds achieve 100% coverage, with Wilson lower bound 99.81%. In two rare-event, imbalanced designs, the normal reference achieves only 82.2% and 80.4%. The construction is conservative: mean widths range from 35.97 to 570.67 conversion-equivalents/1,000 in these designs. This does not change the historical R1 status or apply to batch top-k.

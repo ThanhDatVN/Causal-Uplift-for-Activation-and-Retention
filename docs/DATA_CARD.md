@@ -1,14 +1,16 @@
 # Data card: IBM Telco Customer Churn
 
-## Nguồn
+**English** | [Tiếng Việt](vi/DATA_CARD.md)
 
-[IBM Telco Customer Churn CSV](https://github.com/IBM/telco-customer-churn-on-icp4d/blob/master/data/Telco-Customer-Churn.csv), bản 21 cột, 7.043 khách hàng. [Repository IBM](https://github.com/IBM/telco-customer-churn-on-icp4d) có Apache-2.0; dự án giữ nguồn và checksum của file tải về. Khi phân phối lại dữ liệu cần đối chiếu điều khoản nguồn tương ứng.
+## Source
 
-Loader [`data.py`](../src/telco_churn/data.py) kiểm SHA-256 trước khi dùng. Các nguồn Orange, Hillstrom và Lenta có loader và điều khoản riêng; không áp dụng license của IBM cho các nguồn khác.
+[IBM Telco Customer Churn CSV](https://github.com/IBM/telco-customer-churn-on-icp4d/blob/master/data/Telco-Customer-Churn.csv), the 21-column version with 7,043 customers. The [IBM repository](https://github.com/IBM/telco-customer-churn-on-icp4d) includes Apache-2.0; this project records the downloaded file's source and checksum. Check the applicable source terms before redistributing data.
+
+The [`data.py`](../src/telco_churn/data.py) loader verifies SHA-256 before use. Orange, Hillstrom, and Lenta have separate loaders and source terms; IBM's license does not apply to those datasets.
 
 ## Schema
 
-| Nhóm | Trường |
+| Group | Fields |
 |---|---|
 | ID | `customerID` |
 | Numeric | `tenure`, `MonthlyCharges`, `TotalCharges` |
@@ -17,21 +19,21 @@ Loader [`data.py`](../src/telco_churn/data.py) kiểm SHA-256 trước khi dùng
 | Billing / contract | `Contract`, `PaperlessBilling`, `PaymentMethod` |
 | Target | `Churn` (`Yes` / `No`) |
 
-Prevalence churn khoảng 26,54%. Có 11 ô `TotalCharges` trống, đều tại `tenure=0`; giữ hàng và impute 0 trong pipeline. Không có customer ID trùng trong file đã kiểm tra. [EDA](../reports/eda/EDA_REPORT.md) và [schema profile](../reports/eda/schema_profile.csv) ghi kết quả đầy đủ.
+Churn prevalence is approximately 26.54%. Eleven `TotalCharges` entries are blank, all with `tenure=0`; rows are retained and imputed to zero inside the pipeline. No duplicate customer identifiers were found in the verified file. See the [EDA](../reports/eda/EDA_REPORT.md) and [schema profile](../reports/eda/schema_profile.csv).
 
-## Xử lý
+## Processing
 
-1. Kiểm tra cột, label, ID null/trùng và miền giá trị.
-2. Strip và parse `TotalCharges`; blank ngoài trường hợp khách mới làm validation thất bại.
-3. Giữ nguyên category cấu trúc `No phone service` và `No internet service`.
-4. Chia tập trước khi fit imputer, scaler, encoder hoặc model.
-5. Dùng frozen stratified split trong [`split_manifest.csv`](../data/splits/split_manifest.csv).
+1. Validate columns, labels, null/duplicate identifiers, and value domains.
+2. Strip and parse `TotalCharges`; blanks outside the new-customer case fail validation.
+3. Preserve structural categories `No phone service` and `No internet service`.
+4. Split before fitting imputers, scalers, encoders, or models.
+5. Use the frozen stratified [`split_manifest.csv`](../data/splits/split_manifest.csv).
 
-## Thời điểm quan sát
+## Observation timing
 
-Nguồn là snapshot minh họa, thiếu `snapshot_at`, thời điểm feature và thời điểm sự kiện. Random split đánh giá khả năng dự báo trên sample, chưa đo được out-of-time performance. Outcome trong ứng dụng vì vậy mang horizon chưa xác nhận.
+This illustrative snapshot lacks `snapshot_at`, feature timestamps, and event timestamps. Random splitting evaluates sample prediction rather than out-of-time performance. Application scores therefore have an unvalidated horizon.
 
-File không có assignment ưu đãi, delivery, chi phí hoặc margin thực đo. Nhánh IBM phục vụ benchmark dự báo; phân tích tác động chiến dịch dùng các nguồn có treatment/outcome riêng, xem [phương pháp](METHODS.md).
+The file has no offer assignment, delivery records, measured costs, or margins. IBM supports predictive benchmarking; campaign-effect analyses use separate treatment/outcome datasets. See [methods](METHODS.md).
 
 ```powershell
 python -m telco_churn.data fetch
@@ -40,6 +42,6 @@ python -m telco_churn.eda
 
 ## Criteo Uplift v2.1
 
-[Nguồn Criteo](https://huggingface.co/datasets/criteo/criteo-uplift) có 13.979.592 hàng, 12 đặc trưng ẩn danh, assignment và các nhãn conversion/visit/exposure. SHA-256 file nén: `2716e1bf0fd157a93b5bf86924d9088419dfbac2022c6cd90030220634f616dc`. Nguồn công bố giấy phép CC-BY-NC-SA-4.0 và nonuniform privacy subsampling; không có campaign ID hoặc xác suất thiết kế gốc.
+The [Criteo source](https://huggingface.co/datasets/criteo/criteo-uplift) contains 13,979,592 rows, 12 anonymized features, assignment, conversion, visit, and exposure fields. Compressed-file SHA-256: `2716e1bf0fd157a93b5bf86924d9088419dfbac2022c6cd90030220634f616dc`. The source states CC-BY-NC-SA-4.0 and nonuniform privacy subsampling; campaign identifiers and original design probabilities are unavailable.
 
-[Manifest đã chốt](../reports/criteo_cost_aware/SELECTION.json) ghi các role và hash tương ứng. Chỉ dùng `f0`–`f11`; exposure là biến sau can thiệp, không dùng để lọc cohort hay tạo feature. Nhãn conversion là outcome chính. [Giao thức](FROZEN_POLICY_PROTOCOL.md) và [báo cáo](../reports/criteo_cost_aware/REPORT.md) mô tả các giả định khi diễn giải benchmark.
+The [frozen selection](../reports/criteo_cost_aware/SELECTION.json) records data roles and hashes. Models use only `f0`–`f11`; exposure is post-treatment and cannot filter the cohort or become a feature. Conversion is the primary outcome. The [protocol](FROZEN_POLICY_PROTOCOL.md) and [report](../reports/criteo_cost_aware/REPORT.md) state the benchmark's interpretation assumptions.

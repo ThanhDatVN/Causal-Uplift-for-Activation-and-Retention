@@ -1,16 +1,18 @@
-# Bản đồ mã nguồn
+# Code map
 
-Các tên module trong `src/telco_churn/` là điểm chạy công khai qua `python -m telco_churn.<module>`, entry point trong `pyproject.toml`, tài liệu nghiên cứu hoặc cả ba. Vì vậy mã nguồn vẫn giữ tên module ổn định. Thư mục `planner/` và `webui/` là tài nguyên tĩnh được đóng gói cùng package.
+**English** | [Tiếng Việt](vi/CODE_MAP.md)
 
-| Luồng | Điểm vào và thành phần chính |
+Modules in `src/telco_churn/` are exposed through `python -m telco_churn.<module>`, entry points in `pyproject.toml`, research documentation, or a combination of these. Module names remain stable for command reproduction. `planner/` and `webui/` contain static assets included in the package.
+
+| Workflow | Entry points and components |
 |---|---|
-| Dự báo rủi ro và lập kế hoạch | `api.py` phục vụ `/planner/`; `schema.py`, `features.py`, `train.py`, `batch.py`, `policy.py`, `allocation.py` xử lý dữ liệu và quyết định. `assistant.py` giải thích đóng góp vào điểm dự báo và chấm lại kịch bản thay feature; `replay.py` đối chiếu gói xuất. |
-| Đọc bằng chứng | `dashboard.py` phục vụ `webui/`; `evidence.py` đọc các báo cáo, claim ledger và trạng thái gate; `assistant.py` phục vụ truy vấn bằng chứng có trích dẫn SHA-256. |
-| Dữ liệu và benchmark | `data.py`, `orange_data.py`, `hillstrom_data.py`, `lenta_data.py` kiểm nguồn; `orange_benchmark.py`, `screening.py`, `model_tournament.py`, `external_replication.py` chạy các nhánh đánh giá. |
-| Suy luận và thí nghiệm | `evaluation.py`, `uplift.py`, `policy_comparison.py`, `inference.py`, `validity_suite.py`, `r1_repair.py`, `fresh_evaluator.py` chứa estimator và nghiên cứu kiểm định. `decision_sensitivity.py` phân tích điểm hòa vốn và giá trị chính sách theo chi phí, tỷ lệ liên hệ. Các module nghiên cứu giữ tên ổn định để tái lập lệnh đã công bố. |
-| Vận hành | `environment.py` kiểm khóa môi trường; `research_runner.py` điều phối; `challenge_suite.py` kiểm các trường hợp sai; `deployment_smoke.py` kiểm dịch vụ. |
-| Chính sách cố định và Criteo | `criteo_data.py` chia role theo nhóm đặc trưng; `cost_aware_benchmark.py` huấn luyện, chốt ngưỡng và xác nhận; `criteo_scoring.py` áp dụng quyết định và xuất CSV/metadata; `frozen_policy.py` tính khoảng Clopper–Pearson/Bonferroni; `frozen_policy_validation.py` kiểm độ phủ trên thế giới biết đáp án. |
-| Criteo mở rộng | `criteo_expanded_data.py` cách ly confirmation cũ và chia nhóm chưa dùng; `criteo_expanded.py` so sánh thêm cây sâu, R/X-learner và xác nhận trên cohort mới. |
-| Phân bổ giá trị | `value_allocation.py` tối ưu với hai trần tiền/số lượt và chi phí từng khách hàng; `allocation_api.py` cung cấp API từ các ước lượng tác động do người dùng cung cấp. |
+| Risk prediction and planning | `api.py` serves `/planner/`; `schema.py`, `features.py`, `train.py`, `batch.py`, `policy.py`, and `allocation.py` handle data and decisions. `assistant.py` explains prediction contributions and rescores changed features; `replay.py` verifies exports. |
+| Evidence inspection | `dashboard.py` serves `webui/`; `evidence.py` reads reports, the claim ledger, and gate status; `assistant.py` answers evidence queries with SHA-256 citations. |
+| Data and benchmarks | `data.py`, `orange_data.py`, `hillstrom_data.py`, and `lenta_data.py` validate sources; `orange_benchmark.py`, `screening.py`, `model_tournament.py`, and `external_replication.py` run evaluation workflows. |
+| Inference and experiments | `evaluation.py`, `uplift.py`, `policy_comparison.py`, `inference.py`, `validity_suite.py`, `r1_repair.py`, and `fresh_evaluator.py` implement estimators and validity studies. `decision_sensitivity.py` evaluates break-even costs and policy value across contact fractions. Research module names remain stable for published commands. |
+| Operations | `environment.py` checks environment locks; `research_runner.py` orchestrates studies; `challenge_suite.py` checks declared faults; `deployment_smoke.py` checks services. |
+| Fixed rules and Criteo | `criteo_data.py` assigns feature-group roles; `cost_aware_benchmark.py` trains, freezes thresholds, and confirms policies; `criteo_scoring.py` applies decisions and exports CSV/metadata; `frozen_policy.py` computes Clopper–Pearson/Bonferroni intervals; `frozen_policy_validation.py` measures coverage under known truth. |
+| Expanded Criteo | `criteo_expanded_data.py` quarantines original confirmation and partitions unused groups; `criteo_expanded.py` compares deeper trees and R/X-learners on fresh confirmation. |
+| Value allocation | `value_allocation.py` optimizes under monetary/contact limits and individual costs; `allocation_api.py` exposes allocation from user-supplied effects. |
 
-`scripts/` chứa các lệnh tái hiện và kiểm tra trình duyệt; `tests/` kiểm các hợp đồng tương ứng. Tên file trong `reports/` là output của các lần chạy đã ghi nhận và không được coi là mã nguồn.
+`scripts/` contains reproduction and browser-check commands; `tests/` verifies their computational contracts. Files under `reports/` are recorded run outputs, not source modules.

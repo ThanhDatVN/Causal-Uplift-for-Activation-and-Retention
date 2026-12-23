@@ -1,31 +1,35 @@
-# Hillstrom: độ nhạy chi phí và tỷ lệ liên hệ
+# Hillstrom: cost and contact-rate sensitivity
 
-## Thiết kế
+**English** | [Tiếng Việt](vi/DECISION_SENSITIVITY_PROTOCOL.md)
 
-Phân tích exploratory trên development Hillstrom đã được sử dụng. Mens/No Email và Womens/No Email xử lý riêng; không lấy outcome confirmation để fit, đánh giá hoặc chọn chính sách.
+## Design
 
-- Input: file Hillstrom checksum-pinned và hashed role split hiện có.
-- Outcome: `conversion`, chiều lớn hơn là tốt hơn.
-- Propensity `e=0.5` theo thiết kế ba nhánh cân bằng khi điều kiện trên treatment/control.
-- Recipe: M01 control-outcome Logistic, M03 S-Logistic, M05 T-Logistic, random và no-contact.
-- Ba outer fold stratify treatment/outcome, seed `20261223`; không tuning hoặc chọn learner.
-- Learner và hai outcome nuisance model chỉ fit train fold.
-- Tỷ lệ liên hệ: `0.05, 0.10, 0.20, 0.30, 0.50`.
-- Mỗi chính sách xếp hạng chọn đúng `floor(fraction × n_fold)` khách hàng, phá hòa bằng ID. Không dùng outcome evaluation để đổi ngưỡng.
-- Random cố định theo ID và seed; no-contact có incremental value và cost bằng 0.
-- Tỷ số chi phí/giá trị conversion: `0, 0.0025, 0.005, 0.01, 0.02`. Đây là lưới kịch bản, không phải giá đo từ chiến dịch.
-- Bảng đọc trong báo cáo dùng tỷ lệ liên hệ `0.20` và `c/m=0.01`; toàn bộ lưới vẫn được xuất để đối chiếu. Đây là lựa chọn trình bày exploratory, không phải phân tích tiền đăng ký trên dữ liệu mới.
+Exploratory analysis on previously used Hillstrom development data. Mens/No Email and Womens/No Email are handled separately; confirmation outcomes are excluded from fitting, evaluation, and policy selection.
 
-## Đại lượng báo cáo
+- Input: checksum-pinned Hillstrom file and existing hashed role split.
+- Outcome: `conversion`, oriented so that larger values are desirable.
+- Propensity: `e=0.5` for each treatment/control contrast under the balanced three-arm design.
+- Recipes: M01 control-outcome Logistic, M03 S-Logistic, M05 T-Logistic, random, and no-contact.
+- Three outer folds, stratified by treatment/outcome, seed `20261223`; no tuning or learner selection.
+- Learners and both outcome nuisance models fit training folds only.
+- Contact fractions: `0.05, 0.10, 0.20, 0.30, 0.50`.
+- Each ranking policy selects exactly `floor(fraction × n_fold)` customers, breaking ties by ID. Evaluation outcomes cannot change thresholds.
+- Random ranking is fixed by ID and seed; no-contact has zero incremental value and cost.
+- Contact-cost/conversion-value ratios: `0, 0.0025, 0.005, 0.01, 0.02`. These are scenarios, not measured campaign prices.
+- The report's reading table uses contact fraction `0.20` and `c/m=0.01`; the complete grid is exported. This is an exploratory presentation choice, not a preregistered analysis on fresh data.
 
-Incremental conversions/1.000 khách hàng đủ điều kiện dùng DR và IPW. Cost ratio được trừ theo tỷ lệ liên hệ thực tế. Điểm hòa vốn là incremental conversion ước lượng trên mỗi contact; điểm âm nghĩa là không có mức chi phí không âm cho estimate net dương.
+## Reported quantities
 
-Giữ từng fold và tổng hợp có trọng số số hàng; min/max qua fold mô tả độ bất ổn. Không tính population CI cho top-k, không diễn giải tỷ lệ ô dương thành xác suất thành công, không chọn ô tốt nhất làm confirmation. Hai nhánh dùng chung control, nhiều ô dùng cùng các hàng nên không phải thí nghiệm độc lập.
+DR and IPW estimate incremental conversions per 1,000 eligible customers. Cost ratios are subtracted using actual contact rates. Break-even cost is estimated incremental conversion per contact; a negative estimate means no nonnegative contact cost yields positive estimated net value.
 
-## Output
+Retain all folds and aggregate with row-count weights; fold minima/maxima describe instability. Do not calculate population confidence intervals for top-k, interpret positive-cell fractions as success probabilities, or select the best cell as confirmation. The two contrasts share controls, and grid cells reuse observations; they are not independent experiments.
 
-`fold_metrics.csv`, `summary.csv`, `frontier.png`, `REPORT.md`, `RUN_MANIFEST.json`. Manifest ghi argv, seed, cấu hình, phiên bản thư viện, source/protocol/input/split/output digest và số hàng từng role. Output phải mới hoặc rỗng. Có thể chạy một nhánh bằng `--domain hillstrom_mens` hoặc `--domain hillstrom_womens`.
+## Outputs
+
+`fold_metrics.csv`, `summary.csv`, `frontier.png`, `REPORT.md`, `RUN_MANIFEST.json`. The manifest records argv, seed, configuration, library versions, source/protocol/input/split/output digests, and role counts. The destination must be new or empty. Select a branch with `--domain hillstrom_mens` or `--domain hillstrom_womens`.
 
 ```powershell
 python -m telco_churn.decision_sensitivity --output runs/decision-sensitivity
 ```
+
+This English edition preserves the settings in the [original recorded protocol](https://github.com/ThanhDatVN/Causal-Uplift-for-Activation-and-Retention/blob/cc16b7b494da510c9522edacd490d713f599e80c/docs/DECISION_SENSITIVITY_PROTOCOL.md). Historical protocol digests refer to that revision.

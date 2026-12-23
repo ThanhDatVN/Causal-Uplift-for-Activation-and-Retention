@@ -1,10 +1,12 @@
-# Sử dụng
+# Usage
 
-Phân bổ từ ước lượng uplift riêng của campaign: [CSV và API với hai trần ngân sách](ALLOCATION_METHODS.md). Chấm schema Criteo bằng model đã đóng gói: [bundle và quyết định](../artifacts/benchmarks/criteo_expanded_v1/MODEL_CARD.md).
+**English** | [Tiếng Việt](vi/USAGE.md)
 
-## Cài đặt và khởi chạy
+For campaign-specific uplift estimates, see [CSV/API allocation under two budget limits](ALLOCATION_METHODS.md). For Criteo features, use the [packaged model and recorded decision](../artifacts/benchmarks/criteo_expanded_v1/MODEL_CARD.md).
 
-Từ thư mục gốc với Python 3.11 hoặc 3.12:
+## Install and start
+
+From the repository root with Python 3.11 or 3.12:
 
 ```powershell
 python -m venv .venv
@@ -15,42 +17,42 @@ $env:TELCO_MODEL_PATH = "runs/quick/model/champion.joblib"
 python -m uvicorn telco_churn.api:app --host 127.0.0.1 --port 8000
 ```
 
-Linux/macOS dùng `source .venv/bin/activate` và `export TELCO_MODEL_PATH=runs/quick/model/champion.joblib`.
+On Linux/macOS, use `source .venv/bin/activate` and `export TELCO_MODEL_PATH=runs/quick/model/champion.joblib`.
 
-Mở <http://127.0.0.1:8000/planner/>. **Try the guided demo** nạp tám khách hàng giả lập. Với dữ liệu riêng, chọn **Download CSV template**, điền cột theo mẫu rồi tải lên. API schema ở <http://127.0.0.1:8000/docs>.
+Open <http://127.0.0.1:8000/planner/>. **Try the guided demo** loads eight synthetic customers. For your own data, choose **Download CSV template**, populate the required columns, then upload it. Interactive API schemas are at <http://127.0.0.1:8000/docs>.
 
-## Lập kế hoạch liên hệ
+## Plan customer contacts
 
-1. Kiểm tra số hàng và lỗi schema sau khi tải CSV.
-2. Đặt tỷ lệ liên hệ, trần chi phí, save rate, gross margin và cooldown.
-3. Xem danh sách cùng lý do bỏ qua từng khách hàng.
-4. Thay đổi giả định kinh tế để xem kế hoạch và giá trị theo kịch bản thay đổi.
-5. Xuất danh sách liên hệ, audit CSV và evidence JSON.
+1. Review row counts and schema errors after upload.
+2. Set the contact fraction, spending cap, save rate, gross margin, and cooldown.
+3. Inspect selected customers and reasons for skipping other records.
+4. Adjust economic assumptions to inspect changes in the plan and scenario value.
+5. Export the contact list, audit CSV, and evidence JSON.
 
-Trần liên hệ là `floor(tỷ lệ × số khách hàng)`. Mẫu một hàng chọn 0 người với tỷ lệ mặc định 20%. Eligibility và số ngày từ lần liên hệ gần nhất là đầu vào; cần lấy từ hệ thống đang sử dụng khi lập kế hoạch trên dữ liệu thật.
+The contact cap is `floor(fraction × customer count)`. A single-row input selects zero customers under the default 20% cap. Eligibility and days since last contact are inputs; use current operational records for real campaign planning.
 
-Giải thích khách hàng mô tả đóng góp vào điểm dự báo. What-if chấm lại mô hình sau khi thay feature; chênh điểm không phải hiệu quả đo được của can thiệp. Chi phí, save rate và doanh thu là giả định của bản kế hoạch.
+Customer explanations describe contributions to predicted risk. What-if analysis rescores changed features; score differences are not measured intervention effects. Costs, save rate, and revenue are plan assumptions.
 
-## Tái lập gói xuất
+## Replay an export
 
 ```powershell
 python -m telco_churn.replay --packet retention-draft-evidence.json --model runs/quick/model/champion.joblib
 ```
 
-`MATCH` xác nhận cùng input và model bundle tái tạo các trường quyết định. `MISMATCH` báo sai khác cần kiểm tra. Gói JSON chứa hàng đầu vào, giả định, model digest và quyết định đã xếp hạng. Nó đối chiếu bản kế hoạch; không chứng nhận chiến dịch đã được thực hiện.
+`MATCH` confirms that the same input and model bundle reproduce the decision fields. `MISMATCH` identifies differences requiring inspection. The packet contains input rows, assumptions, the model digest, and ranked decisions. Replay verifies a plan; it does not establish that the campaign was executed.
 
-## Batch và API
+## Batch scoring and API
 
 ```powershell
 python -m telco_churn.batch --help
 ```
 
-Batch CLI cung cấp tham số input, model và output. Với HTTP, dùng schema tại `/docs` để tạo `POST /v2/campaigns/preview`. `/v2` sử dụng `churn_risk_probability` và score scope `horizon_status: unvalidated`. [Migration](RISK_FIELD_MIGRATION_EN.md) ghi tương thích với `/v1`.
+The batch CLI accepts input, model, and output paths. For HTTP requests, use `/docs` to construct `POST /v2/campaigns/preview`. `/v2` returns `churn_risk_probability` with score scope `horizon_status: unvalidated`. The [migration guide](RISK_FIELD_MIGRATION_EN.md) describes `/v1` compatibility.
 
-## Đọc báo cáo
+## Inspect reports
 
 ```powershell
 python -m telco_churn.dashboard
 ```
 
-Mở <http://127.0.0.1:8050>. Console đọc artifact đã lưu, hiển thị kết quả và trạng thái kiểm tra. Báo cáo lịch sử mô tả lần chạy trong manifest; chạy vào thư mục mới để có kết quả của mã hiện tại. Hướng dẫn container ở [DEPLOYMENT.md](DEPLOYMENT.md). Dịch vụ mặc định dùng trên localhost.
+Open <http://127.0.0.1:8050>. The Console reads saved artifacts and displays results and check status. Historical reports describe the run recorded in their manifest; write new runs to a separate directory to evaluate current code. See [deployment](DEPLOYMENT.md) for containers. Services bind to localhost by default.

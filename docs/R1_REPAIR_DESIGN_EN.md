@@ -1,10 +1,12 @@
 # R1 evaluator protocol
 
-## Thiết kế đã chạy
+**English** | [Tiếng Việt](vi/R1_REPAIR_DESIGN_EN.md)
 
-R1 đối chiếu khoảng paired DR cho fixed rule, bootstrap tái phân bổ cho batch top-20%, và dữ liệu nhiều hàng theo customer. Mỗi ô chạy 2.000 thế giới có truth xác định. [Báo cáo](../reports/v4/r1_repair_20261002/REPORT.md) lưu coverage, Wilson bound, độ rộng khoảng và số lần thất bại.
+## Evaluated design
 
-| Ô | Đơn vị / chính sách | Outcome |
+R1 compares paired DR intervals for fixed rules, reallocation bootstrap intervals for batch top-20%, and repeated-customer data. Each cell uses 2,000 worlds with known truth. The [report](../reports/v4/r1_repair_20261002/REPORT.md) records coverage, Wilson bounds, interval widths, and failures.
+
+| Cell | Unit / policy | Outcome |
 |---|---|---|
 | F1 | Independent customer, fixed rule | Sharp null |
 | F2 | Independent customer, fixed rule | Rare effect |
@@ -13,18 +15,20 @@ R1 đối chiếu khoảng paired DR cho fixed rule, bootstrap tái phân bổ c
 | C1 | Customer cluster | Sharp null |
 | C2 | Customer cluster | Nonzero effect |
 
-Fixed-rule candidate dùng paired DR normal interval. Batch candidate resample toàn customer, phân bổ lại top-20% trong mỗi bootstrap draw và studentize theo standard error của selected contributions. Cluster control giữ nguyên unique-customer decision set để so sánh customer-level interval với row-IID interval.
+The fixed-rule candidate uses a paired DR normal interval. The batch candidate resamples whole customers, reallocates the top 20% in every bootstrap draw, and studentizes using the standard error of selected contributions. The cluster control preserves the unique-customer decision set to compare customer-level and row-IID intervals.
 
-## Đại lượng và tiêu chí
+## Quantities and criteria
 
-Coverage được tính đối chiếu closed-form hoặc exact-binomial truth. Interval thất bại tính là không cover. Tiêu chí mỗi ô: 95% Wilson lower bound cho coverage ít nhất 0,92; ô sharp null còn kiểm 95% Wilson upper bound cho false promotion không quá 0,05. Monte Carlo error của oracle truth được đối chiếu với độ rộng interval.
+Coverage is evaluated against closed-form or exact-binomial truth. Failed intervals count as noncoverage. Each cell requires a 95% Wilson coverage lower bound of at least 0.92; sharp-null cells additionally require a 95% Wilson upper bound on false promotion no greater than 0.05. Monte Carlo error in oracle truth is compared with interval width.
 
-Bounded-difference reference dùng cận thay đổi khi thay một customer trong oracle synthetic design. Nó được báo cáo cùng half-width để thể hiện chi phí về độ chính xác. [Mã nguồn](../src/telco_churn/r1_repair.py) ghi generator, seed, công thức truth và các interval cụ thể.
+The bounded-difference reference uses the maximum change from replacing one customer in the synthetic oracle design. Its half-width is reported to show the precision cost. The [implementation](../src/telco_churn/r1_repair.py) records generators, seeds, truth formulas, and interval constructions.
 
-## Kết quả
+## Results
 
-Candidate chỉ đạt tiêu chí coverage tại F2; năm ô còn lại không đạt. Bounded reference cover 100% nhưng half-width khoảng 182–466 conversion/1.000. Customer-level cluster control đạt coverage 95,5%, so với 84,4% của row-IID control. Các phép đo này kiểm thiết kế synthetic đã khai báo; kết quả development trên dữ liệu chiến dịch được trình bày riêng trong [RESULTS.md](RESULTS.md).
+The candidate meets coverage criteria only in F2; the other five cells fail. The bounded reference covers 100% but has half-widths around 182–466 conversions/1,000. Customer-level cluster control reaches 95.5% coverage versus 84.4% for row-IID control. These measurements concern the declared synthetic design; campaign development results appear separately in [results](RESULTS.md).
 
 ```powershell
 python -m telco_churn.r1_repair --help
 ```
+
+The [original recorded wording](https://github.com/ThanhDatVN/Causal-Uplift-for-Activation-and-Retention/blob/cc16b7b494da510c9522edacd490d713f599e80c/docs/R1_REPAIR_DESIGN_EN.md) remains available for historical document-digest comparisons.

@@ -1,18 +1,20 @@
 # Hillstrom confirmation split
 
-## Vai trò dữ liệu
+**English** | [Tiếng Việt](vi/R09_CONFIRMATION_DECISION.md)
 
-Hillstrom dùng hashed split 80% development / 20% confirmation trước khi lấy outcome. Các báo cáo screening, nested learner comparison và cost sensitivity chỉ dùng development. Hai nhánh Mens và Womens được so sánh riêng với No Email; chúng dùng chung khách hàng control.
+## Data roles
 
-## Trạng thái phân tích
+Hillstrom uses a hashed 80% development / 20% confirmation split assigned before outcome access. Screening, nested learner comparison, and cost-sensitivity reports use development only. Mens and Womens are each compared with No Email and share control customers.
 
-Confirmation chưa được dùng để đánh giá chính sách. So sánh development cho kết quả thay đổi theo nhánh và fold; R1 còn các ô coverage không đạt. Do đó các kết quả đang công bố giữ vai trò phân tích development.
+## Analysis status
 
-| Kiểm tra | Nguồn |
+Confirmation has not been used for policy evaluation. Development comparisons vary across branches and folds, and R1 still has failed coverage cells. Published results therefore remain development analyses.
+
+| Check | Source |
 |---|---|
-| Hash, số hàng và role | [Dataset manifest](../reports/hillstrom/dataset_manifest.json) |
+| Hashes, row counts, roles | [Dataset manifest](../reports/hillstrom/dataset_manifest.json) |
 | Nested comparison | [Learner report](../reports/v4/learner_comparison/LEARNER_REPORT.md) |
 | Evaluator coverage | [R1 repair](../reports/v4/r1_repair_20261002/REPORT.md) |
-| Lần tái lập | [Reproduction report](../reports/v4/learner_reproduction_20261002/REPRODUCTION_REPORT.md) |
+| Reproduction | [Reproduction report](../reports/v4/learner_reproduction_20261002/REPRODUCTION_REPORT.md) |
 
-Mở một so sánh confirmation cần một policy, estimand, evaluator và quy tắc quyết định được cố định trước khi đọc outcome của phần đó. Thêm một lưới chi phí trên development không thay đổi vai trò của split.
+Opening a confirmation comparison requires fixing the policy, estimand, evaluator, and decision rule before reading those outcomes. Adding a cost grid on development data does not change the split's role.

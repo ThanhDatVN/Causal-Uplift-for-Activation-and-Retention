@@ -1,79 +1,81 @@
 # Causal Uplift for Activation & Retention
 
+**English** | [Tiếng Việt](README.vi.md)
+
 [![CI](https://github.com/ThanhDatVN/Causal-Uplift-for-Activation-and-Retention/actions/workflows/ci.yml/badge.svg)](https://github.com/ThanhDatVN/Causal-Uplift-for-Activation-and-Retention/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![FastAPI](https://img.shields.io/badge/FastAPI-campaign%20planner-009688?logo=fastapi&logoColor=white)](docs/USAGE.md)
 
-**Đánh giá chính sách liên hệ khách hàng và phân bổ ngân sách từ dữ liệu.** Repository gồm benchmark dự báo churn, thí nghiệm uplift có confirmation riêng, bộ phân bổ theo chi phí từng khách hàng, cùng CSV/API và giao diện đọc kết quả.
+**Evaluate customer contact policies and allocate campaign budgets from data.** This repository combines a churn prediction benchmark, uplift studies with separate confirmation cohorts, heterogeneous-cost allocation, CSV/API workflows, and a research console.
 
-[Sử dụng](docs/USAGE.md) · [Phương pháp](docs/METHODS.md) · [Kết quả](docs/RESULTS.md) · [Tái lập](docs/REPRODUCIBILITY.md) · [Mã nguồn](docs/CODE_MAP.md)
+[Usage](docs/USAGE.md) · [Methods](docs/METHODS.md) · [Results](docs/RESULTS.md) · [Reproducibility](docs/REPRODUCIBILITY.md) · [Code map](docs/CODE_MAP.md)
 
-## Các thành phần
+## Components
 
-| Thành phần | Đầu vào | Đầu ra |
+| Component | Input | Output |
 |---|---|---|
-| Dự báo rủi ro và Campaign Planner | Snapshot IBM, giả định kinh tế và điều kiện liên hệ | Điểm churn, kế hoạch theo kịch bản, CSV và gói replay |
-| Đánh giá chính sách uplift | Dữ liệu có treatment và outcome, chia train/validation/confirmation | So sánh với reference, khoảng tin cậy và quyết định giữ hoặc thay quy tắc |
-| Phân bổ ngân sách | Ước lượng tác động, giá trị kết quả và chi phí từng người | Danh sách thỏa cả trần tiền và số lượt, trạng thái solver và gap |
+| Churn prediction and Campaign Planner | IBM customer snapshots, economic assumptions, contact eligibility | Churn scores, scenario-based plans, CSV exports, replay packets |
+| Uplift policy evaluation | Treatment/outcome data with training, validation, and confirmation roles | Reference comparisons, confidence intervals, recorded policy decisions |
+| Budget allocation | Estimated treatment effects, outcome values, individual contact costs | Plans satisfying monetary and contact limits, solver status, optimality gap |
 
-Điểm churn dự báo rủi ro trong mẫu IBM. Ước lượng uplift mô tả chênh lệch kết quả khi có và không có can thiệp theo giả định nhận dạng của từng nguồn. Giá trị tiền trong Planner được tính từ các giả định người dùng nhập.
+Churn scores predict the label in the IBM sample. Uplift estimates describe differences between treatment and control under each dataset's identification assumptions. Monetary values in the Planner depend on user-supplied economic assumptions.
 
 ```mermaid
 flowchart TB
-    subgraph Research[Đánh giá trên Criteo]
-        A[Dữ liệu và nhóm đặc trưng] --> B[Train: học mô hình]
-        B --> C[Validation: chọn family và ngưỡng]
-        C --> D[Khóa selection và model digest]
-        D --> E[Confirmation: so sánh hai quy tắc]
-        E --> F[Quyết định và CSV scoring]
+    subgraph Research[Criteo policy evaluation]
+        A[Data and feature groups] --> B[Training: fit models]
+        B --> C[Validation: select model family and threshold]
+        C --> D[Freeze selection and model digest]
+        D --> E[Confirmation: compare fixed rules]
+        E --> F[Recorded decision and CSV scoring]
     end
-    subgraph Allocation[Phân bổ cho campaign riêng]
-        G[Ước lượng tác động do người dùng cung cấp] --> H[Giá trị và chi phí từng khách hàng]
-        H --> I[Tối ưu dưới trần tiền và số lượt]
-        I --> J[Danh sách, solver gap và metadata]
+    subgraph Allocation[Allocation for a separate campaign]
+        G[User-supplied treatment effect estimates] --> H[Individual outcome values and costs]
+        H --> I[Optimize under money and contact limits]
+        I --> J[Contact list, solver gap, metadata]
     end
 ```
 
-Schema IBM, đặc trưng ẩn danh Criteo và ước lượng đầu vào của bộ phân bổ có hợp đồng riêng trong [hướng dẫn sử dụng](docs/USAGE.md).
+IBM snapshots, anonymized Criteo features, and allocation inputs have separate schemas, described in the [usage guide](docs/USAGE.md).
 
-## Kết quả confirmation chính
+## Primary confirmation results
 
-Hai nghiên cứu Criteo chọn mô hình và ngưỡng trên validation trước khi đọc outcome confirmation. Reference là control-Logistic được tối ưu ngưỡng riêng trên validation. Ở tỷ số chi phí/giá trị conversion **`c/m = 0,001`**:
+Both Criteo studies selected the model and threshold on validation before reading confirmation outcomes. The reference is control-Logistic with its own validation-optimized threshold. At contact-cost/conversion-value ratio **`c/m = 0.001`**:
 
-| Nghiên cứu | Confirmation | Challenger đã khóa | Chênh lệch net / 1.000 so với reference | Khoảng đồng thời 95% |
+| Study | Confirmation rows | Frozen challenger | Net difference / 1,000 versus reference | Simultaneous 95% interval |
 |---|---:|---|---:|---:|
-| [Ban đầu, 5 recipe](reports/criteo_cost_aware/REPORT.md) | 3.142.412 | T-Logistic | −0,003 | [−0,129; +0,122] |
-| [Mở rộng, 9 recipe với R/X-learner](reports/criteo_expanded/REPORT.md) | 3.557.419 mới | S-CatBoost | +0,027 | [−0,046; +0,100] |
+| [Initial, 5 recipes](reports/criteo_cost_aware/REPORT.md) | 3,142,412 | T-Logistic | −0.003 | [−0.129, +0.122] |
+| [Expanded, 9 recipes including R/X-learners](reports/criteo_expanded/REPORT.md) | 3,557,419 fresh | S-CatBoost | +0.027 | [−0.046, +0.100] |
 
-![Chênh lệch net giữa challenger và reference trên hai cohort confirmation Criteo](docs/assets/criteo-confirmation.png)
+![Challenger-reference net contrasts on two Criteo confirmation cohorts](docs/assets/criteo-confirmation.png)
 
-**Cả hai nghiên cứu giữ `NO_PROMOTION`.** Tiêu chí thay thế yêu cầu hai cận dưới chính cùng dương, chênh lệch điểm ít nhất +0,1 net/1.000 so với reference và đạt trần liên hệ. Trong nghiên cứu đầu, T-Logistic liên hệ 5,01% so với 10,01% của reference, nhưng chưa có kiểm định noninferiority để kết luận giữ nguyên hiệu quả.
+**Both studies retain `NO_PROMOTION`.** Promotion requires positive lower bounds for both primary contrasts, a point improvement of at least +0.1 net/1,000 over the reference, and the contact-cap check. In the initial study, T-Logistic contacted 5.01% versus the reference's 10.01%; no noninferiority test establishes equal effectiveness.
 
-Net được đo bằng conversion-equivalent trên **toàn cohort**, sau khi trừ chi phí liên hệ. Khoảng Clopper–Pearson/Bonferroni chia sẻ mức family-wise 95% cho hai đối chiếu chính **trong từng nghiên cứu**. Criteo gộp thử nghiệm và subsample không đồng nhất; diễn giải causal có điều kiện trên giả định IID và exchangeability của bản dữ liệu phát hành. Hai cohort confirmation khác nhau; chênh lệch giá trị tuyệt đối giữa hai đợt không phải learning curve. [Phương pháp](docs/METHODS.md) · [Kết quả đầy đủ](docs/RESULTS.md) · [Dữ liệu của hình](docs/assets/criteo-confirmation.json).
+Net value is measured in conversion-equivalents per **entire eligible cohort**, after contact costs. Clopper–Pearson/Bonferroni intervals share family-wise 95% coverage across the two primary contrasts **within each study**. Criteo pools experiments and applies nonuniform privacy subsampling; causal interpretation is conditional on IID and exchangeability assumptions for the released data. The confirmation cohorts differ, so absolute values across studies are not a learning curve. [Methods](docs/METHODS.md) · [Full results](docs/RESULTS.md) · [Figure data](docs/assets/criteo-confirmation.json).
 
-## Các benchmark bổ sung
+## Additional benchmarks
 
-| Phân tích | Kết quả | Báo cáo |
+| Analysis | Result | Report |
 |---|---|---|
-| IBM Telco, 1.409 khách hàng test | Logistic: AP **0,6396**, ROC-AUC **0,8499**, Brier **0,1345** | [Benchmark](reports/benchmark/BENCHMARK_REPORT.md) |
-| Lựa chọn mô hình trên development | CatBoost hơn Logistic **0,0088 AP** trong repeated CV, dưới ngưỡng thay thế **0,010** đã khai báo | [Bảng mô hình](reports/benchmark/benchmark_table.csv) |
-| Orange, chính sách đã khóa | Ước lượng DR trong nhóm được liên hệ **+3,331 điểm %**, CI 95% **[−1,507; +8,269]**; quyết định **`NO_LAUNCH`** | [Quyết định](reports/uplift/locked_policy_decision.json) |
-| Hillstrom, nested development | Recipe được chọn hơn M01 **−1,373** conversion/1.000 ở Mens, **+0,681** ở Womens | [So sánh learner](reports/v4/learner_comparison/LEARNER_REPORT.md) |
-| Lenta, mẫu development 60.000 hàng | Recipe được chọn hơn M01 **+1,389** conversion/1.000; propensity **0,75 là giả định** | [So sánh learner](reports/v4/learner_comparison/LEARNER_REPORT.md) |
-| Hillstrom, độ nhạy chi phí ở trần liên hệ 20% | M01 có tỷ số chi phí/giá trị conversion hòa vốn ước lượng **0,01084** ở Mens, **0,00714** ở Womens | [Chi phí và tỷ lệ liên hệ](reports/decision_sensitivity/REPORT.md) |
-| Temporal lab mô phỏng, liên hệ 20% | Giá trị thật trong simulator: risk-HGB **−2.813**, S-HGB **+1.133**, oracle-value **+5.815** đơn vị | [Temporal lab](reports/temporal_lab/TEMPORAL_LAB_REPORT.md) |
+| IBM Telco, 1,409 test customers | Logistic: AP **0.6396**, ROC-AUC **0.8499**, Brier **0.1345** | [Benchmark](reports/benchmark/BENCHMARK_REPORT.md) |
+| Development model selection | CatBoost improved repeated-CV AP by **0.0088** over Logistic, below the declared **0.010** replacement threshold | [Model table](reports/benchmark/benchmark_table.csv) |
+| Orange, locked policy | DR uplift among contacted customers **+3.331 percentage points**, 95% CI **[−1.507, +8.269]**; **`NO_LAUNCH`** | [Decision](reports/uplift/locked_policy_decision.json) |
+| Hillstrom, nested development | Selected recipe versus M01: **−1.373** conversions/1,000 for Mens, **+0.681** for Womens | [Learner comparison](reports/v4/learner_comparison/LEARNER_REPORT.md) |
+| Lenta, 60,000-row development sample | Selected recipe versus M01: **+1.389** conversions/1,000; propensity **0.75 is assumed** | [Learner comparison](reports/v4/learner_comparison/LEARNER_REPORT.md) |
+| Hillstrom cost sensitivity, 20% contact cap | M01 estimated break-even cost/value ratio: **0.01084** for Mens, **0.00714** for Womens | [Cost and capacity](reports/decision_sensitivity/REPORT.md) |
+| Simulated temporal lab, 20% contact rate | Simulator truth: risk-HGB **−2,813**, S-HGB **+1,133**, oracle-value **+5,815** units | [Temporal lab](reports/temporal_lab/TEMPORAL_LAB_REPORT.md) |
 
-Các kết quả Hillstrom và Lenta là phân tích development; biến thiên giữa fold không phải khoảng tin cậy tổng thể. Orange còn vấn đề về cơ chế phân bổ và ít sự kiện. [Báo cáo kết quả](docs/RESULTS.md) giải thích thiết kế và đơn vị đo của từng bảng.
+Hillstrom and Lenta results are development analyses; fold variation is not a population confidence interval. Orange has assignment-design concerns and few selected control events. The [results guide](docs/RESULTS.md) explains each design and measurement unit.
 
 ## Campaign Planner
 
-Nhập snapshot khách hàng, điều chỉnh giả định kinh tế, kiểm tra trần liên hệ và xem lý do chọn hoặc bỏ qua từng khách hàng. Kế hoạch xuất được thành CSV cùng gói dữ liệu để replay trên đúng model bundle.
+Upload a customer snapshot, adjust economic assumptions, inspect contact limits, and review why each customer was selected or skipped. Export the plan as CSV and a replay packet tied to the model bundle.
 
-![Campaign Planner với dữ liệu khách hàng giả lập](docs/assets/planner.png)
+![Campaign Planner using synthetic customer records](docs/assets/planner.png)
 
-## Chạy ứng dụng
+## Run the application
 
-Dùng Python **3.11 hoặc 3.12** từ thư mục gốc. Các lệnh sau dành cho PowerShell:
+Use Python **3.11 or 3.12** from the repository root. PowerShell:
 
 ```powershell
 python -m venv .venv
@@ -84,77 +86,78 @@ $env:TELCO_MODEL_PATH = "runs/quick/model/champion.joblib"
 python -m uvicorn telco_churn.api:app --host 127.0.0.1 --port 8000
 ```
 
-Linux/macOS: kích hoạt bằng `source .venv/bin/activate`, đặt biến bằng `export TELCO_MODEL_PATH=runs/quick/model/champion.joblib`.
+On Linux/macOS, activate with `source .venv/bin/activate` and set `export TELCO_MODEL_PATH=runs/quick/model/champion.joblib`.
 
-- **Campaign Planner:** <http://127.0.0.1:8000/planner/> — nhập CSV, đặt tỷ lệ liên hệ, chi phí và cooldown; xuất danh sách và audit.
-- **API:** <http://127.0.0.1:8000/docs> — schema và các endpoint `/v2`.
-- **Research Console:** chạy `python -m telco_churn.dashboard`, mở <http://127.0.0.1:8050> để đọc báo cáo đã lưu.
+- **Campaign Planner:** <http://127.0.0.1:8000/planner/> — upload CSV, set contact fraction, costs, and cooldown; export decisions and audit records.
+- **API:** <http://127.0.0.1:8000/docs> — interactive schemas and `/v2` endpoints.
+- **Research Console:** run `python -m telco_churn.dashboard`, then open <http://127.0.0.1:8050> to inspect saved reports.
 
-Lần chạy quick kiểm tra pipeline với ngân sách tìm kiếm nhỏ hơn benchmark đầy đủ. Xem [hướng dẫn sử dụng](docs/USAGE.md) cho CSV, batch và kiểm tra gói xuất.
+The quick run checks the pipeline with a smaller search budget than the full benchmark. See [usage](docs/USAGE.md) for CSV, batch scoring, and replay.
 
-## Chấm CSV theo quyết định confirmation
+## Score CSV using the confirmation decision
 
-[Model bundle Criteo](artifacts/benchmarks/criteo_cost_aware_v1/MODEL_CARD.md) và CSV mẫu chạy bằng CPU:
+The [Criteo model bundle](artifacts/benchmarks/criteo_cost_aware_v1/MODEL_CARD.md) and example CSV run on CPU:
 
 ```powershell
 python -m telco_churn.cost_aware_benchmark score --frozen artifacts/benchmarks/criteo_cost_aware_v1 --decision reports/criteo_cost_aware/RESULT.json --input examples/criteo_snapshot.csv --output runs/criteo-decisions.csv
 ```
 
-Lệnh giữ baseline theo `NO_PROMOTION`, bảo toàn ID có số 0 đầu, xuất quyết định cùng file metadata chứa ngưỡng và checksum. Bundle dùng không gian đặc trưng Criteo `f0`–`f11`; Campaign Planner IBM có schema riêng. [Hướng dẫn huấn luyện và tái lập](kaggle/COST_AWARE.md) mô tả chia tập, GPU runner và confirmation.
+The command retains the reference under `NO_PROMOTION`, preserves leading-zero identifiers, and exports decisions with threshold/checksum metadata. This bundle requires Criteo features `f0`–`f11`; the IBM Planner has a separate schema. The [training and reproduction guide](kaggle/COST_AWARE.md) covers data roles, GPU execution, and confirmation.
 
-[Bundle mở rộng](artifacts/benchmarks/criteo_expanded_v1/MODEL_CARD.md) dùng cùng lệnh với `--frozen artifacts/benchmarks/criteo_expanded_v1` và `--decision reports/criteo_expanded/RESULT.json`. [Giao thức R/X](docs/CRITEO_EXPANDED_PROTOCOL.md) và [bộ chạy](kaggle/EXPANDED.md) ghi riêng cohort mới; confirmation cũ được cách ly.
+For the [expanded bundle](artifacts/benchmarks/criteo_expanded_v1/MODEL_CARD.md), use `--frozen artifacts/benchmarks/criteo_expanded_v1` and `--decision reports/criteo_expanded/RESULT.json`. The [R/X protocol](docs/CRITEO_EXPANDED_PROTOCOL.md) and [runner](kaggle/EXPANDED.md) document the fresh cohort and quarantine of the original confirmation data.
 
-## Phân bổ theo chi phí từng khách hàng
+## Allocate with individual contact costs
 
-Nhập chênh lệch xác suất của kết quả mong muốn, giá trị kết quả, chi phí và eligibility. Bộ phân bổ dùng SciPy/HiGHS để tối đa net ước lượng dưới **cả trần tiền lẫn số lượt liên hệ**; xuất chi phí thực dùng, gap của lời giải và metadata tái lập.
+Supply incremental probabilities for a desirable outcome, outcome values, contact costs, and eligibility. SciPy/HiGHS maximizes estimated net value under **both monetary and contact limits**, reporting spending, solver gap, and reproduction metadata.
 
 ```powershell
 python -m telco_churn.value_allocation --input examples/value_allocation.csv --output runs/value-plan.csv --budget-minor 5000 --max-contacts 3 --effect-source illustrative_scenario
 ```
 
-API: **`POST /v2/uplift/allocate`**. [Hướng dẫn và schema](docs/ALLOCATION_METHODS.md) mô tả dữ liệu riêng của campaign. Công cụ tối ưu theo các ước lượng do người dùng cung cấp; output không phải lợi nhuận campaign đã đo.
+API: **`POST /v2/uplift/allocate`**. The [allocation guide and schema](docs/ALLOCATION_METHODS.md) describe campaign-specific inputs. Optimization uses the supplied estimates; exported net value is not measured campaign profit.
 
-## Tái lập thí nghiệm
+## Reproduce experiments
 
 ```powershell
-# Benchmark đầy đủ trên split IBM đã cố định
+# Full benchmark on the fixed IBM split
 python scripts/reproduce_benchmark.py --full --fetch --output runs/benchmark --model-dir runs/benchmark/model
 
-# Độ nhạy chi phí và tỷ lệ liên hệ trên Hillstrom development
+# Cost and contact-rate sensitivity on Hillstrom development data
 python -m telco_churn.hillstrom_data fetch
 python -m telco_churn.decision_sensitivity --output runs/decision-sensitivity
 
-# Kiểm tra mã và các hợp đồng tính toán
+# Code and computational checks
 python -m ruff check src tests scripts
 python -m pytest -m "not locked_environment"
 ```
 
-[Hướng dẫn tái lập](docs/REPRODUCIBILITY.md) mô tả môi trường, dữ liệu và đối chiếu output. [Giao thức độ nhạy](docs/DECISION_SENSITIVITY_PROTOCOL.md) cố định learner, fold và lưới chi phí trước khi sinh báo cáo.
+The [reproduction guide](docs/REPRODUCIBILITY.md) covers environments, data, and output comparisons. The [sensitivity protocol](docs/DECISION_SENSITIVITY_PROTOCOL.md) fixes learners, folds, and the cost grid before report generation.
 
-## Cấu trúc dự án
+## Repository structure
 
 ```text
 src/telco_churn/
-  api.py, planner/              API và Campaign Planner
+  api.py, planner/              API and Campaign Planner
   dashboard.py, webui/          Research Console
-  criteo_data.py                Chia nhóm và kiểm tra dữ liệu Criteo
-  cost_aware_benchmark.py        Huấn luyện, khóa quy tắc và confirmation
-  criteo_expanded.py             So sánh mở rộng với R/X-learner
-  frozen_policy.py             Khoảng tin cậy cho quy tắc đã khóa
-  criteo_scoring.py              Chấm CSV theo quyết định đã ghi nhận
-  value_allocation.py           Phân bổ dưới trần tiền và số lượt
-artifacts/benchmarks/           Model bundle và model card Criteo
-configs/, data/                 Hợp đồng dữ liệu và manifest chia tập
-examples/                      CSV và request API mẫu
-docs/                          Phương pháp, kết quả, sử dụng và tái lập
-reports/                       Báo cáo, bảng số liệu và manifest lần chạy
-scripts/, tests/               Lệnh tái lập và kiểm chứng phần mềm
-kaggle/                        Bộ chạy Criteo GPU và Lenta CPU
-locks/, notebooks/, sql/        Môi trường, phân tích và truy vấn dữ liệu
+  criteo_data.py                Criteo data roles and validation
+  cost_aware_benchmark.py       Training, rule freezing, confirmation
+  criteo_expanded.py            Expanded R/X-learner comparison
+  frozen_policy.py              Confidence intervals for fixed rules
+  criteo_scoring.py             CSV scoring using the recorded decision
+  value_allocation.py           Monetary and contact budget allocation
+artifacts/benchmarks/           Criteo model bundles and model cards
+configs/, data/                 Data contracts and split manifests
+examples/                       Example CSV inputs and API requests
+docs/                           Methods, results, usage, reproduction
+docs/vi/, README.vi.md          Separate Vietnamese documentation
+reports/                        Reports, tables, run manifests
+scripts/, tests/                Reproduction and software checks
+kaggle/                         Criteo GPU and Lenta CPU runners
+locks/, notebooks/, sql/        Environments, analyses, data queries
 ```
 
-Chi tiết module nằm trong [bản đồ mã nguồn](docs/CODE_MAP.md). Dữ liệu và phương pháp bên ngoài được dẫn nguồn tại [data card](docs/DATA_CARD.md), [Orange data card](docs/ORANGE_UPLIFT_DATA_CARD.md) và [tài liệu tham khảo](docs/RELATED_WORK.md).
+See the [code map](docs/CODE_MAP.md) for modules. External data and methods are attributed in the [data card](docs/DATA_CARD.md), [Orange data card](docs/ORANGE_UPLIFT_DATA_CARD.md), and [references](docs/RELATED_WORK.md).
 
-**Tác giả:** [ThanhDatVN](https://github.com/ThanhDatVN).
+**Author:** [ThanhDatVN](https://github.com/ThanhDatVN).
 
-Thông tin trích dẫn phần mềm: [CITATION.cff](CITATION.cff).
+Software citation metadata: [CITATION.cff](CITATION.cff).

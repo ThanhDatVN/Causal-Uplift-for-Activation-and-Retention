@@ -1,20 +1,22 @@
-# Chạy dịch vụ và container
+# Services and containers
 
-## Hai dịch vụ
+**English** | [Tiếng Việt](vi/DEPLOYMENT.md)
 
-| Dịch vụ | Địa chỉ mặc định | Nội dung |
+## Services
+
+| Service | Default address | Purpose |
 |---|---|---|
-| API / Planner | `127.0.0.1:8000` | Chấm điểm churn, xem trước và xuất kế hoạch |
-| Research Console | `127.0.0.1:8050` | Đọc báo cáo, nguồn và trạng thái kiểm tra |
+| API / Planner | `127.0.0.1:8000` | Churn scoring, campaign preview, exports |
+| Research Console | `127.0.0.1:8050` | Saved reports, sources, check status |
 
-Chạy trực tiếp trong environment đã cài package:
+Run directly in the installed environment:
 
 ```powershell
 $env:TELCO_MODEL_PATH = "runs/quick/model/champion.joblib"
 python -m uvicorn telco_churn.api:app --host 127.0.0.1 --port 8000
 ```
 
-Ở terminal khác, chạy `python -m telco_churn.dashboard`. `TELCO_ARTIFACT_ROOT` chọn thư mục gốc báo cáo; `TELCO_CONSOLE_HOST` và `TELCO_CONSOLE_PORT` điều chỉnh console.
+In a separate terminal, run `python -m telco_churn.dashboard`. `TELCO_ARTIFACT_ROOT` selects the report root; `TELCO_CONSOLE_HOST` and `TELCO_CONSOLE_PORT` configure the Console.
 
 ## Docker Compose
 
@@ -25,14 +27,14 @@ python -m telco_churn.deployment_smoke --dsn "postgresql://telco:local-developme
 docker compose down
 ```
 
-Compose khởi động API, console và PostgreSQL phục vụ kiểm tra schema. Database dùng tmpfs cho phiên chạy cục bộ. Các cổng được bind localhost; dịch vụ chưa có lớp đăng nhập và không tự gửi email, SMS hoặc ưu đãi.
+Compose starts the API, Console, and PostgreSQL for schema checks. The database uses tmpfs for the local session. Ports bind to localhost; services have no authentication layer and do not send emails, SMS, or offers automatically.
 
-API image dùng bundle ở `artifacts/models/champion.joblib`. Console image chứa snapshot `reports/` và các tài liệu được dùng để trích dẫn. Runtime chạy bằng user không phải root, filesystem chỉ đọc và thư mục tạm riêng. Console có bộ dependency gọn để đọc artifact.
+The API image uses `artifacts/models/champion.joblib`. The Console image includes a `reports/` snapshot and cited documents. Runtime uses a non-root user, read-only filesystem, and private temporary directory. Console dependencies are reduced to those needed for artifact inspection.
 
-## Kiểm tra
+## Checks
 
-`/health/ready` cho biết trạng thái sẵn sàng của từng dịch vụ. `/api/deployment` ở console trả content digest của snapshot bằng chứng. Khi rebuild hoặc thay artifact, đối chiếu digest để biết hai instance có phục vụ cùng dữ liệu hay không.
+`/health/ready` reports readiness for each service. Console endpoint `/api/deployment` returns the evidence snapshot's content digest. Compare digests after rebuilding or replacing artifacts to determine whether instances serve identical data.
 
-[Deployment smoke lịch sử](../reports/deployment/DEPLOYMENT_SMOKE.md) ghi kết quả 12 kiểm tra cùng thời điểm và môi trường của lần chạy đó. Chạy smoke sau build mới để kiểm parity, schema và snapshot hiện tại. [API performance](../reports/api/PERFORMANCE_REPORT.md) lưu số đo latency của lần benchmark tương ứng.
+The [historical deployment smoke](../reports/deployment/DEPLOYMENT_SMOKE.md) records 12 checks with its run time and environment. Run smoke checks after a new build to evaluate current parity, schema, and snapshot. [API performance](../reports/api/PERFORMANCE_REPORT.md) stores latency from its recorded benchmark.
 
-[Hướng dẫn sử dụng](USAGE.md) mô tả CSV, planner và replay; [tái lập](REPRODUCIBILITY.md) mô tả cách tạo model từ nguồn.
+[Usage](USAGE.md) covers CSV, Planner, and replay; [reproducibility](REPRODUCIBILITY.md) covers model creation from source.

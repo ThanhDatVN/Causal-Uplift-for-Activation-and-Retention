@@ -22,8 +22,9 @@ Cài theo khoảng phiên bản không bảo đảm khớp snapshot. Marker `loc
 | Orange | `python -m telco_churn.orange_data --help` | OpenML 45580, checksum và schema |
 | Hillstrom | `python -m telco_churn.hillstrom_data fetch` | SHA-256, hashed split |
 | Lenta | `python -m telco_churn.lenta_data --help` | SHA-256, schema và split |
+| Criteo | `python -m telco_churn.criteo_data --fetch --output data/processed/criteo-v2.1` | SHA-256 nguồn, nhóm đặc trưng, role và phiên bản pandas; cần extra `research` |
 
-Loader tải file vào `data/raw/`; repository giữ manifest và mã kiểm tra. Hillstrom chia role trước khi lấy outcome development. Confirmation không tham gia các so sánh công bố.
+Loader tải file vào `data/raw/`; repository giữ manifest và mã kiểm tra. Hillstrom chia role trước khi lấy outcome development; các so sánh Hillstrom đã công bố chỉ dùng development. Hai nghiên cứu Criteo có kết quả confirmation riêng, được đọc sau khi khóa selection.
 
 ## Benchmark IBM
 
@@ -52,7 +53,7 @@ python -m telco_churn.r1_repair --help
 python -m telco_churn.research_runner --help
 ```
 
-Tra seed, source digest và cấu hình trong manifest ở [chỉ mục báo cáo](../reports/README.md). [Kaggle CPU kit](../kaggle/README.md) cung cấp bộ chạy Lenta development mở rộng.
+Tra seed, source digest và cấu hình trong manifest ở [chỉ mục báo cáo](../reports/README.md). [Các bộ chạy Kaggle](../kaggle/README.md) gồm Criteo GPU và Lenta CPU.
 
 ## Chính sách cố định và benchmark Criteo
 
@@ -85,6 +86,15 @@ python scripts/browser_smoke.py --model runs/quick/model/champion.joblib
 ```
 
 Ghi lần chạy mới vào `runs/` để so sánh với `reports/`. Digest nhận diện artifact cụ thể; khác byte do serialization hoặc metadata cần đối chiếu thêm metric và prediction.
+
+Hình tổng hợp confirmation trên README được dựng trực tiếp từ hai cặp `SELECTION.json` / `RESULT.json` đã công bố:
+
+```powershell
+python scripts/build_confirmation_figure.py
+python scripts/check_docs.py
+```
+
+Script đối chiếu selection digest trước khi vẽ; [metadata của hình](assets/criteo-confirmation.json) giữ số liệu gốc, checksum input, renderer và PNG. Lệnh này không huấn luyện lại hay chọn lại chính sách.
 
 [Bản ghi kiểm chứng ngày 23/12/2026](../reports/verification/VALIDATION.md) lưu kết quả kiểm thử, phiên bản môi trường và kiểm tra Chrome trên model được tái lập.
 

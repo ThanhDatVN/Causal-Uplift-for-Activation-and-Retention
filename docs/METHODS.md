@@ -8,6 +8,7 @@
 | Orange/OpenML 45580, 11.896 hàng | Bản ghi khách hàng; churn và treatment | Uplift có điều kiện theo giả định phân bổ |
 | Hillstrom, 64.000 hàng | Khách hàng; conversion hai tuần sau email | Mens/No Email và Womens/No Email riêng biệt |
 | Lenta, 687.029 hàng nguồn | Khách hàng; phản hồi SMS | Exploratory trên mẫu development 60.000 hàng |
+| Criteo Uplift v2.1, 13.979.592 hàng nguồn | Bản ghi ẩn danh; conversion chính, visit phụ | Hai nghiên cứu khóa chính sách trước confirmation, chia role theo nhóm đặc trưng |
 | Temporal lab | Customer-month; churn mô phỏng | Kiểm tra chính sách khi biết truth và có drift |
 
 Mỗi nhánh giữ nguyên nhãn, thời gian quan sát và đơn vị đo. Conversion sau email, phản hồi SMS và churn là các endpoint khác nhau; kết quả được báo cáo riêng theo nguồn.
@@ -72,6 +73,8 @@ Kiểm thử vận hành xét schema, hard cap, row-key alignment, API/batch par
 ## Criteo và quy tắc cá nhân cố định
 
 [Giao thức Criteo](FROZEN_POLICY_PROTOCOL.md) chia role theo hash của `f0`–`f11` đã chuẩn hóa float32. Nhóm có đặc trưng giống nhau giữ chung role. `treatment`, `conversion`, `visit`, `exposure` không đi vào feature. Mỗi model học trên train; lựa chọn family và ngưỡng chỉ dùng validation. Quy tắc áp dụng là `score > threshold`, có thể để trống lượt liên hệ; không xếp lại top-k trên confirmation.
+
+[Nghiên cứu mở rộng](CRITEO_EXPANDED_PROTOCOL.md) bổ sung dữ liệu development, cây sâu và R/X-learner. Toàn bộ 3.142.412 hàng confirmation ban đầu được cách ly; 3.557.419 hàng confirmation mới chỉ lấy từ các nhóm đặc trưng chưa dùng. [Selection ban đầu](../reports/criteo_cost_aware/SELECTION.json) và [selection mở rộng](../reports/criteo_expanded/SELECTION.json) ghi model digest, ngưỡng và môi trường trước khi đánh giá cohort tương ứng. Giá trị tuyệt đối giữa hai cohort không dùng làm learning curve.
 
 Giá trị net dùng chênh lệch arm means của `policy × conversion` trừ `c/m × contact rate`, trên toàn bộ khách hàng đủ điều kiện. Phân bổ ngẫu nhiên xác suất không đổi và các khách hàng IID là các giả định của phép đánh giá; audit khả năng dự báo assignment chỉ là diagnostic.
 

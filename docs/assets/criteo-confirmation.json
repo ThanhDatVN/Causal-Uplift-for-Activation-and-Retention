@@ -1,0 +1,34 @@
+{
+  "description": "Recorded challenger-reference contrasts; no refitting or reselection.",
+  "source_sha256": {
+    "reports/criteo_cost_aware/RESULT.json": "cc505d64cf68bac6312dc365eaf23d77bd2e50f25faf4bcabd171ae9a6ff4f83",
+    "reports/criteo_cost_aware/SELECTION.json": "b07af0232f2db37181f74706e15661021e9d876e54cd8823207fe190d1a0bc5e",
+    "reports/criteo_expanded/RESULT.json": "bffc65282531a210f4860e09a5ffd297578f372ab43492f46b4d16bbe36aa29c",
+    "reports/criteo_expanded/SELECTION.json": "c8eb749eacddcb221ed91cda5f4b9dde2ceb0b111a8d025bc8a4ee69a3ff5e41"
+  },
+  "figure_sha256": "fc7b097c22347c332de7cb7f755d8a7b15f00b5c57f4b3f9a40e3e295159d264",
+  "renderer_sha256": "87b0dc3b17990adc10d3fe3212c9231a7bc171fbd7a71bec8486f264f11055f2",
+  "matplotlib": "3.11.2",
+  "studies": [
+    {
+      "study": "criteo_cost_aware",
+      "label": "Initial study",
+      "challenger": "T-Logistic",
+      "status": "NO_PROMOTION",
+      "estimate": -3.2486604187167975e-06,
+      "ci_low": -0.0001291817112813701,
+      "ci_high": 0.00012169275243507346,
+      "n_units": 3142412
+    },
+    {
+      "study": "criteo_expanded",
+      "label": "Expanded study",
+      "challenger": "S-CatBoost",
+      "status": "NO_PROMOTION",
+      "estimate": 2.681277623148637e-05,
+      "ci_low": -4.625050979391506e-05,
+      "ci_high": 0.00010046747216921274,
+      "n_units": 3557419
+    }
+  ]
+}

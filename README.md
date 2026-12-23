@@ -4,32 +4,57 @@
 [![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![FastAPI](https://img.shields.io/badge/FastAPI-campaign%20planner-009688?logo=fastapi&logoColor=white)](docs/USAGE.md)
 
-**Đánh giá và lập kế hoạch liên hệ khách hàng theo rủi ro, tác động can thiệp và ngân sách.** Dự án kết hợp benchmark dự báo churn, so sánh chính sách uplift trên dữ liệu chiến dịch, và ứng dụng lập kế hoạch có thể xuất và tái lập quyết định.
+**Đánh giá chính sách liên hệ khách hàng và phân bổ ngân sách từ dữ liệu.** Repository gồm benchmark dự báo churn, thí nghiệm uplift có confirmation riêng, bộ phân bổ theo chi phí từng khách hàng, cùng CSV/API và giao diện đọc kết quả.
 
 [Sử dụng](docs/USAGE.md) · [Phương pháp](docs/METHODS.md) · [Kết quả](docs/RESULTS.md) · [Tái lập](docs/REPRODUCIBILITY.md) · [Mã nguồn](docs/CODE_MAP.md)
 
-## Luồng xử lý
+## Các thành phần
+
+| Thành phần | Đầu vào | Đầu ra |
+|---|---|---|
+| Dự báo rủi ro và Campaign Planner | Snapshot IBM, giả định kinh tế và điều kiện liên hệ | Điểm churn, kế hoạch theo kịch bản, CSV và gói replay |
+| Đánh giá chính sách uplift | Dữ liệu có treatment và outcome, chia train/validation/confirmation | So sánh với reference, khoảng tin cậy và quyết định giữ hoặc thay quy tắc |
+| Phân bổ ngân sách | Ước lượng tác động, giá trị kết quả và chi phí từng người | Danh sách thỏa cả trần tiền và số lượt, trạng thái solver và gap |
+
+Điểm churn dự báo rủi ro trong mẫu IBM. Ước lượng uplift mô tả chênh lệch kết quả khi có và không có can thiệp theo giả định nhận dạng của từng nguồn. Giá trị tiền trong Planner được tính từ các giả định người dùng nhập.
 
 ```mermaid
-flowchart LR
-    A[Snapshot khách hàng] --> B[Kiểm tra dữ liệu]
-    B --> C[Mô hình rủi ro]
-    C --> D[Ngân sách và điều kiện liên hệ]
-    D --> E[Danh sách và giải thích]
-    E --> F[CSV và gói tái lập]
-    G[Dữ liệu chiến dịch] --> H[Chia tập và cross-fitting]
-    H --> I[So sánh giá trị chính sách]
-    I --> J[Độ nhạy chi phí và tỷ lệ liên hệ]
+flowchart TB
+    subgraph Research[Đánh giá trên Criteo]
+        A[Dữ liệu và nhóm đặc trưng] --> B[Train: học mô hình]
+        B --> C[Validation: chọn family và ngưỡng]
+        C --> D[Khóa selection và model digest]
+        D --> E[Confirmation: so sánh hai quy tắc]
+        E --> F[Quyết định và CSV scoring]
+    end
+    subgraph Allocation[Phân bổ cho campaign riêng]
+        G[Ước lượng tác động do người dùng cung cấp] --> H[Giá trị và chi phí từng khách hàng]
+        H --> I[Tối ưu dưới trần tiền và số lượt]
+        I --> J[Danh sách, solver gap và metadata]
+    end
 ```
 
-Hai luồng phục vụ hai câu hỏi khác nhau. Mô hình IBM ước lượng xác suất churn trong mẫu. Nhánh uplift ước lượng chênh lệch kết quả khi có và không có can thiệp. Planner hiện dùng điểm rủi ro cùng các giả định do người dùng nhập; số tiền hiển thị là giá trị theo kịch bản.
+Schema IBM, đặc trưng ẩn danh Criteo và ước lượng đầu vào của bộ phân bổ có hợp đồng riêng trong [hướng dẫn sử dụng](docs/USAGE.md).
 
-## Kết quả thực nghiệm
+## Kết quả confirmation chính
+
+Hai nghiên cứu Criteo chọn mô hình và ngưỡng trên validation trước khi đọc outcome confirmation. Reference là control-Logistic được tối ưu ngưỡng riêng trên validation. Ở tỷ số chi phí/giá trị conversion **`c/m = 0,001`**:
+
+| Nghiên cứu | Confirmation | Challenger đã khóa | Chênh lệch net / 1.000 so với reference | Khoảng đồng thời 95% |
+|---|---:|---|---:|---:|
+| [Ban đầu, 5 recipe](reports/criteo_cost_aware/REPORT.md) | 3.142.412 | T-Logistic | −0,003 | [−0,129; +0,122] |
+| [Mở rộng, 9 recipe với R/X-learner](reports/criteo_expanded/REPORT.md) | 3.557.419 mới | S-CatBoost | +0,027 | [−0,046; +0,100] |
+
+![Chênh lệch net giữa challenger và reference trên hai cohort confirmation Criteo](docs/assets/criteo-confirmation.png)
+
+**Cả hai nghiên cứu giữ `NO_PROMOTION`.** Tiêu chí thay thế yêu cầu hai cận dưới chính cùng dương, chênh lệch điểm ít nhất +0,1 net/1.000 so với reference và đạt trần liên hệ. Trong nghiên cứu đầu, T-Logistic liên hệ 5,01% so với 10,01% của reference, nhưng chưa có kiểm định noninferiority để kết luận giữ nguyên hiệu quả.
+
+Net được đo bằng conversion-equivalent trên **toàn cohort**, sau khi trừ chi phí liên hệ. Khoảng Clopper–Pearson/Bonferroni chia sẻ mức family-wise 95% cho hai đối chiếu chính **trong từng nghiên cứu**. Criteo gộp thử nghiệm và subsample không đồng nhất; diễn giải causal có điều kiện trên giả định IID và exchangeability của bản dữ liệu phát hành. Hai cohort confirmation khác nhau; chênh lệch giá trị tuyệt đối giữa hai đợt không phải learning curve. [Phương pháp](docs/METHODS.md) · [Kết quả đầy đủ](docs/RESULTS.md) · [Dữ liệu của hình](docs/assets/criteo-confirmation.json).
+
+## Các benchmark bổ sung
 
 | Phân tích | Kết quả | Báo cáo |
 |---|---|---|
-| Criteo mở rộng, 3.557.419 hàng confirmation mới | Chín recipe; S-CatBoost hơn baseline **+0,027/1.000**, CI **[−0,046; +0,100]**; **`NO_PROMOTION`** | [R/X và dữ liệu mở rộng](reports/criteo_expanded/REPORT.md) |
-| Criteo, 3.142.412 hàng confirmation | T-Logistic liên hệ **5,01%**, net **+0,898/1.000**; baseline liên hệ **10,01%**, net **+0,901/1.000**. Quyết định **`NO_PROMOTION`** | [Confirmation và chi phí](reports/criteo_cost_aware/REPORT.md) |
 | IBM Telco, 1.409 khách hàng test | Logistic: AP **0,6396**, ROC-AUC **0,8499**, Brier **0,1345** | [Benchmark](reports/benchmark/BENCHMARK_REPORT.md) |
 | Lựa chọn mô hình trên development | CatBoost hơn Logistic **0,0088 AP** trong repeated CV, dưới ngưỡng thay thế **0,010** đã khai báo | [Bảng mô hình](reports/benchmark/benchmark_table.csv) |
 | Orange, chính sách đã khóa | Ước lượng DR trong nhóm được liên hệ **+3,331 điểm %**, CI 95% **[−1,507; +8,269]**; quyết định **`NO_LAUNCH`** | [Quyết định](reports/uplift/locked_policy_decision.json) |
@@ -39,8 +64,6 @@ Hai luồng phục vụ hai câu hỏi khác nhau. Mô hình IBM ước lượng
 | Temporal lab mô phỏng, liên hệ 20% | Giá trị thật trong simulator: risk-HGB **−2.813**, S-HGB **+1.133**, oracle-value **+5.815** đơn vị | [Temporal lab](reports/temporal_lab/TEMPORAL_LAB_REPORT.md) |
 
 Các kết quả Hillstrom và Lenta là phân tích development; biến thiên giữa fold không phải khoảng tin cậy tổng thể. Orange còn vấn đề về cơ chế phân bổ và ít sự kiện. [Báo cáo kết quả](docs/RESULTS.md) giải thích thiết kế và đơn vị đo của từng bảng.
-
-Criteo chốt mô hình và ngưỡng trước confirmation. Chênh lệch T-Logistic so với baseline là **−0,003/1.000**, khoảng đồng thời 95% **[−0,129; +0,122]**; chưa chứng minh được ưu thế. Số lượt liên hệ quan sát giảm gần một nửa, nhưng không có kiểm định noninferiority để kết luận giữ nguyên hiệu quả. Điểm sử dụng chính là đánh giá giá trị cùng chi phí và tải liên hệ bằng một quy trình có thể kiểm tra lại.
 
 ## Campaign Planner
 
@@ -69,7 +92,7 @@ Linux/macOS: kích hoạt bằng `source .venv/bin/activate`, đặt biến bằ
 
 Lần chạy quick kiểm tra pipeline với ngân sách tìm kiếm nhỏ hơn benchmark đầy đủ. Xem [hướng dẫn sử dụng](docs/USAGE.md) cho CSV, batch và kiểm tra gói xuất.
 
-## Chấm CSV với chính sách đã kiểm chứng
+## Chấm CSV theo quyết định confirmation
 
 [Model bundle Criteo](artifacts/benchmarks/criteo_cost_aware_v1/MODEL_CARD.md) và CSV mẫu chạy bằng CPU:
 
@@ -111,21 +134,23 @@ python -m pytest -m "not locked_environment"
 ## Cấu trúc dự án
 
 ```text
-configs/       Hợp đồng dữ liệu và cấu hình thí nghiệm
-data/          Dữ liệu IBM và manifest chia tập
 src/telco_churn/
-  api.py       API và Campaign Planner
-  policy.py    Quy tắc kinh tế theo kịch bản
-  allocation.py  Phân bổ theo trần liên hệ, thứ tự ổn định
-  candidates.py  Các recipe so sánh chính sách
-  decision_sensitivity.py  Phân tích chi phí và tỷ lệ liên hệ
-docs/          Phương pháp, kết quả, sử dụng và tái lập
-notebooks/     Phân tích dữ liệu và đọc kết quả
-reports/       Báo cáo, bảng số liệu và manifest các lần chạy
-scripts/       Lệnh tái lập và kiểm tra giao diện
-tests/         Kiểm thử dữ liệu, estimator, API và quyết định
-kaggle/        Bộ chạy nghiên cứu trên Kaggle CPU
-locks/         Snapshot dependency của môi trường và dịch vụ
+  api.py, planner/              API và Campaign Planner
+  dashboard.py, webui/          Research Console
+  criteo_data.py                Chia nhóm và kiểm tra dữ liệu Criteo
+  cost_aware_benchmark.py        Huấn luyện, khóa quy tắc và confirmation
+  criteo_expanded.py             So sánh mở rộng với R/X-learner
+  frozen_policy.py             Khoảng tin cậy cho quy tắc đã khóa
+  criteo_scoring.py              Chấm CSV theo quyết định đã ghi nhận
+  value_allocation.py           Phân bổ dưới trần tiền và số lượt
+artifacts/benchmarks/           Model bundle và model card Criteo
+configs/, data/                 Hợp đồng dữ liệu và manifest chia tập
+examples/                      CSV và request API mẫu
+docs/                          Phương pháp, kết quả, sử dụng và tái lập
+reports/                       Báo cáo, bảng số liệu và manifest lần chạy
+scripts/, tests/               Lệnh tái lập và kiểm chứng phần mềm
+kaggle/                        Bộ chạy Criteo GPU và Lenta CPU
+locks/, notebooks/, sql/        Môi trường, phân tích và truy vấn dữ liệu
 ```
 
 Chi tiết module nằm trong [bản đồ mã nguồn](docs/CODE_MAP.md). Dữ liệu và phương pháp bên ngoài được dẫn nguồn tại [data card](docs/DATA_CARD.md), [Orange data card](docs/ORANGE_UPLIFT_DATA_CARD.md) và [tài liệu tham khảo](docs/RELATED_WORK.md).

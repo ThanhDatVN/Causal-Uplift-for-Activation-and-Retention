@@ -4,7 +4,7 @@ Các tên module trong `src/telco_churn/` là điểm chạy công khai qua `pyt
 
 | Luồng | Điểm vào và thành phần chính |
 |---|---|
-| Demo giữ chân & Giải thích AI | `api.py` phục vụ `/planner/`; `assistant.py` cung cấp giải thích AI cho từng khách hàng (log-odds, kịch bản đối thực What-If) và trợ lý bằng chứng X09; `schema.py`, `features.py`, `train.py`, `batch.py`, `policy.py`, `allocation.py` xử lý dữ liệu và quyết định; `replay.py` kiểm chứng gói xuất. |
+| Dự báo rủi ro và lập kế hoạch | `api.py` phục vụ `/planner/`; `schema.py`, `features.py`, `train.py`, `batch.py`, `policy.py`, `allocation.py` xử lý dữ liệu và quyết định. `assistant.py` giải thích đóng góp vào điểm dự báo và chấm lại kịch bản thay feature; `replay.py` đối chiếu gói xuất. |
 | Đọc bằng chứng | `dashboard.py` phục vụ `webui/`; `evidence.py` đọc các báo cáo, claim ledger và trạng thái gate; `assistant.py` phục vụ truy vấn bằng chứng có trích dẫn SHA-256. |
 | Dữ liệu và benchmark | `data.py`, `orange_data.py`, `hillstrom_data.py`, `lenta_data.py` kiểm nguồn; `orange_benchmark.py`, `screening.py`, `model_tournament.py`, `external_replication.py` chạy các nhánh đánh giá. |
 | Suy luận và thí nghiệm | `evaluation.py`, `uplift.py`, `policy_comparison.py`, `inference.py`, `validity_suite.py`, `r1_repair.py`, `fresh_evaluator.py` chứa estimator và nghiên cứu kiểm định. `decision_sensitivity.py` phân tích điểm hòa vốn và giá trị chính sách theo chi phí, tỷ lệ liên hệ. Các module nghiên cứu giữ tên ổn định để tái lập lệnh đã công bố. |

@@ -2,6 +2,7 @@
 
 | Nhánh | Điểm đọc chính | Dữ liệu máy đọc |
 |---|---|---|
+| Criteo, chính sách có chi phí | [Confirmation](criteo_cost_aware/REPORT.md) | [Selection](criteo_cost_aware/SELECTION.json), [kết quả](criteo_cost_aware/RESULT.json), [chi phí](criteo_cost_aware/cost_scenarios.csv) |
 | IBM EDA | [EDA report](eda/EDA_REPORT.md) | [Schema](eda/schema_profile.csv) |
 | IBM prediction | [Benchmark](benchmark/BENCHMARK_REPORT.md) | [Models](benchmark/benchmark_table.csv), [budget](benchmark/budget_metrics.csv) |
 | Orange | [Uplift benchmark](uplift/CAUSAL_BENCHMARK_REPORT.md) | [Locked decision](uplift/locked_policy_decision.json) |

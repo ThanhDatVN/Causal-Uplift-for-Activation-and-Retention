@@ -1,5 +1,15 @@
 # Kết quả thực nghiệm
 
+## Criteo: chính sách cố định có chi phí
+
+Trên 2.098.237 hàng train và 838.977 hàng validation, so sánh control-Logistic, T-Logistic, DR-Ridge và S/T-CatBoost qua ba seed. Chọn family và ngưỡng trên validation, công bố [selection](../reports/criteo_cost_aware/SELECTION.json), rồi mới đánh giá 3.142.412 hàng confirmation tách theo nhóm đặc trưng.
+
+Ở `c/m=0,001`, T-Logistic chọn 157.570 lượt liên hệ (5,01%), net **+0,898/1.000** so với không liên hệ; khoảng đồng thời 95% **[+0,649; +1,148]**. Baseline control-Logistic tự tối ưu ngưỡng chọn 314.442 lượt (10,01%), net **+0,901/1.000**. Chênh lệch challenger–baseline là **−0,003/1.000**, khoảng **[−0,129; +0,122]**. Quyết định giữ **`NO_PROMOTION`**.
+
+Giảm gần một nửa số lượt liên hệ với giá trị quan sát gần bằng nhau là một đánh đổi vận hành, chưa phải bằng chứng noninferiority hay ưu thế thống kê. S/T-CatBoost không đạt điều kiện thay thế đã định trước. Xem [toàn bộ recipe, đồ thị chi phí và lịch sử thực thi](../reports/criteo_cost_aware/REPORT.md). Dữ liệu được subsample không đồng nhất cho riêng tư; diễn giải causal có điều kiện trên các giả định của bản benchmark được phát hành.
+
+![Hai đối chiếu confirmation Criteo](../reports/criteo_cost_aware/primary_contrasts.png)
+
 ## IBM: dự báo rủi ro
 
 Kết quả trên cùng frozen test 1.409 hàng:

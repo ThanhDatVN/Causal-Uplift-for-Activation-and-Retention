@@ -37,3 +37,9 @@ File không có assignment ưu đãi, delivery, chi phí hoặc margin thực đ
 python -m telco_churn.data fetch
 python -m telco_churn.eda
 ```
+
+## Criteo Uplift v2.1
+
+[Nguồn Criteo](https://huggingface.co/datasets/criteo/criteo-uplift) có 13.979.592 hàng, 12 đặc trưng ẩn danh, assignment và các nhãn conversion/visit/exposure. SHA-256 file nén: `2716e1bf0fd157a93b5bf86924d9088419dfbac2022c6cd90030220634f616dc`. Nguồn công bố giấy phép CC-BY-NC-SA-4.0 và nonuniform privacy subsampling; không có campaign ID hoặc xác suất thiết kế gốc.
+
+[Manifest đã chốt](../reports/criteo_cost_aware/SELECTION.json) ghi các role và hash tương ứng. Chỉ dùng `f0`–`f11`; exposure là biến sau can thiệp, không dùng để lọc cohort hay tạo feature. Nhãn conversion là outcome chính. [Giao thức](FROZEN_POLICY_PROTOCOL.md) và [báo cáo](../reports/criteo_cost_aware/REPORT.md) mô tả các giả định khi diễn giải benchmark.

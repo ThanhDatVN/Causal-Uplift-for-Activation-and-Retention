@@ -47,6 +47,13 @@ def main() -> None:
     args.output.mkdir(parents=True, exist_ok=True)
     for path in (selection_path, result_path, args.confirmation / "OPENED.json"):
         shutil.copyfile(path, args.output / path.name)
+    for name in ("SECONDARY_VISIT.json", "EVALUATION_ENVIRONMENT.json"):
+        path = args.confirmation / name
+        if path.exists():
+            sidecar = json.loads(path.read_text())
+            if sidecar["selection_sha256"] != sha256(selection_path):
+                raise ValueError(f"{name} belongs to a different frozen selection")
+            shutil.copyfile(path, args.output / name)
     rows = pd.DataFrame(result["descriptive"])
     rows.to_csv(args.output / "cost_scenarios.csv", index=False, lineterminator="\n")
     validation = pd.DataFrame(selection["validation_grid"])
@@ -93,7 +100,7 @@ def main() -> None:
         ax.errorbar(
             point, i, xerr=[[point - low], [high - point]], fmt="o", color="#2968a3", capsize=5
         )
-        ax.text(high, i + 0.16, f" {point:+.3f} [{low:+.3f}, {high:+.3f}]", fontsize=9, ha="right")
+        ax.text(point, i + 0.16, f"{point:+.3f} [{low:+.3f}, {high:+.3f}]", fontsize=9, ha="center")
     ax.set_yticks([0, 1], ["vs adaptive reference", "vs no contact"])
     ax.axvline(0, color="#777777", lw=1, ls="--")
     ax.set(
@@ -144,6 +151,17 @@ def main() -> None:
             f"| {NAMES[row.family]} | {row.target_share:.1%} | {row.contact_rate:.2%} | {row.net_per_1000:+.3f} |"
         )
     audit = selection["assignment_audit"]
+    secondary_path = args.confirmation / "SECONDARY_VISIT.json"
+    if secondary_path.exists():
+        secondary = json.loads(secondary_path.read_text())
+        policies = secondary["policies"]
+        lines += [
+            "",
+            "## Secondary activation readout",
+            "",
+            f"The frozen challenger gives **{policies['challenger']['incremental_visits_per_1000']:+.3f} visits/1,000** versus no contact; the reference gives **{policies['reference']['incremental_visits_per_1000']:+.3f}**. The difference is **{secondary['challenger_minus_reference_visits_per_1000']:+.3f} visits/1,000**. These are descriptive point estimates for the predeclared secondary visit outcome, with zero visit cost and no currency conversion; they do not change the primary conversion decision.",
+            "",
+        ]
     lines += [
         "",
         "## Cost sensitivity",
@@ -168,6 +186,11 @@ def main() -> None:
         "- [Confirmation result](RESULT.json), [opening record](OPENED.json)",
         "- [Validation grid](validation_grid.csv), [policy summary](policy_summary.csv), [cost scenarios](cost_scenarios.csv)",
         "- [Protocol](../../docs/FROZEN_POLICY_PROTOCOL.md), [runner and CSV scoring](../../kaggle/COST_AWARE.md)",
+        "- [Execution history](EXECUTION.json), [original selection before artifact-transfer recovery](ORIGINAL_SELECTION.json)",
+        "- [Secondary visit readout](SECONDARY_VISIT.json), [evaluation environment and interoperability](EVALUATION_ENVIRONMENT.json)",
+        "- [CPU-ready bundle and example](../../artifacts/benchmarks/criteo_cost_aware_v1/MODEL_CARD.md)",
+        "",
+        "The original training finished before an artifact-transfer connection failure. A recovery fit preserved both primary rule dictionaries exactly before confirmation; GPU tree fits can vary. The training/confirmation source is [commit 381106b](https://github.com/ThanhDatVN/Causal-Uplift-for-Activation-and-Retention/tree/381106be4f083a563380cc1b7581a8925d535bf4). Later CSV scoring changes retain the reference according to NO_PROMOTION and do not change the historical confirmation.",
         "",
         "Source: [Criteo Uplift v2.1](https://huggingface.co/datasets/criteo/criteo-uplift), CC-BY-NC-SA-4.0; Diemert et al., *A Large Scale Benchmark for Uplift Modeling*, AdKDD 2018.",
         "",

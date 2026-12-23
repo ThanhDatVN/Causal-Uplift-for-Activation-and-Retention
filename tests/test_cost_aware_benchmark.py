@@ -5,6 +5,7 @@ import pytest
 from telco_churn import cost_aware_benchmark as benchmark
 from telco_churn.cost_aware_benchmark import decisions, net_value, threshold_grid
 from telco_churn.criteo_data import FEATURES, sha256
+from telco_churn.criteo_scoring import score_snapshot
 
 
 def test_frozen_threshold_preserves_ties_and_does_not_fill_a_quota():
@@ -59,6 +60,38 @@ def test_train_freeze_confirm_and_reject_changed_bundle(tmp_path, monkeypatch):
     assert opened[-1] == "confirmation.parquet"
     assert result["confirmation_units"] == 500
     assert set(result["primary_contrasts"]) == {"reference", "no_contact"}
+    snapshot = read_parquet(data / "confirmation.parquet")[list(FEATURES)]
+    snapshot.insert(0, "unit_id", [f"{i:06d}" for i in range(len(snapshot))])
+    snapshot.to_csv(tmp_path / "snapshot.csv", index=False)
+    metadata = score_snapshot(
+        tmp_path / "frozen",
+        tmp_path / "confirmation/RESULT.json",
+        tmp_path / "snapshot.csv",
+        tmp_path / "decisions.csv",
+    )
+    expected_role = "challenger" if result["status"] == "BENCHMARK_RULE_QUALIFIED" else "reference"
+    assert metadata["policy_role"] == expected_role
+    assert metadata["family"] == selection[expected_role]["family"]
+    exported = pd.read_csv(tmp_path / "decisions.csv", dtype={"unit_id": str})
+    assert exported.unit_id.iloc[0] == "000000"
+    assert metadata["output_sha256"] == sha256(tmp_path / "decisions.csv")
+    with pytest.raises(ValueError, match="must be new"):
+        score_snapshot(
+            tmp_path / "frozen",
+            tmp_path / "confirmation/RESULT.json",
+            tmp_path / "snapshot.csv",
+            tmp_path / "decisions.csv",
+        )
+    decision = json.loads((tmp_path / "confirmation/RESULT.json").read_text())
+    decision["selection_sha256"] = "wrong"
+    (tmp_path / "wrong.json").write_text(json.dumps(decision))
+    with pytest.raises(ValueError, match="do not match"):
+        score_snapshot(
+            tmp_path / "frozen",
+            tmp_path / "wrong.json",
+            tmp_path / "snapshot.csv",
+            tmp_path / "wrong.csv",
+        )
     with (tmp_path / "frozen/policy_bundle.joblib").open("ab") as stream:
         stream.write(b"changed")
     with pytest.raises(ValueError, match="model differs"):

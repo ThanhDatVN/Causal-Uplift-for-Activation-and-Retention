@@ -28,6 +28,7 @@ Hai luồng phục vụ hai câu hỏi khác nhau. Mô hình IBM ước lượng
 
 | Phân tích | Kết quả | Báo cáo |
 |---|---|---|
+| Criteo, 3.142.412 hàng confirmation | T-Logistic liên hệ **5,01%**, net **+0,898/1.000**; baseline liên hệ **10,01%**, net **+0,901/1.000**. Quyết định **`NO_PROMOTION`** | [Confirmation và chi phí](reports/criteo_cost_aware/REPORT.md) |
 | IBM Telco, 1.409 khách hàng test | Logistic: AP **0,6396**, ROC-AUC **0,8499**, Brier **0,1345** | [Benchmark](reports/benchmark/BENCHMARK_REPORT.md) |
 | Lựa chọn mô hình trên development | CatBoost hơn Logistic **0,0088 AP** trong repeated CV, dưới ngưỡng thay thế **0,010** đã khai báo | [Bảng mô hình](reports/benchmark/benchmark_table.csv) |
 | Orange, chính sách đã khóa | Ước lượng DR trong nhóm được liên hệ **+3,331 điểm %**, CI 95% **[−1,507; +8,269]**; quyết định **`NO_LAUNCH`** | [Quyết định](reports/uplift/locked_policy_decision.json) |
@@ -37,6 +38,8 @@ Hai luồng phục vụ hai câu hỏi khác nhau. Mô hình IBM ước lượng
 | Temporal lab mô phỏng, liên hệ 20% | Giá trị thật trong simulator: risk-HGB **−2.813**, S-HGB **+1.133**, oracle-value **+5.815** đơn vị | [Temporal lab](reports/temporal_lab/TEMPORAL_LAB_REPORT.md) |
 
 Các kết quả Hillstrom và Lenta là phân tích development; biến thiên giữa fold không phải khoảng tin cậy tổng thể. Orange còn vấn đề về cơ chế phân bổ và ít sự kiện. [Báo cáo kết quả](docs/RESULTS.md) giải thích thiết kế và đơn vị đo của từng bảng.
+
+Criteo chốt mô hình và ngưỡng trước confirmation. Chênh lệch T-Logistic so với baseline là **−0,003/1.000**, khoảng đồng thời 95% **[−0,129; +0,122]**; chưa chứng minh được ưu thế. Số lượt liên hệ quan sát giảm gần một nửa, nhưng không có kiểm định noninferiority để kết luận giữ nguyên hiệu quả. Điểm sử dụng chính là đánh giá giá trị cùng chi phí và tải liên hệ bằng một quy trình có thể kiểm tra lại.
 
 ## Campaign Planner
 
@@ -64,6 +67,16 @@ Linux/macOS: kích hoạt bằng `source .venv/bin/activate`, đặt biến bằ
 - **Research Console:** chạy `python -m telco_churn.dashboard`, mở <http://127.0.0.1:8050> để đọc báo cáo đã lưu.
 
 Lần chạy quick kiểm tra pipeline với ngân sách tìm kiếm nhỏ hơn benchmark đầy đủ. Xem [hướng dẫn sử dụng](docs/USAGE.md) cho CSV, batch và kiểm tra gói xuất.
+
+## Chấm CSV với chính sách đã kiểm chứng
+
+[Model bundle Criteo](artifacts/benchmarks/criteo_cost_aware_v1/MODEL_CARD.md) và CSV mẫu chạy bằng CPU:
+
+```powershell
+python -m telco_churn.cost_aware_benchmark score --frozen artifacts/benchmarks/criteo_cost_aware_v1 --decision reports/criteo_cost_aware/RESULT.json --input examples/criteo_snapshot.csv --output runs/criteo-decisions.csv
+```
+
+Lệnh giữ baseline theo `NO_PROMOTION`, bảo toàn ID có số 0 đầu, xuất quyết định cùng file metadata chứa ngưỡng và checksum. Bundle dùng không gian đặc trưng Criteo `f0`–`f11`; Campaign Planner IBM có schema riêng. [Hướng dẫn huấn luyện và tái lập](kaggle/COST_AWARE.md) mô tả chia tập, GPU runner và confirmation.
 
 ## Tái lập thí nghiệm
 

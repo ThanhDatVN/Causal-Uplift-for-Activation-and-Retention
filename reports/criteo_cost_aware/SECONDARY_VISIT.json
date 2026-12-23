@@ -1,0 +1,23 @@
+{
+  "role": "predeclared_secondary_visit_readout_descriptive_only",
+  "selection_sha256": "b07af0232f2db37181f74706e15661021e9d876e54cd8823207fe190d1a0bc5e",
+  "primary_result_sha256": "cc505d64cf68bac6312dc365eaf23d77bd2e50f25faf4bcabd171ae9a6ff4f83",
+  "source_sha256": "851cb6cf9faf7c3e789bcfe28a7e0cab398a3ac46ca8e1318af08ef466cfc4bd",
+  "n_units": 3142412,
+  "cost_ratio": 0,
+  "unit": "incremental visits per 1000 eligible; no monetary conversion",
+  "policies": {
+    "challenger": {
+      "family": "t_logistic",
+      "contacts": 157570,
+      "incremental_visits_per_1000": 7.135890852322967
+    },
+    "reference": {
+      "family": "control_logistic",
+      "contacts": 314442,
+      "incremental_visits_per_1000": 7.773912553211748
+    }
+  },
+  "challenger_minus_reference_visits_per_1000": -0.638021700888781,
+  "affects_primary_decision": false
+}

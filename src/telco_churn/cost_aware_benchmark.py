@@ -334,6 +334,7 @@ def main(argv: list[str] | None = None) -> int:
     evaluate.add_argument("--output", type=Path, required=True)
     score = commands.add_parser("score")
     score.add_argument("--frozen", type=Path, required=True)
+    score.add_argument("--decision", type=Path, required=True)
     score.add_argument("--input", type=Path, required=True)
     score.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
@@ -342,28 +343,13 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command == "confirm":
         confirm(args.data, args.frozen, args.output)
     else:
-        selection = json.loads((args.frozen / "SELECTION.json").read_text())
-        if sha256(args.frozen / "policy_bundle.joblib") != selection["model_sha256"]:
-            raise ValueError("changed model bundle")
-        frame = pd.read_csv(args.input)
-        if "unit_id" not in frame or frame.unit_id.isna().any() or frame.unit_id.duplicated().any():
-            raise ValueError("input needs a unique, non-null unit_id")
-        scores = predict_scores(
-            joblib.load(args.frozen / "policy_bundle.joblib"), frame[list(FEATURES)]
-        )
-        rule = selection["challenger"]
-        result = pd.DataFrame(
-            {
-                "unit_id": frame.unit_id,
-                "score": scores[rule["family"]],
-                "contact": decisions(scores[rule["family"]], rule["threshold"]),
-            }
-        )
-        if result.contact.mean() > 0.2:
-            raise ValueError(
-                "frozen rule exceeds 20% contact cap on this cohort; recalibration required"
+        from .criteo_scoring import score_snapshot
+
+        print(
+            json.dumps(
+                score_snapshot(args.frozen, args.decision, args.input, args.output), indent=2
             )
-        result.to_csv(args.output, index=False, lineterminator="\n")
+        )
     return 0
 
 

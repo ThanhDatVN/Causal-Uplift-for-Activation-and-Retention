@@ -12,7 +12,7 @@ LINK = re.compile(r"!?\[[^\]]*\]\(([^\s)]+)(?:\s+[^)]*)?\)")
 
 def main() -> int:
     paths = [ROOT / "README.md"]
-    for directory in ("docs", "reports", "kaggle"):
+    for directory in ("docs", "reports", "kaggle", "artifacts", "examples"):
         paths.extend(sorted((ROOT / directory).rglob("*.md")))
     errors = []
     for path in paths:

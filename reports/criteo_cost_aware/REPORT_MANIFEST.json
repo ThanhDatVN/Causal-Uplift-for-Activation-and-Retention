@@ -1,0 +1,19 @@
+{
+  "created_at_utc": "2026-12-23T14:24:48.384878+00:00",
+  "reporter_sha256": "5863947c3edbf5a99bd65abdb33d4886418ed3cf30d007314242b05eb28f817d",
+  "files": {
+    "cost_frontier.png": "8ad82a5a77c45c09c8488ffaa4c24c7a00996a7ed29602ff9ba5cc4c5e44c16d",
+    "cost_scenarios.csv": "5eb28548dab145d8fb08dc2b2bf0d180b168dc19bfa79ec47970a66aa38b8f46",
+    "EVALUATION_ENVIRONMENT.json": "91ebb9eb7761683746ea7d2643a98bdc641b9271f1c0d429e38e1359ca9176d7",
+    "EXECUTION.json": "72fe42e7997c6b5e4d6710533f1b71fc9213de288c2271d59b991c8e603fd28d",
+    "OPENED.json": "1781ad348bc9d02b1cfcc02e61235f113c8652bd39d6692280d210070ef1bfd2",
+    "ORIGINAL_SELECTION.json": "a2512568ec2a0381ffa6a5e957121119acc28d713665a129159037000d47028f",
+    "policy_summary.csv": "ccea5d654ed7f9d91dd759c3e74cad913f17bbcd8e1c0bf43f5fd66ff74bdcd6",
+    "primary_contrasts.png": "61188456163adbb80968be62c16ada4e3390939677ecd65eca98631a1970603d",
+    "REPORT.md": "cceee5044a29350f78aed6f21652841102f589630185440bbd0f4724fc2abc07",
+    "RESULT.json": "cc505d64cf68bac6312dc365eaf23d77bd2e50f25faf4bcabd171ae9a6ff4f83",
+    "SECONDARY_VISIT.json": "0a9944e455760130e266cd32c2258b7dbb07bcbbae9fb129c5533b08a8726f32",
+    "SELECTION.json": "b07af0232f2db37181f74706e15661021e9d876e54cd8823207fe190d1a0bc5e",
+    "validation_grid.csv": "1cfb996cba978dc31243b3d07dc85e72ecbde604546386d35f0ab5dfcd561e72"
+  }
+}

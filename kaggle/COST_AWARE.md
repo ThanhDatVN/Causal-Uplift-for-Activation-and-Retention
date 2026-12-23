@@ -51,10 +51,12 @@ python -m telco_churn.cost_aware_benchmark confirm --data data/processed/criteo-
 
 ## Score a compatible snapshot
 
-Input CSV requires unique `unit_id` and finite `f0` through `f11`. Scoring uses the frozen individual threshold and rejects a cohort exceeding the 20% contact cap. It does not silently switch to batch top-k.
+Input CSV requires unique `unit_id` and finite `f0` through `f11`. Scoring reads the matching confirmation decision: `NO_PROMOTION` retains the reference; `BENCHMARK_RULE_QUALIFIED` uses the challenger. It uses the frozen individual threshold and rejects a cohort exceeding the 20% contact cap. It does not silently switch to batch top-k.
 
 ```powershell
-python -m telco_churn.cost_aware_benchmark score --frozen runs/criteo-return/frozen --input snapshot.csv --output decisions.csv
+python -m telco_churn.cost_aware_benchmark score --frozen runs/criteo-return/frozen --decision runs/criteo-confirmation/RESULT.json --input snapshot.csv --output decisions.csv
 ```
 
-The output contains identifiers, scores and contact decisions. Criteo's feature mapping is anonymized; this model is for compatible benchmark data. The IBM Campaign Planner has its own schema and scenario-based economics.
+The output contains identifiers, scores and contact decisions. A sidecar metadata JSON records the retained policy, score kind and model/input/output digests. Identifiers preserve leading zeros. Criteo's feature mapping is anonymized; this model is for compatible benchmark data. The IBM Campaign Planner has its own schema and scenario-based economics.
+
+The [published bundle](../artifacts/benchmarks/criteo_cost_aware_v1/MODEL_CARD.md) can score the example immediately on CPU. Its original training/confirmation source is commit `381106be4f083a563380cc1b7581a8925d535bf4`; later scoring-interface changes do not alter that archived result. Exact archived confirmation requires that checkout because the confirmation command checks source digests. A new training run uses the current checkout and must keep its own source and selection together.

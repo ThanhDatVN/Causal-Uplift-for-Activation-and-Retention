@@ -1,0 +1,28 @@
+{
+  "selection_sha256": "b07af0232f2db37181f74706e15661021e9d876e54cd8823207fe190d1a0bc5e",
+  "recorded_after_confirmation_utc": "2026-12-23T14:24:46.522323+00:00",
+  "python": "3.12.16",
+  "platform": "Windows",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "catboost": "1.2.10",
+    "pyarrow": "26.0.1",
+    "joblib": "1.6.0"
+  },
+  "interoperability": {
+    "challenger": {
+      "contacts": 41949,
+      "net": 0.0009482201841479183,
+      "matches_training_validation": true
+    },
+    "reference": {
+      "contacts": 83898,
+      "net": 0.0009474529321577553,
+      "matches_training_validation": true
+    }
+  },
+  "note": "Both primary rules reproduced the cloud validation contact counts and net values exactly before confirmation. Training environment is preserved in SELECTION.json."
+}

@@ -1,0 +1,1389 @@
+{
+  "study": "criteo_cost_aware_fixed_rule_v1",
+  "selection_sha256": "b07af0232f2db37181f74706e15661021e9d876e54cd8823207fe190d1a0bc5e",
+  "primary_contrasts": {
+    "reference": {
+      "estimate": -3.2486604187167975e-06,
+      "ci_low": -0.0001291817112813701,
+      "ci_high": 0.00012169275243507346,
+      "confidence_level": 0.95,
+      "family_size": 2,
+      "n_units": 3142412,
+      "n_treated": 2671350,
+      "n_control": 471062,
+      "contacts_a": 157570,
+      "contacts_b": 314442,
+      "disagreement_units": 166948,
+      "cost_ratio": 0.001,
+      "components": [
+        {
+          "name": "treated_positive",
+          "successes": 29,
+          "trials": 2671350,
+          "coefficient": 1.0
+        },
+        {
+          "name": "treated_negative",
+          "successes": 1016,
+          "trials": 2671350,
+          "coefficient": -1.0
+        },
+        {
+          "name": "control_positive",
+          "successes": 1,
+          "trials": 471062,
+          "coefficient": -1.0
+        },
+        {
+          "name": "control_negative",
+          "successes": 150,
+          "trials": 471062,
+          "coefficient": 1.0
+        },
+        {
+          "name": "contact_positive",
+          "successes": 5038,
+          "trials": 3142412,
+          "coefficient": -0.001
+        },
+        {
+          "name": "contact_negative",
+          "successes": 161910,
+          "trials": 3142412,
+          "coefficient": 0.001
+        }
+      ],
+      "method": "clopper_pearson_bonferroni",
+      "target": "iid_population_net_conversion_contrast_per_eligible_customer",
+      "policy_scope": "fixed_rule"
+    },
+    "no_contact": {
+      "estimate": 0.0008980277849292411,
+      "ci_low": 0.0006489981903120678,
+      "ci_high": 0.0011476139041216526,
+      "confidence_level": 0.95,
+      "family_size": 2,
+      "n_units": 3142412,
+      "n_treated": 2671350,
+      "n_control": 471062,
+      "contacts_a": 157570,
+      "contacts_b": 0,
+      "disagreement_units": 157570,
+      "cost_ratio": 0.001,
+      "components": [
+        {
+          "name": "treated_positive",
+          "successes": 6236,
+          "trials": 2671350,
+          "coefficient": 1.0
+        },
+        {
+          "name": "treated_negative",
+          "successes": 0,
+          "trials": 2671350,
+          "coefficient": -1.0
+        },
+        {
+          "name": "control_positive",
+          "successes": 653,
+          "trials": 471062,
+          "coefficient": -1.0
+        },
+        {
+          "name": "control_negative",
+          "successes": 0,
+          "trials": 471062,
+          "coefficient": 1.0
+        },
+        {
+          "name": "contact_positive",
+          "successes": 157570,
+          "trials": 3142412,
+          "coefficient": -0.001
+        },
+        {
+          "name": "contact_negative",
+          "successes": 0,
+          "trials": 3142412,
+          "coefficient": 0.001
+        }
+      ],
+      "method": "clopper_pearson_bonferroni",
+      "target": "iid_population_net_conversion_contrast_per_eligible_customer",
+      "policy_scope": "fixed_rule"
+    }
+  },
+  "contact_cap_pass": true,
+  "status": "NO_PROMOTION",
+  "assignment_audit": {
+    "training_only": true,
+    "n": 500000,
+    "auc": 0.5060141927191448,
+    "flag": false,
+    "note": "Predictability diagnostic; passing does not establish exchangeability."
+  },
+  "causal_interpretation": "Conditional on released-benchmark exchangeability and IID assumptions; not verified advertiser effects.",
+  "descriptive": [
+    {
+      "family": "control_logistic",
+      "target_share": 0,
+      "cost_ratio": 0,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.01,
+      "cost_ratio": 0,
+      "contact_rate": 0.009951591325389541,
+      "net_per_1000": 0.55370089402242
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.01,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.009951591325389541,
+      "net_per_1000": 0.5487250983597253
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.01,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.009951591325389541,
+      "net_per_1000": 0.5437493026970305
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.01,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.009951591325389541,
+      "net_per_1000": 0.5288219157089461
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.01,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.009951591325389541,
+      "net_per_1000": 0.5039429373954722
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.01,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.009951591325389541,
+      "net_per_1000": 0.45418498076852454
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.025,
+      "cost_ratio": 0,
+      "contact_rate": 0.025021543960499132,
+      "net_per_1000": 0.7739313583901054
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.025,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.025021543960499132,
+      "net_per_1000": 0.7614205864098559
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.025,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.025021543960499132,
+      "net_per_1000": 0.7489098144296062
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.025,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.025021543960499132,
+      "net_per_1000": 0.7113774984888577
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.025,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.025021543960499132,
+      "net_per_1000": 0.6488236385876097
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.025,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.025021543960499132,
+      "net_per_1000": 0.523715918785114
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.05,
+      "cost_ratio": 0,
+      "contact_rate": 0.05005486231595348,
+      "net_per_1000": 0.9095182145497805
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.05,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.05005486231595348,
+      "net_per_1000": 0.8844907833918038
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.05,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.05005486231595348,
+      "net_per_1000": 0.8594633522338271
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.05,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.05005486231595348,
+      "net_per_1000": 0.7843810587598968
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.05,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.05005486231595348,
+      "net_per_1000": 0.6592439029700131
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.05,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.05005486231595348,
+      "net_per_1000": 0.4089695913902457
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.1,
+      "cost_ratio": 0,
+      "contact_rate": 0.10006389995964883,
+      "net_per_1000": 1.0013403453076068
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.1,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.10006389995964883,
+      "net_per_1000": 0.9513083953277824
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.1,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.10006389995964883,
+      "net_per_1000": 0.9012764453479579
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.1,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.10006389995964883,
+      "net_per_1000": 0.7511805954084847
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.1,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.10006389995964883,
+      "net_per_1000": 0.5010208455093627
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.1,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.10006389995964883,
+      "net_per_1000": 0.0007013457111184566
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.15,
+      "cost_ratio": 0,
+      "contact_rate": 0.14970506731771646,
+      "net_per_1000": 1.0227105309499516
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.15,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.14970506731771646,
+      "net_per_1000": 0.9478579972910933
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.15,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.14970506731771646,
+      "net_per_1000": 0.8730054636322351
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.15,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.14970506731771646,
+      "net_per_1000": 0.6484478626556603
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.15,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.14970506731771646,
+      "net_per_1000": 0.2741851943613693
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.15,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.14970506731771646,
+      "net_per_1000": -0.47434014222721305
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0,
+      "cost_ratio": 0,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.01,
+      "cost_ratio": 0,
+      "contact_rate": 0.010048332300156695,
+      "net_per_1000": 0.610170136599148
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.01,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.010048332300156695,
+      "net_per_1000": 0.6051459704490696
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.01,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.010048332300156695,
+      "net_per_1000": 0.6001218042989912
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.01,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.010048332300156695,
+      "net_per_1000": 0.5850493058487561
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.01,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.010048332300156695,
+      "net_per_1000": 0.5599284750983645
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.01,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.010048332300156695,
+      "net_per_1000": 0.509686813597581
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.025,
+      "cost_ratio": 0,
+      "contact_rate": 0.024953125179002625,
+      "net_per_1000": 0.8406691617774233
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.025,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.024953125179002625,
+      "net_per_1000": 0.828192599187922
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.025,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.024953125179002625,
+      "net_per_1000": 0.8157160365984206
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.025,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.024953125179002625,
+      "net_per_1000": 0.7782863488299168
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.025,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.024953125179002625,
+      "net_per_1000": 0.7159035358824102
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.025,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.024953125179002625,
+      "net_per_1000": 0.5911379099873971
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.05,
+      "cost_ratio": 0,
+      "contact_rate": 0.050143011164672235,
+      "net_per_1000": 0.9481707960939134
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.05,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.050143011164672235,
+      "net_per_1000": 0.9230992905115772
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.05,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.050143011164672235,
+      "net_per_1000": 0.8980277849292411
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.05,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.050143011164672235,
+      "net_per_1000": 0.8228132681822328
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.05,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.050143011164672235,
+      "net_per_1000": 0.6974557402705521
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.05,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.050143011164672235,
+      "net_per_1000": 0.446740684447191
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.1,
+      "cost_ratio": 0,
+      "contact_rate": 0.1000849029344338,
+      "net_per_1000": 1.0241330520714267
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.1,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.1000849029344338,
+      "net_per_1000": 0.9740906006042096
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.1,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.1000849029344338,
+      "net_per_1000": 0.9240481491369928
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.1,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.1000849029344338,
+      "net_per_1000": 0.773920794735342
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.1,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.1000849029344338,
+      "net_per_1000": 0.5237085373992576
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.1,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.1000849029344338,
+      "net_per_1000": 0.023284022727088592
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.15,
+      "cost_ratio": 0,
+      "contact_rate": 0.15006816419998395,
+      "net_per_1000": 1.0552456740739606
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.15,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.15006816419998395,
+      "net_per_1000": 0.9802115919739687
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.15,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.15006816419998395,
+      "net_per_1000": 0.9051775098739767
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.15,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.15006816419998395,
+      "net_per_1000": 0.6800752635740007
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.15,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.15006816419998395,
+      "net_per_1000": 0.3049048530740409
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.15,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.15006816419998395,
+      "net_per_1000": -0.44543596792587886
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0,
+      "cost_ratio": 0,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.01,
+      "cost_ratio": 0,
+      "contact_rate": 0.010048968753938058,
+      "net_per_1000": 0.5217721839080179
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.01,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.010048968753938058,
+      "net_per_1000": 0.5167476995310489
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.01,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.010048968753938058,
+      "net_per_1000": 0.5117232151540798
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.01,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.010048968753938058,
+      "net_per_1000": 0.4966497620231728
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.01,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.010048968753938058,
+      "net_per_1000": 0.47152734013832764
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.01,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.010048968753938058,
+      "net_per_1000": 0.42128249636863735
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.025,
+      "cost_ratio": 0,
+      "contact_rate": 0.025056230691583407,
+      "net_per_1000": 0.7655583348273418
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.025,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.025056230691583407,
+      "net_per_1000": 0.7530302194815501
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.025,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.025056230691583407,
+      "net_per_1000": 0.7405021041357583
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.025,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.025056230691583407,
+      "net_per_1000": 0.7029177580983833
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.025,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.025056230691583407,
+      "net_per_1000": 0.6402771813694248
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.025,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.025056230691583407,
+      "net_per_1000": 0.5149960279115078
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.05,
+      "cost_ratio": 0,
+      "contact_rate": 0.04992025234119524,
+      "net_per_1000": 0.9144370816167523
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.05,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.04992025234119524,
+      "net_per_1000": 0.8894769554461548
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.05,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.04992025234119524,
+      "net_per_1000": 0.8645168292755572
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.05,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.04992025234119524,
+      "net_per_1000": 0.7896364507637642
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.05,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.04992025234119524,
+      "net_per_1000": 0.6648358199107761
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.05,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.04992025234119524,
+      "net_per_1000": 0.4152345582048
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.1,
+      "cost_ratio": 0,
+      "contact_rate": 0.10017814341340346,
+      "net_per_1000": 1.005046346355364
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.1,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.10017814341340346,
+      "net_per_1000": 0.9549572746486623
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.1,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.10017814341340346,
+      "net_per_1000": 0.9048682029419605
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.1,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.10017814341340346,
+      "net_per_1000": 0.7546009878218554
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.1,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.10017814341340346,
+      "net_per_1000": 0.5041556292883467
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.1,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.10017814341340346,
+      "net_per_1000": 0.0032649122213292917
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.15,
+      "cost_ratio": 0,
+      "contact_rate": 0.15025464515792328,
+      "net_per_1000": 1.0404094588623223
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.15,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.15025464515792328,
+      "net_per_1000": 0.9652821362833606
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.15,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.15025464515792328,
+      "net_per_1000": 0.890154813704399
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.15,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.15025464515792328,
+      "net_per_1000": 0.6647728459675141
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.15,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.15025464515792328,
+      "net_per_1000": 0.28913623307270586
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.15,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.15025464515792328,
+      "net_per_1000": -0.46213699271691056
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0,
+      "cost_ratio": 0,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.01,
+      "cost_ratio": 0,
+      "contact_rate": 0.009955410048077718,
+      "net_per_1000": 0.625005657262302
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.01,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.009955410048077718,
+      "net_per_1000": 0.620027952238263
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.01,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.009955410048077718,
+      "net_per_1000": 0.6150502472142243
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.01,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.009955410048077718,
+      "net_per_1000": 0.6001171321421076
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.01,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.009955410048077718,
+      "net_per_1000": 0.5752286070219135
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.01,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.009955410048077718,
+      "net_per_1000": 0.5254515567815248
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.025,
+      "cost_ratio": 0,
+      "contact_rate": 0.025100464229388126,
+      "net_per_1000": 0.8300541531895977
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.025,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.025100464229388126,
+      "net_per_1000": 0.8175039210749037
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.025,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.025100464229388126,
+      "net_per_1000": 0.8049536889602096
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.025,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.025100464229388126,
+      "net_per_1000": 0.7673029926161274
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.025,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.025100464229388126,
+      "net_per_1000": 0.704551832042657
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.025,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.025100464229388126,
+      "net_per_1000": 0.5790495108957164
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.05,
+      "cost_ratio": 0,
+      "contact_rate": 0.05004945245881189,
+      "net_per_1000": 0.9424460652409338
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.05,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.05004945245881189,
+      "net_per_1000": 0.9174213390115278
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.05,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.05004945245881189,
+      "net_per_1000": 0.8923966127821219
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.05,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.05004945245881189,
+      "net_per_1000": 0.817322434093904
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.05,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.05004945245881189,
+      "net_per_1000": 0.6921988029468743
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.05,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.05004945245881189,
+      "net_per_1000": 0.44195154065281483
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.1,
+      "cost_ratio": 0,
+      "contact_rate": 0.09976572136308033,
+      "net_per_1000": 1.0447783770354553
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.1,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.09976572136308033,
+      "net_per_1000": 0.9948955163539152
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.1,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.09976572136308033,
+      "net_per_1000": 0.9450126556723749
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.1,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.09976572136308033,
+      "net_per_1000": 0.7953640736277545
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.1,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.09976572136308033,
+      "net_per_1000": 0.5459497702200536
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.1,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.09976572136308033,
+      "net_per_1000": 0.047121163404652014
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.15,
+      "cost_ratio": 0,
+      "contact_rate": 0.14984572360339765,
+      "net_per_1000": 1.0629122019646748
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.15,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.14984572360339765,
+      "net_per_1000": 0.987989340162976
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.15,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.14984572360339765,
+      "net_per_1000": 0.9130664783612772
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.15,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.14984572360339765,
+      "net_per_1000": 0.6882978929561807
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.15,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.14984572360339765,
+      "net_per_1000": 0.3136835839476866
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.15,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.14984572360339765,
+      "net_per_1000": -0.43554503406930173
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0,
+      "cost_ratio": 0,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.0,
+      "net_per_1000": 0.0
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.01,
+      "cost_ratio": 0,
+      "contact_rate": 0.009894946938848247,
+      "net_per_1000": 0.5954904681657199
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.01,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.009894946938848247,
+      "net_per_1000": 0.5905429946962958
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.01,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.009894946938848247,
+      "net_per_1000": 0.5855955212268716
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.01,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.009894946938848247,
+      "net_per_1000": 0.5707531008185992
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.01,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.009894946938848247,
+      "net_per_1000": 0.5460157334714787
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.01,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.009894946938848247,
+      "net_per_1000": 0.4965409987772374
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.025,
+      "cost_ratio": 0,
+      "contact_rate": 0.024736412666448576,
+      "net_per_1000": 0.7707481060010302
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.025,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.024736412666448576,
+      "net_per_1000": 0.7583798996678058
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.025,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.024736412666448576,
+      "net_per_1000": 0.7460116933345816
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.025,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.024736412666448576,
+      "net_per_1000": 0.7089070743349087
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.025,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.024736412666448576,
+      "net_per_1000": 0.6470660426687873
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.025,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.024736412666448576,
+      "net_per_1000": 0.5233839793365443
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.05,
+      "cost_ratio": 0,
+      "contact_rate": 0.049656442248820334,
+      "net_per_1000": 0.8741796210347454
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.05,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.049656442248820334,
+      "net_per_1000": 0.8493513999103353
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.05,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.049656442248820334,
+      "net_per_1000": 0.8245231787859251
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.05,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.049656442248820334,
+      "net_per_1000": 0.7500385154126946
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.05,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.049656442248820334,
+      "net_per_1000": 0.6258974097906438
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.05,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.049656442248820334,
+      "net_per_1000": 0.377615198546542
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.1,
+      "cost_ratio": 0,
+      "contact_rate": 0.10025610900162041,
+      "net_per_1000": 0.950431146125241
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.1,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.10025610900162041,
+      "net_per_1000": 0.9003030916244309
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.1,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.10025610900162041,
+      "net_per_1000": 0.8501750371236206
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.1,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.10025610900162041,
+      "net_per_1000": 0.6997908736211901
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.1,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.10025610900162041,
+      "net_per_1000": 0.44915060111713906
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.1,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.10025610900162041,
+      "net_per_1000": -0.05212994389096294
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.15,
+      "cost_ratio": 0,
+      "contact_rate": 0.15010730610753778,
+      "net_per_1000": 1.007529951606531
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.15,
+      "cost_ratio": 0.0005,
+      "contact_rate": 0.15010730610753778,
+      "net_per_1000": 0.9324762985527622
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.15,
+      "cost_ratio": 0.001,
+      "contact_rate": 0.15010730610753778,
+      "net_per_1000": 0.8574226454989933
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.15,
+      "cost_ratio": 0.0025,
+      "contact_rate": 0.15010730610753778,
+      "net_per_1000": 0.6322616863376866
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.15,
+      "cost_ratio": 0.005,
+      "contact_rate": 0.15010730610753778,
+      "net_per_1000": 0.2569934210688422
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.15,
+      "cost_ratio": 0.01,
+      "contact_rate": 0.15010730610753778,
+      "net_per_1000": -0.49354310946884666
+    }
+  ],
+  "confirmation_units": 3142412
+}

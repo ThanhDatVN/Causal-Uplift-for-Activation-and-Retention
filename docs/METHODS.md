@@ -68,3 +68,13 @@ $$\hat V_{net}(\pi;r)=\frac1n\sum_i\pi_i\hat\psi_i-r\frac1n\sum_i\pi_i.$$
 Synthetic validity suite kiểm bias, coverage, false promotion và cấu trúc cluster trong cơ chế biết truth. R1 ghi nhận undercoverage ở 5/6 ô; bounded reference có coverage cao nhưng quá rộng để dùng như bằng chứng triển khai. Vì vậy kết quả CV được trình bày như phân tích development.
 
 Kiểm thử vận hành xét schema, hard cap, row-key alignment, API/batch parity và replay. Chúng xác nhận hành vi phần mềm trong phạm vi đã kiểm tra.
+
+## Criteo và quy tắc cá nhân cố định
+
+[Giao thức Criteo](FROZEN_POLICY_PROTOCOL.md) chia role theo hash của `f0`–`f11` đã chuẩn hóa float32. Nhóm có đặc trưng giống nhau giữ chung role. `treatment`, `conversion`, `visit`, `exposure` không đi vào feature. Mỗi model học trên train; lựa chọn family và ngưỡng chỉ dùng validation. Quy tắc áp dụng là `score > threshold`, có thể để trống lượt liên hệ; không xếp lại top-k trên confirmation.
+
+Giá trị net dùng chênh lệch arm means của `policy × conversion` trừ `c/m × contact rate`, trên toàn bộ khách hàng đủ điều kiện. Phân bổ ngẫu nhiên xác suất không đổi và các khách hàng IID là các giả định của phép đánh giá; audit khả năng dự báo assignment chỉ là diagnostic.
+
+Với hai quy tắc đã chốt, chia vùng bất đồng thành tác động hành động +1 và −1. Bốn xác suất biến cố nhị thức theo arm xác định reward contrast; hai xác suất bổ sung xác định chênh lệch chi phí. `frozen_policy.py` ghép khoảng Clopper–Pearson bằng Bonferroni, kể cả trường hợp không quan sát sự kiện. Hai đối chiếu chính chia sẻ mức family-wise 95%. [Kiểm định mô phỏng](../reports/frozen_policy_validation/REPORT.md) công bố cả độ phủ và độ rộng; kết quả không chuyển sang batch top-k hoặc dữ liệu cluster.
+
+Lệnh chấm CSV đọc quyết định confirmation: `NO_PROMOTION` giữ baseline, `BENCHMARK_RULE_QUALIFIED` dùng challenger. Output ghi rõ `outcome_ranking` hay `reward_difference`; điểm xếp hạng control không được gọi là treatment effect.

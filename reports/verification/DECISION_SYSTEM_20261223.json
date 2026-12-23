@@ -1,0 +1,87 @@
+{
+  "validation": "decision_system_20261223",
+  "full_pytest": {
+    "passed": 689,
+    "deselected": 1,
+    "elapsed_seconds": 448.46,
+    "selection": "not locked_environment"
+  },
+  "latest_focused_regressions": {
+    "passed": 23,
+    "modules": [
+      "test_dashboard",
+      "test_value_allocation",
+      "test_bundled_policy"
+    ]
+  },
+  "research_console_browser": {
+    "status": "PASS",
+    "browser": "headless Chrome via Playwright 1.63.0",
+    "confirmation_studies": 2,
+    "development_recipes": 8,
+    "section_errors": 0,
+    "javascript_errors": 0
+  },
+  "format_and_lint": "PASS",
+  "document_references": "PASS: Markdown and literal source paths",
+  "report_manifest_integrity": "PASS for both Criteo confirmation directories",
+  "value_allocation_example": {
+    "input": "examples/value_allocation.csv",
+    "plan": "value_allocation_example.csv",
+    "metadata": "value_allocation_example.json",
+    "scope": "illustrative input estimates, not measured campaign profit"
+  },
+  "allocation_scale_checks": [
+    {
+      "n_units": 1000,
+      "contacts": 250,
+      "budget_minor": 206470,
+      "spend_minor": 206463,
+      "solver_status": "optimal",
+      "relative_gap": 0.0,
+      "elapsed_seconds": 0.33021109999936016
+    },
+    {
+      "n_units": 5000,
+      "contacts": 1250,
+      "budget_minor": 1046366,
+      "spend_minor": 1046362,
+      "solver_status": "optimal",
+      "relative_gap": 0.0,
+      "elapsed_seconds": 3.7709548999991966
+    }
+  ],
+  "scale_fixture": {
+    "seed": "30261223+n",
+    "draw_order": [
+      "incremental_probability Uniform(-0.01,0.15)",
+      "outcome_value_minor integers(5000,50000)",
+      "contact_cost_minor integers(100,2500)",
+      "eligible uniform(0,1)<0.9"
+    ],
+    "budget": "floor(0.16 * total contact costs)",
+    "max_contacts": "n//4",
+    "scope": "synthetic functional capacity check; timings depend on environment"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "catboost": "1.2.10",
+      "pyarrow": "26.0.1",
+      "playwright": "1.63.0"
+    }
+  },
+  "software_source_sha256": {
+    "src/telco_churn/value_allocation.py": "14e86b1863e7b2b3d479aa1a31b0b8d5ccf9ef55f33a50af3bd5412c2f66e4b7",
+    "src/telco_churn/allocation_api.py": "b1b35cde9785c337ba282a5cf455a9539db2a0c361fcaafb4d3a72a61499f101",
+    "src/telco_churn/dashboard.py": "c502fbe3bd6c7ca4f7cfdb6e5e6c8581c193c95777231d95bb8b79c12ad06196",
+    "src/telco_churn/webui/app.js": "2a4ea7f0be9e0cddb63879126d72072657928e344fa2d1aff738ac5116697e59",
+    "src/telco_churn/webui/index.html": "25a1499ae4c9fbd59dda075ac2140e918cdcbc042bebc29f05a4d552d890b156",
+    "scripts/check_docs.py": "8dae2e58fdf18df3e19017c61cb42c550dc86d8c1e35d85b77da69a1fe28908f",
+    "scripts/browser_console_smoke.py": "31d0b448e705a87066382edd5b28eef1d2604064abe7f95b2d2d4710a970543b"
+  }
+}

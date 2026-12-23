@@ -1,0 +1,19 @@
+{
+  "created_at_utc": "2026-12-23T14:50:47.264879+00:00",
+  "reporter_sha256": "ef7378f06e98540ddb35b2bdfc88d45cccb057ba89a1737ecf0730d5045cfdef",
+  "files": {
+    "cost_frontier.png": "0bc44fe9c3e027e4cd7a186a8d5e5c6cda3ea9323b179e322bd8cd51d4cd2fdc",
+    "cost_scenarios.csv": "a111295767c373f63949a6ad3f28952aae7c2a8256d79a221ca349771a4a788f",
+    "EVALUATION_ENVIRONMENT.json": "7112af0e01371853041dedff5de0f66558d32d232f273524397eae53f565bd10",
+    "EXECUTION.json": "beb6a44391e595eac141635632c20105f462e31e6a5b8ad1363f86859a97fdf0",
+    "INTEROPERABILITY.json": "7e1d32b64c54d658f396cdceca85190a154d692072a46224749c171b10f2e643",
+    "OPENED.json": "1a30e7f9a584c73c98a24cda1beca7a2873048810580d59c7b37cbc1391aef43",
+    "policy_summary.csv": "fc28253f34a4ed4e803593d0ef03ffb1c6fc66be4d0b2a9e7c13dab7787536f4",
+    "primary_contrasts.png": "5bcc7cd318fb47234b0dd8861ccdc3513402c57dfee03fd44f7b9d7e68459480",
+    "REPORT.md": "13bf91d29bf6674677fb7ff7e4d445263028bec7298fea0cfe7b3407c9bb74a1",
+    "RESULT.json": "bffc65282531a210f4860e09a5ffd297578f372ab43492f46b4d16bbe36aa29c",
+    "SECONDARY_VISIT.json": "05b96227731ac0fa1e49d4f461018edb319d0509373890b79bac91bd77686415",
+    "SELECTION.json": "c8eb749eacddcb221ed91cda5f4b9dde2ceb0b111a8d025bc8a4ee69a3ff5e41",
+    "validation_grid.csv": "62abd3c5a5d4487b8dd583f5336ba2dd8b762d8bfe7032f292878198ca28d342"
+  }
+}

@@ -142,6 +142,12 @@ def test_cross_domain_and_console_ai_endpoints(client: TestClient) -> None:
     assert "hillstrom_r02" in cd_payload
     assert "lenta_r10" in cd_payload
     assert "r1_repair" in cd_payload
+    studies = cd_payload["criteo_fixed_studies"]
+    assert [r["n_recipes"] for r in studies] == [5, 9]
+    assert [r["n_confirmation"] for r in studies] == [3142412, 3557419]
+    assert all(r["evidence_state"] == "CONDITIONAL" for r in studies)
+    assert all(r["status"] == "NO_PROMOTION" for r in studies)
+    assert all(r["ci_low_per_1000"] < 0 < r["ci_high_per_1000"] for r in studies)
     json.dumps(cd_payload)
 
     ai_resp = client.post(
@@ -154,3 +160,11 @@ def test_cross_domain_and_console_ai_endpoints(client: TestClient) -> None:
     eval_resp = client.get("/api/ai/evaluation")
     assert eval_resp.status_code == 200
     assert eval_resp.json()["overclaim_rate"] == 0.0
+
+
+def test_missing_criteo_reports_do_not_render_confirmation_numbers(tmp_path):
+    empty = TestClient(create_dashboard(tmp_path))
+    payload = empty.get("/api/research/cross-domain").json()
+    assert payload["criteo_fixed_studies"] == []
+    assert payload["r4_nested_summary"] == []
+    assert payload["r1_repair"]["status"] == "NOT_RUN"

@@ -16,6 +16,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from telco_churn.allocation import capacity_limit
+from telco_churn.allocation_api import router as value_allocation_router
 from telco_churn.assistant import (
     answer_question,
     evaluate_assistant,
@@ -183,6 +184,7 @@ def create_app(*, bundle: dict | None = None, model_path: Path | None = None) ->
         version="1.0.0",
         description="Churn-risk scoring and campaign planning with scenario-based economics.",
     )
+    application.include_router(value_allocation_router)
     resolved_path = model_path or Path(
         os.getenv("TELCO_MODEL_PATH", "artifacts/models/champion.joblib")
     )

@@ -509,10 +509,54 @@ def create_dashboard(root: Path | str = ".") -> FastAPI:
         r4_mens = _read_json(base, "reports/v4/learner_comparison/hillstrom_mens.json") or {}
         r4_womens = _read_json(base, "reports/v4/learner_comparison/hillstrom_womens.json") or {}
         r4_lenta = _read_json(base, "reports/v4/learner_comparison/lenta_sms.json") or {}
+        criteo = []
+        for label, folder, report_key in (
+            ("Criteo initial", "criteo_cost_aware", "criteo_fixed"),
+            ("Criteo expanded R/X", "criteo_expanded", "criteo_expanded"),
+        ):
+            selection = _read_json(base, f"reports/{folder}/SELECTION.json")
+            result = _read_json(base, f"reports/{folder}/RESULT.json")
+            if not selection or not result:
+                continue
+            digest = hashlib.sha256(
+                (base / f"reports/{folder}/SELECTION.json").read_bytes()
+            ).hexdigest()
+            if result.get("selection_sha256") != digest:
+                raise HTTPException(
+                    status_code=409, detail=f"{folder}: selection/result digest mismatch"
+                )
+            contrast = result["primary_contrasts"]["reference"]
+            criteo.append(
+                {
+                    "study": label,
+                    "status": result["status"],
+                    "evidence_state": "CONDITIONAL",
+                    "n_confirmation": result["confirmation_units"],
+                    "n_recipes": len({r["family"] for r in selection["validation_grid"]}),
+                    "challenger": selection["challenger"]["family"],
+                    "gain_per_1000": 1000 * contrast["estimate"],
+                    "ci_low_per_1000": 1000 * contrast["ci_low"],
+                    "ci_high_per_1000": 1000 * contrast["ci_high"],
+                    "contacts_challenger": contrast["contacts_a"],
+                    "contacts_reference": contrast["contacts_b"],
+                    "report_key": report_key,
+                }
+            )
 
         def _extract_candidates(screen_payload: dict[str, Any]) -> list[dict[str, Any]]:
             rows = []
             for item in screen_payload.get("results", []):
+                deltas = [
+                    float(v) * 1000
+                    for v in item.get("fold_deltas_vs_baseline", [])
+                    if isinstance(v, (int, float)) and math.isfinite(v)
+                ]
+                center = sum(deltas) / len(deltas) if deltas else None
+                sd = (
+                    math.sqrt(sum((v - center) ** 2 for v in deltas) / (len(deltas) - 1))
+                    if len(deltas) > 1
+                    else None
+                )
                 mean_val = item.get("mean_value")
                 mean_delta = item.get("mean_delta_vs_baseline")
                 ci_low = item.get("delta_ci_low")
@@ -523,12 +567,17 @@ def create_dashboard(root: Path | str = ".") -> FastAPI:
                         "name": item.get("name"),
                         "family": item.get("family"),
                         "score_kind": item.get("score_kind"),
+                        "status": item.get("status"),
+                        "sd_delta_per_1000": sd,
+                        "win_fraction": sum(v > 0 for v in deltas) / len(deltas)
+                        if deltas
+                        else None,
                         "value_per_1000": round(float(mean_val) * 1000.0, 3)
                         if isinstance(mean_val, (int, float))
                         else None,
                         "delta_vs_m01_per_1000": round(float(mean_delta) * 1000.0, 3)
                         if isinstance(mean_delta, (int, float))
-                        else 0.0,
+                        else None,
                         "delta_ci_low_per_1000": round(float(ci_low) * 1000.0, 3)
                         if isinstance(ci_low, (int, float))
                         else None,
@@ -564,55 +613,64 @@ def create_dashboard(root: Path | str = ".") -> FastAPI:
 
         return {
             "evidence_state": "OBSERVED",
+            "criteo_fixed_studies": criteo,
             "hillstrom_r02": {
                 "dataset": hillstrom.get("dataset", "Hillstrom Mens E-Mail vs No E-Mail"),
                 "cohort": hillstrom.get("cohort", {}),
                 "shortlist": hillstrom.get("shortlist", []),
+                "protocol": hillstrom.get("protocol", {}),
                 "candidates": _extract_candidates(hillstrom),
             },
             "lenta_r10": {
                 "dataset": lenta_rep.get("dataset", "Lenta SMS campaign"),
                 "cohort": lenta_rep.get("cohort", {}),
                 "shortlist": lenta_screen.get("shortlist", []),
+                "protocol": lenta_screen.get("protocol", {}),
                 "candidates": _extract_candidates(lenta_screen),
             },
             "r4_nested_summary": [
-                {
-                    "domain": "Hillstrom Mens (Primary Dev)",
-                    "n_units": (r4_mens.get("checks") or {}).get("n", 34092),
-                    "events": sum(
-                        ((r4_mens.get("checks") or {}).get("events_by_arm") or {}).values()
-                    ),
-                    "mean_delta_vs_m01_per_1000": r4_mens.get("mean_delta_per_1000"),
-                    "selected_recipes": r4_mens.get("selected_recipes", []),
-                    "decision": r4_mens.get("development_priority", "RETAIN_M01_FOR_SCOPE"),
-                },
-                {
-                    "domain": "Hillstrom Womens (Sensitivity)",
-                    "n_units": (r4_womens.get("checks") or {}).get("n", 34193),
-                    "events": sum(
-                        ((r4_womens.get("checks") or {}).get("events_by_arm") or {}).values()
-                    ),
-                    "mean_delta_vs_m01_per_1000": r4_womens.get("mean_delta_per_1000"),
-                    "selected_recipes": r4_womens.get("selected_recipes", []),
-                    "decision": r4_womens.get("development_priority", "EXPLORATORY_SENSITIVITY"),
-                },
-                {
-                    "domain": "Lenta Retail SMS (60k Subsample)",
-                    "n_units": (r4_lenta.get("checks") or {}).get("n", 60000),
-                    "events": sum(
-                        ((r4_lenta.get("checks") or {}).get("events_by_arm") or {}).values()
-                    ),
-                    "mean_delta_vs_m01_per_1000": r4_lenta.get("mean_delta_per_1000"),
-                    "selected_recipes": r4_lenta.get("selected_recipes", []),
-                    "decision": r4_lenta.get(
-                        "development_priority", "EXPLORATORY_ASSUMED_PROPENSITY"
-                    ),
-                },
+                row
+                for row in [
+                    {
+                        "domain": "Hillstrom Mens (Primary Dev)",
+                        "n_units": (r4_mens.get("checks") or {}).get("n"),
+                        "events": sum(
+                            ((r4_mens.get("checks") or {}).get("events_by_arm") or {}).values()
+                        ),
+                        "mean_delta_vs_m01_per_1000": r4_mens.get("mean_delta_per_1000"),
+                        "selected_recipes": r4_mens.get("selected_recipes", []),
+                        "decision": r4_mens.get("development_priority", "RETAIN_M01_FOR_SCOPE"),
+                    },
+                    {
+                        "domain": "Hillstrom Womens (Sensitivity)",
+                        "n_units": (r4_womens.get("checks") or {}).get("n"),
+                        "events": sum(
+                            ((r4_womens.get("checks") or {}).get("events_by_arm") or {}).values()
+                        ),
+                        "mean_delta_vs_m01_per_1000": r4_womens.get("mean_delta_per_1000"),
+                        "selected_recipes": r4_womens.get("selected_recipes", []),
+                        "decision": r4_womens.get(
+                            "development_priority", "EXPLORATORY_SENSITIVITY"
+                        ),
+                    },
+                    {
+                        "domain": "Lenta Retail SMS (60k Subsample)",
+                        "n_units": (r4_lenta.get("checks") or {}).get("n"),
+                        "events": sum(
+                            ((r4_lenta.get("checks") or {}).get("events_by_arm") or {}).values()
+                        ),
+                        "mean_delta_vs_m01_per_1000": r4_lenta.get("mean_delta_per_1000"),
+                        "selected_recipes": r4_lenta.get("selected_recipes", []),
+                        "decision": r4_lenta.get(
+                            "development_priority", "EXPLORATORY_ASSUMED_PROPENSITY"
+                        ),
+                    },
+                ]
+                if row["n_units"] is not None
             ],
             "r1_repair": {
-                "status": r1_repair.get("status", "SYNTHETIC_GATE_FAILED"),
-                "worlds_per_cell": r1_repair.get("worlds_per_cell", 2000),
+                "status": r1_repair.get("status", "NOT_RUN"),
+                "worlds_per_cell": r1_repair.get("worlds_per_cell"),
                 "cells": r1_cells,
             },
         }

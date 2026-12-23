@@ -29,7 +29,7 @@ from .validity_suite import _wilson
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUTPUT = ROOT / "reports" / "v4" / "next_evaluator_transfer"
-PROTOCOL = ROOT / "docs" / "NEXT_RESEARCH_EXPERIMENTS_EN.md"
+PROTOCOL = ROOT / "docs" / "R1_REPAIR_DESIGN_EN.md"
 SEED = 90371
 N_UNITS = 4_000
 DECLARED_WORLDS = 2_000

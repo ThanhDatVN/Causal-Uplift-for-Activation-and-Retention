@@ -78,3 +78,5 @@ Giá trị net dùng chênh lệch arm means của `policy × conversion` trừ 
 Với hai quy tắc đã chốt, chia vùng bất đồng thành tác động hành động +1 và −1. Bốn xác suất biến cố nhị thức theo arm xác định reward contrast; hai xác suất bổ sung xác định chênh lệch chi phí. `frozen_policy.py` ghép khoảng Clopper–Pearson bằng Bonferroni, kể cả trường hợp không quan sát sự kiện. Hai đối chiếu chính chia sẻ mức family-wise 95%. [Kiểm định mô phỏng](../reports/frozen_policy_validation/REPORT.md) công bố cả độ phủ và độ rộng; kết quả không chuyển sang batch top-k hoặc dữ liệu cluster.
 
 Lệnh chấm CSV đọc quyết định confirmation: `NO_PROMOTION` giữ baseline, `BENCHMARK_RULE_QUALIFIED` dùng challenger. Output ghi rõ `outcome_ranking` hay `reward_difference`; điểm xếp hạng control không được gọi là treatment effect.
+
+[Phân bổ theo giá trị](ALLOCATION_METHODS.md) nhận effect, giá trị và chi phí từng người. SciPy/HiGHS chọn biến liên hệ nhị phân, tối đa net ước lượng dưới trần tiền nguyên và số lượt. Chi phí, eligibility và số lượt được kiểm tra lại sau khi giải. Trạng thái optimal/incumbent cùng gap được xuất; ước lượng đầu vào và hiệu quả campaign là hai phần đánh giá riêng.

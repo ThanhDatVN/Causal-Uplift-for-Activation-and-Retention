@@ -28,6 +28,7 @@ Hai luồng phục vụ hai câu hỏi khác nhau. Mô hình IBM ước lượng
 
 | Phân tích | Kết quả | Báo cáo |
 |---|---|---|
+| Criteo mở rộng, 3.557.419 hàng confirmation mới | Chín recipe; S-CatBoost hơn baseline **+0,027/1.000**, CI **[−0,046; +0,100]**; **`NO_PROMOTION`** | [R/X và dữ liệu mở rộng](reports/criteo_expanded/REPORT.md) |
 | Criteo, 3.142.412 hàng confirmation | T-Logistic liên hệ **5,01%**, net **+0,898/1.000**; baseline liên hệ **10,01%**, net **+0,901/1.000**. Quyết định **`NO_PROMOTION`** | [Confirmation và chi phí](reports/criteo_cost_aware/REPORT.md) |
 | IBM Telco, 1.409 khách hàng test | Logistic: AP **0,6396**, ROC-AUC **0,8499**, Brier **0,1345** | [Benchmark](reports/benchmark/BENCHMARK_REPORT.md) |
 | Lựa chọn mô hình trên development | CatBoost hơn Logistic **0,0088 AP** trong repeated CV, dưới ngưỡng thay thế **0,010** đã khai báo | [Bảng mô hình](reports/benchmark/benchmark_table.csv) |
@@ -78,6 +79,18 @@ python -m telco_churn.cost_aware_benchmark score --frozen artifacts/benchmarks/c
 
 Lệnh giữ baseline theo `NO_PROMOTION`, bảo toàn ID có số 0 đầu, xuất quyết định cùng file metadata chứa ngưỡng và checksum. Bundle dùng không gian đặc trưng Criteo `f0`–`f11`; Campaign Planner IBM có schema riêng. [Hướng dẫn huấn luyện và tái lập](kaggle/COST_AWARE.md) mô tả chia tập, GPU runner và confirmation.
 
+[Bundle mở rộng](artifacts/benchmarks/criteo_expanded_v1/MODEL_CARD.md) dùng cùng lệnh với `--frozen artifacts/benchmarks/criteo_expanded_v1` và `--decision reports/criteo_expanded/RESULT.json`. [Giao thức R/X](docs/CRITEO_EXPANDED_PROTOCOL.md) và [bộ chạy](kaggle/EXPANDED.md) ghi riêng cohort mới; confirmation cũ được cách ly.
+
+## Phân bổ theo chi phí từng khách hàng
+
+Nhập chênh lệch xác suất của kết quả mong muốn, giá trị kết quả, chi phí và eligibility. Bộ phân bổ dùng SciPy/HiGHS để tối đa net ước lượng dưới **cả trần tiền lẫn số lượt liên hệ**; xuất chi phí thực dùng, gap của lời giải và metadata tái lập.
+
+```powershell
+python -m telco_churn.value_allocation --input examples/value_allocation.csv --output runs/value-plan.csv --budget-minor 5000 --max-contacts 3 --effect-source illustrative_scenario
+```
+
+API: **`POST /v2/uplift/allocate`**. [Hướng dẫn và schema](docs/ALLOCATION_METHODS.md) mô tả dữ liệu riêng của campaign. Công cụ tối ưu theo các ước lượng do người dùng cung cấp; output không phải lợi nhuận campaign đã đo.
+
 ## Tái lập thí nghiệm
 
 ```powershell
@@ -118,3 +131,5 @@ locks/         Snapshot dependency của môi trường và dịch vụ
 Chi tiết module nằm trong [bản đồ mã nguồn](docs/CODE_MAP.md). Dữ liệu và phương pháp bên ngoài được dẫn nguồn tại [data card](docs/DATA_CARD.md), [Orange data card](docs/ORANGE_UPLIFT_DATA_CARD.md) và [tài liệu tham khảo](docs/RELATED_WORK.md).
 
 **Tác giả:** [ThanhDatVN](https://github.com/ThanhDatVN).
+
+Thông tin trích dẫn phần mềm: [CITATION.cff](CITATION.cff).

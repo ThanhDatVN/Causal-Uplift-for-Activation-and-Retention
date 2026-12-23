@@ -1,0 +1,4 @@
+unit_id,incremental_probability,outcome_value_minor,contact_cost_minor,eligible
+0001,0.5,12000,1000,1
+0002,0.5,20000,2000,1
+0003,0.5,24000,3000,1

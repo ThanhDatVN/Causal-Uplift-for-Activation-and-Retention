@@ -1,0 +1,20 @@
+{
+  "n_units": 3,
+  "contacts": 2,
+  "max_contacts": 3,
+  "effective_max_contacts": 3,
+  "budget_minor": 5000,
+  "spend_minor": 5000,
+  "unspent_minor": 0,
+  "estimated_net_minor": 17000.0,
+  "solver_status": "optimal",
+  "relative_gap": 0.0,
+  "objective_upper_bound_minor": 17000.0,
+  "elapsed_seconds": 0.004245699999955832,
+  "effect_source": "illustrative_scenario",
+  "scipy": "1.18.1",
+  "scope": "batch allocation conditional on supplied incremental probabilities and values; not a measured campaign outcome",
+  "input_sha256": "8fec0144cc28ccfb39568e6cdcc405c0c4fb5af630e152ce3520a6c76f3369a9",
+  "output_sha256": "a614478807ada11f77531c5c164b961512b24eb6e31fff3632ccd38eb964804c",
+  "source_sha256": "14e86b1863e7b2b3d479aa1a31b0b8d5ccf9ef55f33a50af3bd5412c2f66e4b7"
+}

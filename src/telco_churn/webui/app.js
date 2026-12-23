@@ -805,27 +805,34 @@ let crossDomainPayload = null;
 function renderCrossDomainBenchmark(key) {
   if (!crossDomainPayload || !crossDomainPayload[key]) return;
   const bench = crossDomainPayload[key];
-  const candidates = bench.candidates || [];
+  const candidates = (bench.candidates || []).map((row) => ({
+    id: row.candidate_id, label: row.name || row.candidate_id,
+    mean_dr_per_1000: row.value_per_1000,
+    delta_vs_m01_per_1000: row.delta_vs_m01_per_1000,
+    sd_delta_vs_m01_per_1000: row.sd_delta_per_1000,
+    wins_vs_m01: row.win_fraction, status: row.status,
+  }));
+  const scored = candidates.filter((row) => Number.isFinite(row.mean_dr_per_1000) && Number.isFinite(row.delta_vs_m01_per_1000));
   const cohort = bench.cohort || {};
-  const best = candidates.reduce((acc, cur) => (cur.delta_vs_m01_per_1000 > (acc?.delta_vs_m01_per_1000 ?? -Infinity) ? cur : acc), null);
+  const best = scored.reduce((acc, cur) => (cur.delta_vs_m01_per_1000 > (acc?.delta_vs_m01_per_1000 ?? -Infinity) ? cur : acc), null);
 
   const kpis = document.getElementById("cd-kpis");
   if (kpis) {
     kpis.replaceChildren(
-      tile("Screening rows", fmt.num(cohort.n_screening), `${fmt.num(cohort.events_treated)} treated / ${fmt.num(cohort.events_control)} control events`),
-      tile("Shortlisted learners", (bench.shortlist || []).join(", ") || "None (M01 retained)", key === "lenta_r10" ? "5 uplift learners beat M01" : "Low-event regime (~300 events)"),
+      tile("Development rows", fmt.num(cohort.n_units), `${fmt.num(cohort.n_events)} outcome events`),
+      tile("Shortlisted learners", (bench.shortlist || []).join(", ") || "No shortlist recorded", "Development screening"),
       tile("Top candidate vs M01", best ? `${best.id} (${best.delta_vs_m01_per_1000 >= 0 ? "+" : ""}${best.delta_vs_m01_per_1000.toFixed(2)}/1k)` : "—", best ? `DR value ${best.mean_dr_per_1000.toFixed(2)}/1k` : "—")
     );
   }
 
   const chart = document.getElementById("cd-chart");
-  if (chart && candidates.length) {
+  if (chart && scored.length) {
     const width = 780;
     const barHeight = 24;
     const gap = 8;
     const pad = { top: 22, right: 90, bottom: 36, left: 210 };
-    const height = pad.top + pad.bottom + candidates.length * (barHeight + gap);
-    const values = candidates.map((c) => Number(c.delta_vs_m01_per_1000 || 0));
+    const height = pad.top + pad.bottom + scored.length * (barHeight + gap);
+    const values = scored.map((c) => Number(c.delta_vs_m01_per_1000));
     const min = Math.min(-0.5, ...values) * 1.15;
     const max = Math.max(0.5, ...values) * 1.15;
     const span = max - min || 1;
@@ -837,7 +844,7 @@ function renderCrossDomainBenchmark(key) {
     const tip = attachTip("cd-tip");
     chart.append(svg("line", { x1: zero, x2: zero, y1: pad.top - 6, y2: height - pad.bottom + 6, class: "base-line" }));
 
-    candidates.forEach((row, index) => {
+    scored.forEach((row, index) => {
       const y = pad.top + index * (barHeight + gap);
       const val = Number(row.delta_vs_m01_per_1000 || 0);
       const pos = val >= 0;
@@ -885,23 +892,24 @@ function renderCrossDomainBenchmark(key) {
 
   const cap = document.getElementById("cd-caption");
   if (cap) {
-    cap.textContent = `${bench.dataset} · 5×2 repeated stratified CV at 20% contact budget. Values show incremental net conversions/visits per 1,000 units vs M01 control-outcome ranking.`;
+    cap.textContent = `${bench.dataset} · ${bench.protocol?.outer_folds ?? "—"} outer development folds, ${fmt.pct(bench.protocol?.capacity_fraction)} contact cap. Paired DR incremental outcomes per 1,000 vs M01; fold variation is descriptive. Lenta uses a working propensity assumption.`;
   }
 
   const tblHost = document.getElementById("cd-table");
   if (tblHost) {
     tblHost.replaceChildren(
       table(
-        ["ID", "Candidate recipe", "DR value / 1k", "Δ vs M01 / 1k", "SD across folds", "Win share vs M01"],
+        ["ID", "Candidate recipe", "DR value / 1k", "Δ vs M01 / 1k", "Fold SD", "Win share", "Status"],
         candidates.map((c) => [
           c.id,
           c.label,
-          Number(c.mean_dr_per_1000 || 0).toFixed(2),
-          `${Number(c.delta_vs_m01_per_1000 || 0) >= 0 ? "+" : ""}${Number(c.delta_vs_m01_per_1000 || 0).toFixed(3)}`,
-          Number(c.sd_delta_vs_m01_per_1000 || 0).toFixed(3),
+          fmt.fixed(c.mean_dr_per_1000, 2),
+          Number.isFinite(c.delta_vs_m01_per_1000) ? `${c.delta_vs_m01_per_1000 >= 0 ? "+" : ""}${c.delta_vs_m01_per_1000.toFixed(3)}` : "—",
+          fmt.fixed(c.sd_delta_vs_m01_per_1000, 3),
           fmt.pct(c.wins_vs_m01),
+          c.status,
         ]),
-        ["", "", "num", "num", "num", "num"]
+        ["", "", "num", "num", "num", "num", ""]
       )
     );
   }
@@ -909,6 +917,19 @@ function renderCrossDomainBenchmark(key) {
 
 async function initCrossDomain() {
   crossDomainPayload = await getJSON("/api/research/cross-domain");
+  const criteoHost = document.getElementById("criteo-fixed-table");
+  if (criteoHost) {
+    const studies = crossDomainPayload.criteo_fixed_studies || [];
+    criteoHost.replaceChildren(table(
+      ["Study", "Confirmation rows", "Recipes", "Selected challenger", "Net gain / 1k", "95% interval", "Decision", "Artifact"],
+      studies.map((row) => [row.study, fmt.num(row.n_confirmation), row.n_recipes, row.challenger,
+        `${row.gain_per_1000 >= 0 ? "+" : ""}${row.gain_per_1000.toFixed(3)}`,
+        `[${row.ci_low_per_1000.toFixed(3)}, ${row.ci_high_per_1000.toFixed(3)}]`,
+        el("code", {}, row.status),
+        el("a", { href: `/api/report/${row.report_key}`, target: "_blank", rel: "noopener" }, "JSON")]),
+      ["", "num", "num", "", "num", "num", "", ""]
+    ));
+  }
   const select = document.getElementById("cd-benchmark");
   if (select) {
     renderCrossDomainBenchmark(select.value);
@@ -982,8 +1003,8 @@ async function askConsoleCopilot(questionText) {
     stateEl.setAttribute("data-status", statusMap[payload.epistemic_state] || "OBSERVED");
     stateEl.querySelector("span").textContent = `${payload.epistemic_state} · ${payload.topic_id}`;
     guardEl.textContent = payload.guardrail_triggered
-      ? `🛡 Guardrail triggered (${payload.refusal_reason}) · 0% overclaim rate`
-      : "✓ Grounded in local SHA-256 artifacts · 0% overclaim rate";
+      ? `Guardrail triggered (${payload.refusal_reason})`
+      : "Grounded in local SHA-256 artifacts";
     answerEl.textContent = payload.answer;
     citEl.replaceChildren();
     (payload.citations || []).forEach((cit) => {

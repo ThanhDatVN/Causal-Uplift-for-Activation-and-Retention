@@ -10,6 +10,10 @@ Giảm gần một nửa số lượt liên hệ với giá trị quan sát gầ
 
 ![Hai đối chiếu confirmation Criteo](../reports/criteo_cost_aware/primary_contrasts.png)
 
+Đợt [mở rộng](../reports/criteo_expanded/REPORT.md) tăng train lên **5.257.767** hàng, validation **2.021.994**, bổ sung cây sâu và R/X-learner. Dành **3.557.419** hàng confirmation mới từ các nhóm chưa dùng; cách ly toàn bộ confirmation đầu. Validation chọn S-CatBoost depth 6/400; các cấu hình sâu, R/X không được thay thế sau khi nhìn confirmation.
+
+Trên cohort mới, S-CatBoost đạt net **+1,018/1.000**, reference **+0,991/1.000**. Chênh lệch **+0,027**, khoảng đồng thời 95% **[−0,046; +0,100]** không đạt điều kiện thay thế. Quyết định tiếp tục là **`NO_PROMOTION`**. Đây là so sánh trong từng cohort; giá trị tuyệt đối giữa hai đợt không phải learning curve vì confirmation khác nhau. Tất cả chín recipe và 324 ô chi phí được giữ trong báo cáo.
+
 ## IBM: dự báo rủi ro
 
 Kết quả trên cùng frozen test 1.409 hàng:

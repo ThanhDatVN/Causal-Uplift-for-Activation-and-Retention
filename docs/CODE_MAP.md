@@ -11,5 +11,6 @@ Các tên module trong `src/telco_churn/` là điểm chạy công khai qua `pyt
 | Vận hành | `environment.py` kiểm khóa môi trường; `research_runner.py` điều phối; `challenge_suite.py` kiểm các trường hợp sai; `deployment_smoke.py` kiểm dịch vụ. |
 | Chính sách cố định và Criteo | `criteo_data.py` chia role theo nhóm đặc trưng; `cost_aware_benchmark.py` huấn luyện, chốt ngưỡng và xác nhận; `criteo_scoring.py` áp dụng quyết định và xuất CSV/metadata; `frozen_policy.py` tính khoảng Clopper–Pearson/Bonferroni; `frozen_policy_validation.py` kiểm độ phủ trên thế giới biết đáp án. |
 | Criteo mở rộng | `criteo_expanded_data.py` cách ly confirmation cũ và chia nhóm chưa dùng; `criteo_expanded.py` so sánh thêm cây sâu, R/X-learner và xác nhận trên cohort mới. |
+| Phân bổ giá trị | `value_allocation.py` tối ưu với hai trần tiền/số lượt và chi phí từng khách hàng; `allocation_api.py` cung cấp API từ các ước lượng tác động do người dùng cung cấp. |
 
 `scripts/` chứa các lệnh tái hiện và kiểm tra trình duyệt; `tests/` kiểm các hợp đồng tương ứng. Tên file trong `reports/` là output của các lần chạy đã ghi nhận và không được coi là mã nguồn.

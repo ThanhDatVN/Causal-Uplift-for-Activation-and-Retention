@@ -1,0 +1,10 @@
+{
+  "effect_source": "illustrative_scenario",
+  "budget_minor": 5000,
+  "max_contacts": 3,
+  "records": [
+    {"unit_id": "0001", "incremental_probability": 0.5, "outcome_value_minor": 12000, "contact_cost_minor": 1000, "eligible": true},
+    {"unit_id": "0002", "incremental_probability": 0.5, "outcome_value_minor": 20000, "contact_cost_minor": 2000, "eligible": true},
+    {"unit_id": "0003", "incremental_probability": 0.5, "outcome_value_minor": 24000, "contact_cost_minor": 3000, "eligible": true}
+  ]
+}

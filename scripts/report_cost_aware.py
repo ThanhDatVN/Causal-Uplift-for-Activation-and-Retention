@@ -42,7 +42,12 @@ def main() -> None:
     if result["selection_sha256"] != sha256(selection_path):
         raise ValueError("result belongs to a different frozen selection")
     if args.output.exists():
-        allowed = {"SELECTION.json", "EXECUTION.json", "ORIGINAL_SELECTION.json"}
+        allowed = {
+            "SELECTION.json",
+            "EXECUTION.json",
+            "ORIGINAL_SELECTION.json",
+            "INTEROPERABILITY.json",
+        }
         if {p.name for p in args.output.iterdir()} - allowed:
             raise ValueError("output must be new or contain only the pre-confirmation freeze")
         existing = args.output / "SELECTION.json"
@@ -192,7 +197,7 @@ def main() -> None:
         "",
         "Only f0–f11 enter the models. Exact feature groups stay in one data role. Exposure and both outcome labels are excluded from features. All training and threshold selection precede confirmation.",
         "",
-        f"Training-only assignment diagnostic: CatBoost AUC **{audit['auc']:.4f}**, flag **{audit['flag']}**, on a 500,000-row subsample with an independent 30% audit fold. Passing this diagnostic does not establish exchangeability.",
+        f"Training-only assignment diagnostic: CatBoost AUC **{audit['auc']:.4f}**, flag **{audit['flag']}**, on a {audit['n']:,}-row subsample with an independent 30% audit fold. Passing this diagnostic does not establish exchangeability.",
         "",
         "Criteo describes pooled incrementality tests with nonuniform privacy subsampling. Campaign strata and original design probabilities are unavailable. These results concern the released benchmark under IID and exchangeability assumptions; they do not estimate original advertiser profit or establish effectiveness on telecom customers.",
         "",
@@ -207,13 +212,19 @@ def main() -> None:
         "- [Secondary visit readout](SECONDARY_VISIT.json), [evaluation environment and interoperability](EVALUATION_ENVIRONMENT.json)",
         f"- [CPU-ready bundle and example](../../artifacts/benchmarks/{bundle_dir}/MODEL_CARD.md)",
         "",
-        source_note + " GPU tree fits can vary; exact replay uses the frozen model digest. CSV scoring follows the recorded confirmation decision.",
+        source_note
+        + " GPU tree fits can vary; exact replay uses the frozen model digest. CSV scoring follows the recorded confirmation decision.",
         "",
         "Source: [Criteo Uplift v2.1](https://huggingface.co/datasets/criteo/criteo-uplift), CC-BY-NC-SA-4.0; Diemert et al., *A Large Scale Benchmark for Uplift Modeling*, AdKDD 2018.",
         "",
     ]
     if (args.output / "EXECUTION.json").exists():
         lines += ["[Execution history](EXECUTION.json)", ""]
+    if (args.output / "INTEROPERABILITY.json").exists():
+        lines += [
+            "[Validation replay before opening fresh confirmation](INTEROPERABILITY.json)",
+            "",
+        ]
     if (args.output / "ORIGINAL_SELECTION.json").exists():
         lines += [
             "The original training completed before an artifact-transfer failure. The recovery fit preserved both primary rule dictionaries exactly before confirmation. [Original selection](ORIGINAL_SELECTION.json).",

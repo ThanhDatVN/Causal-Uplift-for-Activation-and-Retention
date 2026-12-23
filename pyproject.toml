@@ -77,6 +77,7 @@ telco-fresh-evaluator = "telco_churn.fresh_evaluator:main"
 telco-replay = "telco_churn.replay:main"
 telco-assistant = "telco_churn.assistant:main"
 telco-decision-sensitivity = "telco_churn.decision_sensitivity:main"
+telco-value-allocate = "telco_churn.value_allocation:main"
 
 [project.urls]
 Repository = "https://github.com/ThanhDatVN/Causal-Uplift-for-Activation-and-Retention"

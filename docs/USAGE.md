@@ -1,5 +1,7 @@
 # Sử dụng
 
+Phân bổ từ ước lượng uplift riêng của campaign: [CSV và API với hai trần ngân sách](ALLOCATION_METHODS.md). Chấm schema Criteo bằng model đã đóng gói: [bundle và quyết định](../artifacts/benchmarks/criteo_expanded_v1/MODEL_CARD.md).
+
 ## Cài đặt và khởi chạy
 
 Từ thư mục gốc với Python 3.11 hoặc 3.12:

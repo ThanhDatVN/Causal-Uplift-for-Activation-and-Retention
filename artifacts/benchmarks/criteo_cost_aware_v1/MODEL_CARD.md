@@ -16,4 +16,4 @@ The CSV and `.metadata.json` record identifiers, decisions, the selected policy 
 
 Data source: [Criteo Uplift v2.1](https://huggingface.co/datasets/criteo/criteo-uplift), Diemert et al., *A Large Scale Benchmark for Uplift Modeling*, AdKDD 2018. Criteo's release describes nonuniform privacy subsampling. Benchmark estimates remain conditional on the released-data identification assumptions.
 
-The bundle and the derived [example snapshot](../../../examples/criteo_snapshot.csv) are provided under [CC-BY-NC-SA-4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The example contains the first 200 validation feature rows with new demonstration identifiers; outcome, assignment and exposure columns are removed. The repository's code license applies separately.
+The bundle and the derived [example snapshot](../../../examples/criteo_snapshot.csv) are provided under [CC-BY-NC-SA-4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The example contains the first 200 validation feature rows with new demonstration identifiers; outcome, assignment and exposure columns are removed. Source-code licensing is separate from this artifact notice.

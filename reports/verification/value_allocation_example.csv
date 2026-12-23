@@ -1,0 +1,4 @@
+unit_id,incremental_probability,outcome_value_minor,contact_cost_minor,estimated_net_minor,eligible,selected,reason
+0001,0.5,12000,1000,5000.0,True,False,budget_or_capacity_tradeoff
+0002,0.5,20000,2000,8000.0,True,True,selected
+0003,0.5,24000,3000,9000.0,True,True,selected

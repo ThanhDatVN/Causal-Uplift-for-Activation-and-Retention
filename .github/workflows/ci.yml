@@ -41,6 +41,12 @@ jobs:
           server_pid=$!
           trap 'kill "$server_pid"' EXIT
           python scripts/browser_smoke.py
+      - name: Verify research confirmation in Chromium
+        run: |
+          python -m uvicorn telco_churn.dashboard:app --host 127.0.0.1 --port 8050 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          python scripts/browser_console_smoke.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

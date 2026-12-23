@@ -66,6 +66,8 @@ Phép chia Criteo dùng các nhóm có cùng `f0`–`f11`; nhóm không đi qua 
 
 [Bộ chạy GPU](../kaggle/COST_AWARE.md) mô tả huấn luyện, nhận model bundle, chốt selection và xác nhận bằng lệnh riêng. [Giao thức](FROZEN_POLICY_PROTOCOL.md) cố định cả baseline được tối ưu ngưỡng, chi phí, seed và hai đối chiếu chính. Khoảng Clopper–Pearson/Bonferroni dành cho quy tắc cá nhân cố định; không thay thế kiểm định batch top-k lịch sử.
 
+[Đợt R/X mở rộng](../kaggle/EXPANDED.md) có [giao thức riêng](CRITEO_EXPANDED_PROTOCOL.md). Bộ chuẩn bị giữ các nhóm train/validation ban đầu, cách ly confirmation cũ, rồi phân chia các nhóm chưa dùng thành development bổ sung và confirmation mới. `scripts/check_frozen_validation.py` kiểm tra các quyết định trên validation giữa môi trường huấn luyện và máy nhận artifact trước khi đọc nhãn mới.
+
 ## Kiểm tra
 
 ```powershell
@@ -85,3 +87,5 @@ python scripts/browser_smoke.py --model runs/quick/model/champion.joblib
 Ghi lần chạy mới vào `runs/` để so sánh với `reports/`. Digest nhận diện artifact cụ thể; khác byte do serialization hoặc metadata cần đối chiếu thêm metric và prediction.
 
 [Bản ghi kiểm chứng ngày 23/12/2026](../reports/verification/VALIDATION.md) lưu kết quả kiểm thử, phiên bản môi trường và kiểm tra Chrome trên model được tái lập.
+
+[Bản kiểm chứng Criteo và phân bổ giá trị](../reports/verification/DECISION_SYSTEM_20261223.md) ghi bộ 689 tests, replay hai bundle, kiểm tra Research Console bằng Chrome và các fixture về hai trần ngân sách. Đây là kiểm chứng phần mềm; kết quả confirmation và giả định nhận dạng được lưu riêng.

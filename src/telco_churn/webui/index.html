@@ -248,13 +248,19 @@
   <!-- cross-domain causal uplift & R1 repair ---------------------------- -->
   <section id="cross-domain">
     <div class="section-head">
-      <h2>Cross-domain causal uplift &amp; R1 prospective repair</h2>
+      <h2>Cross-domain policy evaluation</h2>
       <p>
-        Compares 8 causal uplift candidates (<code>M01</code> control-outcome ranking through
-        <code>M08</code> DR-Learner) across low-event Hillstrom (~300 conversions) and
-        high-event Lenta Retail SMS (~6,500 visits), alongside the 6-cell R1 prospective
-        repair study (2,000 worlds per cell).
+        Compares eight declared ranking and uplift recipes on Hillstrom (~300 conversions)
+        and Lenta Retail SMS (~6,500 visits), with separate frozen Criteo
+        confirmation and known-truth interval studies.
       </p>
+    </div>
+    <div class="card">
+      <h3>Frozen Criteo confirmation</h3>
+      <p class="muted">Net conversion-equivalent per 1,000 eligible customers, with simultaneous 95% intervals.
+        Each rule was frozen before its own confirmation. Interpretation is conditional on the released-data
+        IID and exchangeability assumptions. The fixed-rule intervals do not replace the historical R1 batch study.</p>
+      <div class="scroll-x" id="criteo-fixed-table"></div>
     </div>
     <div class="card">
       <div class="controls">
@@ -279,7 +285,7 @@
       <div class="grid halves" style="margin-top:20px;">
         <div>
           <h3 style="font-size:13px;margin:0 0 8px;color:var(--text-secondary);">
-            R4 nested cross-domain comparisons (5×2 repeated CV)
+            R4 nested development comparisons (three outer folds)
           </h3>
           <div class="scroll-x" id="r4-summary-table"></div>
         </div>
@@ -299,13 +305,13 @@
       <h2>Grounded evidence AI copilot (X09)</h2>
       <p>
         Answers research, governance, and causal methodology questions strictly from
-        versioned local artifacts with SHA-256 citations. Passes 12/12 X09 evaluation gates
-        with 0.0% overclaim rate.
+        versioned local artifacts with SHA-256 citations. The evidence table links to
+        the source files behind each answer.
       </p>
     </div>
     <div class="card">
       <div class="copilot-chips">
-        <button type="button" class="console-chip" data-q="Compare uplift learners M03-M08 against M01 risk ranking on Hillstrom Mens vs Lenta.">Sample-Size Scaling Law (Hillstrom vs Lenta)</button>
+        <button type="button" class="console-chip" data-q="Compare uplift learners M03-M08 against M01 risk ranking on Hillstrom Mens vs Lenta.">Cross-domain learner comparison</button>
         <button type="button" class="console-chip" data-q="Why did the R01 DR estimator under-cover at 91.9% and how does the R1 repair behave across all 6 cells?">R01 Skewness Formula &amp; R1 Repair</button>
         <button type="button" class="console-chip" data-q="What did the Orange Belgium assignment audit and permutation test find?">Orange Assignment Audit (p = 0.0099)</button>
         <button type="button" class="console-chip" data-q="How do uplift policies compare to churn risk policies after temporal drift?">Temporal Drift &amp; Harmful Contacts (40.5%)</button>

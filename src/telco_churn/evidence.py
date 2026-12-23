@@ -15,11 +15,11 @@ answers three questions about each of them:
 * **what gate does it feed**, and is that gate ``PASS``, ``FAIL``, ``NOT_RUN``
   or ``NOT_MET``.
 
-``NOT_MET`` is deliberately not a failure.  The coverage gate has never been
-run at its declared size; saying so is the honest state, and pretending the
-one-scenario smoke run satisfies it would be the dishonest one.  The release
-tier at the bottom is computed from the gates, not asserted: it is the highest
-tier whose requirements are all satisfied by artifacts in this index.
+``NOT_MET`` means a declared requirement is not satisfied; completed studies
+can separately fail their numerical gates. Smoke runs, fixed-rule validation
+and batch-policy validation retain their own scopes. The release tier is
+computed from the gates: it is the highest tier whose requirements are all
+satisfied by artifacts in this index.
 """
 
 from __future__ import annotations
@@ -91,6 +91,26 @@ RELEASE_TIERS: tuple[tuple[str, tuple[str, ...]], ...] = (
 
 #: ``artifact key -> (path, producer modules, one-line role)``.
 ARTIFACTS: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
+    # These studies pin historical code by source/dependency digests in their
+    # selection records, so current module modification times are not producers.
+    (
+        "criteo_fixed",
+        "reports/criteo_cost_aware/RESULT.json",
+        (),
+        "Criteo frozen-rule confirmation; source revision in SELECTION.json",
+    ),
+    (
+        "criteo_expanded",
+        "reports/criteo_expanded/RESULT.json",
+        (),
+        "Fresh Criteo confirmation after expanded-data R/X comparison",
+    ),
+    (
+        "fixed_rule_validation",
+        "reports/frozen_policy_validation/RESULT.json",
+        (),
+        "Fixed-rule binomial coverage validation; six designs, 2000 worlds each",
+    ),
     (
         "contracts",
         "reports/v4/contracts.json",

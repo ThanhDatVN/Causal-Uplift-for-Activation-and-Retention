@@ -27,7 +27,7 @@ from .candidates import build_candidate
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUTPUT = ROOT / "reports" / "v4" / "exact_allocator_study"
-PROTOCOL = ROOT / "docs" / "NEXT_RESEARCH_EXPERIMENTS_EN.md"
+PROTOCOL = ROOT / "docs" / "ALLOCATION_METHODS.md"
 LOCK = ROOT / "locks" / "research.lock.txt"
 SEED_BASE = 840_000
 MECHANISMS = ("aligned", "opposed", "sharp_null")

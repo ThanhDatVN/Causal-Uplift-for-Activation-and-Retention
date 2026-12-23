@@ -1,0 +1,18 @@
+{
+  "role": "predeclared_secondary_visit_readout_descriptive_only",
+  "selection_sha256": "c8eb749eacddcb221ed91cda5f4b9dde2ceb0b111a8d025bc8a4ee69a3ff5e41",
+  "policies": {
+    "challenger": {
+      "family": "s_catboost",
+      "contacts": 532596,
+      "incremental_visits_per_1000": 9.558098782390573
+    },
+    "reference": {
+      "family": "control_logistic",
+      "contacts": 354506,
+      "incremental_visits_per_1000": 7.707572239787998
+    }
+  },
+  "challenger_minus_reference_visits_per_1000": 1.8505265426025748,
+  "affects_primary_decision": false
+}

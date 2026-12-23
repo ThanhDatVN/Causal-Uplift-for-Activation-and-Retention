@@ -54,6 +54,18 @@ python -m telco_churn.research_runner --help
 
 Tra seed, source digest và cấu hình trong manifest ở [chỉ mục báo cáo](../reports/README.md). [Kaggle CPU kit](../kaggle/README.md) cung cấp bộ chạy Lenta development mở rộng.
 
+## Chính sách cố định và benchmark Criteo
+
+```powershell
+python -m pip install -e ".[dev,research]"
+python -m telco_churn.frozen_policy_validation --worlds 2000 --output runs/fixed-rule-validation
+python -m telco_churn.criteo_data --fetch --output data/processed/criteo-v2.1
+```
+
+Phép chia Criteo dùng các nhóm có cùng `f0`–`f11`; nhóm không đi qua nhiều role. Manifest ghi checksum nguồn, file từng role, danh sách ID và phiên bản pandas. Việc chuẩn bị file không tổng hợp nhãn confirmation.
+
+[Bộ chạy GPU](../kaggle/COST_AWARE.md) mô tả huấn luyện, nhận model bundle, chốt selection và xác nhận bằng lệnh riêng. [Giao thức](FROZEN_POLICY_PROTOCOL.md) cố định cả baseline được tối ưu ngưỡng, chi phí, seed và hai đối chiếu chính. Khoảng Clopper–Pearson/Bonferroni dành cho quy tắc cá nhân cố định; không thay thế kiểm định batch top-k lịch sử.
+
 ## Kiểm tra
 
 ```powershell

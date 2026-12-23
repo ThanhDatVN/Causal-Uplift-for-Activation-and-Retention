@@ -9,6 +9,7 @@
 | Chi phí / tỷ lệ liên hệ | [Decision sensitivity](decision_sensitivity/REPORT.md) | [Summary](decision_sensitivity/summary.csv), [folds](decision_sensitivity/fold_metrics.csv) |
 | Temporal simulation | [Temporal lab](temporal_lab/TEMPORAL_LAB_REPORT.md) | [Known truth](temporal_lab/test_policy_truth.csv) |
 | Estimator | [R1 repair](v4/r1_repair_20261002/REPORT.md), [transfer](v4/next_evaluator_transfer/TRANSFER_REPORT.md) | JSON cùng thư mục |
+| Chính sách cá nhân cố định | [Binomial validation](frozen_policy_validation/REPORT.md) | [12.000 thế giới mô phỏng](frozen_policy_validation/RESULT.json) |
 | Tái lập learner | [Reproduction](v4/learner_reproduction_20261002/REPRODUCTION_REPORT.md) | [Manifest](v4/learner_reproduction_20261002/RUN_MANIFEST.json) |
 | Tái lập IBM | [Full benchmark](v4/reproduced_full/BENCHMARK_REPORT.md) | [Manifest](v4/reproduced_full/RUN_MANIFEST.json) |
 | API / dịch vụ | [Latency](api/PERFORMANCE_REPORT.md), [deployment](deployment/DEPLOYMENT_SMOKE.md) | JSON cùng thư mục |

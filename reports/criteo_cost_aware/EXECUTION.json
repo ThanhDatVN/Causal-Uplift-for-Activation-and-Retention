@@ -1,0 +1,22 @@
+{
+  "training_source_commit": "381106be4f083a563380cc1b7581a8925d535bf4",
+  "backend": "Modal L4, 4 CPU, 8 GiB RAM",
+  "attempts": [
+    {
+      "stage": "initialization",
+      "status": "local console encoding failed before fitting"
+    },
+    {
+      "stage": "training",
+      "status": "all fits completed; connection lost while retrieving output"
+    },
+    {
+      "stage": "artifact_recovery",
+      "status": "same recipes rerun with durable artifact storage; original challenger and reference dictionaries match exactly"
+    }
+  ],
+  "original_selection_preserved": true,
+  "confirmation_outcomes_inspected": false,
+  "gpu_determinism": "GPU trees can vary between identical-seed fits. The primary selected T-Logistic and control-Logistic rules, thresholds and validation net values reproduced exactly. The serialized recovery bundle is frozen before confirmation.",
+  "synthetic_validation": "../frozen_policy_validation/RESULT.json"
+}

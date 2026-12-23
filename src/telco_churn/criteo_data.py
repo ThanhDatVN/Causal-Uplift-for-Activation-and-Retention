@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from urllib.request import urlopen
 
 import numpy as np
 import pandas as pd
@@ -25,6 +26,22 @@ def sha256(path: Path) -> str:
         for block in iter(lambda: stream.read(4 << 20), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def fetch(destination: Path) -> None:
+    """Download the publisher file atomically and verify its pinned digest."""
+    if destination.exists():
+        if sha256(destination) != RAW_SHA256:
+            raise ValueError("existing raw file has an unexpected checksum")
+        return
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    temporary = destination.with_suffix(destination.suffix + ".download")
+    with urlopen(SOURCE + "?download=true", timeout=60) as response, temporary.open("wb") as stream:
+        for block in iter(lambda: response.read(4 << 20), b""):
+            stream.write(block)
+    if sha256(temporary) != RAW_SHA256:
+        raise ValueError("download checksum differs from the pinned publisher file")
+    temporary.replace(destination)
 
 
 def feature_roles(features: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
@@ -113,7 +130,10 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw", type=Path, default=Path("data/raw/criteo-uplift-v2.1.csv.gz"))
     parser.add_argument("--output", type=Path, default=Path("data/processed/criteo-v2.1"))
+    parser.add_argument("--fetch", action="store_true", help="fetch the pinned raw file if absent")
     args = parser.parse_args(argv)
+    if args.fetch:
+        fetch(args.raw)
     manifest = prepare(args.raw, args.output)
     print(json.dumps(manifest, indent=2))
     return 0

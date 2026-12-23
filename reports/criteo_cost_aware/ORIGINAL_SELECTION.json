@@ -1,0 +1,40 @@
+{
+  "challenger": {
+    "family": "t_logistic",
+    "target_share": 0.05,
+    "threshold": 0.0022107992149065425,
+    "contacts": 41949,
+    "contact_rate": 0.05000017878916824,
+    "validation_net": 0.0009482201841479183
+  },
+  "reference": {
+    "family": "control_logistic",
+    "target_share": 0.1,
+    "threshold": 0.0016833651968567443,
+    "contacts": 83898,
+    "contact_rate": 0.10000035757833647,
+    "validation_net": 0.0009474529321577553
+  },
+  "assignment_audit": {
+    "training_only": true,
+    "n": 500000,
+    "auc": 0.5060505572590472,
+    "flag": false,
+    "note": "Predictability diagnostic; passing does not establish exchangeability."
+  },
+  "training": {
+    "rows": 2098237,
+    "validation_rows": 838977,
+    "training_propensity_working": 0.8497514818392774,
+    "fit_seconds": {
+      "linear_arm_models": 1.8928331109999998,
+      "dr_ridge_crossfit": 4.542325465000001,
+      "s_catboost": 16.267492121999997,
+      "t_catboost": 20.313830206
+    },
+    "device": "GPU"
+  },
+  "artifact_transfer_status": "FAILED_AFTER_TRAINING_COMPLETED",
+  "confirmation_opened": false,
+  "record_role": "Original stdout selection, preserved before artifact-recovery rerun"
+}

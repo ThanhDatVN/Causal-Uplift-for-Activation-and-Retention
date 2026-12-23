@@ -60,3 +60,5 @@ Nguồn: [test policy truth](../reports/temporal_lab/test_policy_truth.csv). Đ�
 ## Kiểm tra estimator
 
 [R1 repair](../reports/v4/r1_repair_20261002/REPORT.md) dùng 2.000 thế giới mỗi ô. Candidate coverage đạt 95,6% tại `F2_fixed_rare`; năm ô còn lại đạt 68,3%–89,3%. Bounded reference đạt 100% nhưng half-width khoảng 182–466 conversion/1.000. Kết quả giải thích vì sao bảng development không đi kèm khẳng định chính sách đã được xác nhận độc lập.
+
+[Kiểm định chính sách cố định](../reports/frozen_policy_validation/REPORT.md) dùng một phương pháp riêng: ghép khoảng nhị thức Clopper–Pearson bằng Bonferroni, áp dụng cho quy tắc cá nhân đã chốt và khách hàng IID với phân bổ ngẫu nhiên xác suất không đổi. Cả sáu thiết kế × 2.000 thế giới đều có coverage 100%, Wilson lower 99,81%. Ở hai thiết kế ít sự kiện và lệch phân bổ, normal reference chỉ đạt 82,2% và 80,4%. Khoảng mới bảo thủ: độ rộng trung bình từ 35,97 đến 570,67 conversion-equivalent/1.000 trong các thiết kế này. Kết quả không thay đổi trạng thái của bộ R1 cũ và không áp dụng cho batch top-k.

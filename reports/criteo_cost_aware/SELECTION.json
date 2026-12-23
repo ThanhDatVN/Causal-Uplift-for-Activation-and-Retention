@@ -1,0 +1,320 @@
+{
+  "study": "criteo_cost_aware_fixed_rule_v1",
+  "primary_cost_ratio": 0.001,
+  "challenger": {
+    "family": "t_logistic",
+    "target_share": 0.05,
+    "threshold": 0.0022107992149065425,
+    "contacts": 41949,
+    "contact_rate": 0.05000017878916824,
+    "validation_net": 0.0009482201841479183
+  },
+  "reference": {
+    "family": "control_logistic",
+    "target_share": 0.1,
+    "threshold": 0.0016833651968567443,
+    "contacts": 83898,
+    "contact_rate": 0.10000035757833647,
+    "validation_net": 0.0009474529321577553
+  },
+  "validation_grid": [
+    {
+      "family": "control_logistic",
+      "target_share": 0,
+      "threshold": null,
+      "contacts": 0,
+      "contact_rate": 0.0,
+      "validation_net": 0.0
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.01,
+      "threshold": 0.03050324277430114,
+      "contacts": 8390,
+      "contact_rate": 0.010000274143391297,
+      "validation_net": 0.000530150203826231
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.025,
+      "threshold": 0.010009690646630433,
+      "contacts": 20975,
+      "contact_rate": 0.025000685358478242,
+      "validation_net": 0.0007213170465951874
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.05,
+      "threshold": 0.00414014672364234,
+      "contacts": 41949,
+      "contact_rate": 0.05000017878916824,
+      "validation_net": 0.000869306102657596
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.1,
+      "threshold": 0.0016833651968567443,
+      "contacts": 83898,
+      "contact_rate": 0.10000035757833647,
+      "validation_net": 0.0009474529321577553
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.15,
+      "threshold": 0.0009349185482951672,
+      "contacts": 125847,
+      "contact_rate": 0.1500005363675047,
+      "validation_net": 0.0008949590612748224
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0,
+      "threshold": null,
+      "contacts": 0,
+      "contact_rate": 0.0,
+      "validation_net": 0.0
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.01,
+      "threshold": 0.015067982005061077,
+      "contacts": 8390,
+      "contact_rate": 0.010000274143391297,
+      "validation_net": 0.0006882983380665074
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.025,
+      "threshold": 0.005212591090004605,
+      "contacts": 20975,
+      "contact_rate": 0.025000685358478242,
+      "validation_net": 0.0007818046268077771
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.05,
+      "threshold": 0.0022107992149065425,
+      "contacts": 41949,
+      "contact_rate": 0.05000017878916824,
+      "validation_net": 0.0009482201841479183
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.1,
+      "threshold": 0.0009396576905178483,
+      "contacts": 83898,
+      "contact_rate": 0.10000035757833647,
+      "validation_net": 0.0009177056994831488
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.15,
+      "threshold": 0.0005686422889945127,
+      "contacts": 125847,
+      "contact_rate": 0.1500005363675047,
+      "validation_net": 0.0008915165224303235
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0,
+      "threshold": null,
+      "contacts": 0,
+      "contact_rate": 0.0,
+      "validation_net": 0.0
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.01,
+      "threshold": 0.02131407894194126,
+      "contacts": 8390,
+      "contact_rate": 0.010000274143391297,
+      "validation_net": 0.0005970814773440957
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.025,
+      "threshold": 0.009363475255668163,
+      "contacts": 20975,
+      "contact_rate": 0.025000685358478242,
+      "validation_net": 0.000732097114540568
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.05,
+      "threshold": 0.005262812599539757,
+      "contacts": 41949,
+      "contact_rate": 0.05000017878916824,
+      "validation_net": 0.0008924882289028362
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.1,
+      "threshold": 0.0028926616068929434,
+      "contacts": 83898,
+      "contact_rate": 0.10000035757833647,
+      "validation_net": 0.0009428297873424997
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.15,
+      "threshold": 0.001747196656651795,
+      "contacts": 125847,
+      "contact_rate": 0.1500005363675047,
+      "validation_net": 0.0008949701283029826
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0,
+      "threshold": null,
+      "contacts": 0,
+      "contact_rate": 0.0,
+      "validation_net": 0.0
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.01,
+      "threshold": 0.015585944734213384,
+      "contacts": 8390,
+      "contact_rate": 0.010000274143391297,
+      "validation_net": 0.0006175602863318703
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.025,
+      "threshold": 0.0060627128517801885,
+      "contacts": 20975,
+      "contact_rate": 0.025000685358478242,
+      "validation_net": 0.0008251234567248391
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.05,
+      "threshold": 0.0026429503654115906,
+      "contacts": 41949,
+      "contact_rate": 0.05000017878916824,
+      "validation_net": 0.0009262186638734347
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.1,
+      "threshold": 0.0010183963181076845,
+      "contacts": 83898,
+      "contact_rate": 0.10000035757833647,
+      "validation_net": 0.0009253521328155011
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.15,
+      "threshold": 0.0005613642341577721,
+      "contacts": 125842,
+      "contact_rate": 0.14999457672856348,
+      "validation_net": 0.0009366839945326674
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0,
+      "threshold": null,
+      "contacts": 0,
+      "contact_rate": 0.0,
+      "validation_net": 0.0
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.01,
+      "threshold": 0.01979894707290074,
+      "contacts": 8390,
+      "contact_rate": 0.010000274143391297,
+      "validation_net": 0.000496530114951563
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.025,
+      "threshold": 0.007318893866582444,
+      "contacts": 20975,
+      "contact_rate": 0.025000685358478242,
+      "validation_net": 0.0007398870950533326
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.05,
+      "threshold": 0.00308943932753481,
+      "contacts": 41949,
+      "contact_rate": 0.05000017878916824,
+      "validation_net": 0.0008374294172614984
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.1,
+      "threshold": 0.0011910784341488288,
+      "contacts": 83898,
+      "contact_rate": 0.10000035757833647,
+      "validation_net": 0.0008140317695057483
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.15,
+      "threshold": 0.0006205007194094086,
+      "contacts": 125847,
+      "contact_rate": 0.1500005363675047,
+      "validation_net": 0.000832044191137431
+    }
+  ],
+  "data_manifest": {
+    "dataset": "criteo_uplift_v2.1",
+    "source": "https://huggingface.co/datasets/criteo/criteo-uplift/resolve/main/criteo-research-uplift-v2.1.csv.gz",
+    "raw_sha256": "2716e1bf0fd157a93b5bf86924d9088419dfbac2022c6cd90030220634f616dc",
+    "raw_rows": 13979592,
+    "role_counts": {
+      "train": 2098237,
+      "validation": 838977,
+      "confirmation": 3142412,
+      "excluded": 7899966
+    },
+    "role_unit_id_sha256": {
+      "train": "853f1b778b9d537cc4258160709d1f9506b2ec83d6ea9088f73eb37c523fa66b",
+      "validation": "ff9577f816ca4e9465d60de2c12d0c636649450ffc02f3909cfb1e45062375ca",
+      "confirmation": "0d44d47404a93a7d1c6de7119f0408109ac9244f08aa1bb9178bc66314bb925d"
+    },
+    "pandas": "2.3.3",
+    "numpy": "2.5.5",
+    "source_sha256": "ba8e6c40ced120f67e41d53eacdd2d0e5308ecffb7c23f68af2138c21c921a40",
+    "protocol_sha256": "2efeedb9d2b6a3ebcee761ace6f3664d3a927ccd7917c6672d619a5c7562f6dd",
+    "role_file_sha256": {
+      "train": "42f994642a3dfc5822fb0f170215906efa6d2c4d16b715a6b9b86ca8bfe677f6",
+      "validation": "4ae048c31bde707d34d14258901ce3d0d0794eaf11001ed7cd25c7f931c6d64b",
+      "confirmation": "35e3f2756db4f50d29bbb30eda5b53b3e419cff6869203c8daca8d131269ec3a"
+    },
+    "confirmation_outcomes_inspected": false
+  },
+  "assignment_audit": {
+    "training_only": true,
+    "n": 500000,
+    "auc": 0.5060141927191448,
+    "flag": false,
+    "note": "Predictability diagnostic; passing does not establish exchangeability."
+  },
+  "training": {
+    "rows": 2098237,
+    "validation_rows": 838977,
+    "training_propensity_working": 0.8497514818392774,
+    "fit_seconds": {
+      "linear_arm_models": 1.9351944550000013,
+      "dr_ridge_crossfit": 4.399223676999998,
+      "s_catboost": 15.846415177,
+      "t_catboost": 20.531181506000003
+    },
+    "device": "GPU"
+  },
+  "environment": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "catboost": "1.2.10",
+    "pyarrow": "20.0.0"
+  },
+  "python": "3.12.16",
+  "source_sha256": "061d1f68d5bb90d917ad79920b931fba788b13320922d4b3c91147f5392f9593",
+  "confirmation_opened": false,
+  "model_sha256": "90eb7c2267536202024d4c9ea15b4982f80825ad17b3a78945d05fe292beff41"
+}

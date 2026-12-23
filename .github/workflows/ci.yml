@@ -21,7 +21,7 @@ jobs:
       - run: ruff check src tests scripts
       - run: ruff format --check src tests scripts
       - run: python scripts/check_docs.py
-      - run: pytest --cov=telco_churn --cov-report=term-missing -m "not locked_environment"
+      - run: python -m pytest --cov=telco_churn --cov-report=term-missing -m "not locked_environment"
   browser:
     runs-on: ubuntu-latest
     steps:

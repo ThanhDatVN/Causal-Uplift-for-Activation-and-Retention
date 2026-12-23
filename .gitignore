@@ -24,6 +24,11 @@ artifacts/models/*
 !artifacts/models/model_metadata.json
 !artifacts/models/orange_retention_policy.joblib
 .env
+.env.*
+!.env.example
+.modal.toml
+.kaggle/
+data/processed/
 reports/batch/
 
 # Immutable per-run directories from research_runner

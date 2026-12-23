@@ -33,6 +33,7 @@ dev = [
   "ruff>=0.6,<1",
 ]
 browser = ["playwright==1.63.0"]
+research = ["pyarrow>=18,<27"]
 
 [project.scripts]
 telco-eda = "telco_churn.eda:main"

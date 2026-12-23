@@ -6,6 +6,11 @@
 __pycache__
 *.pyc
 .coverage
+.env
+.env.*
+.venv
+.modal.toml
+.kaggle
 
 # Raw data never enters an image; loaders fetch it and licences stay upstream.
 data

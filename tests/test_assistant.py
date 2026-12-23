@@ -111,6 +111,24 @@ def test_explain_cohort_summarizes_archetypes() -> None:
     assert sum(result["cohort_summary"]["archetype_counts"].values()) == 2
 
 
+def test_explanation_keeps_service_dependencies_valid_for_disconnected_customers():
+    bundle = load_bundle("artifacts/models/champion.joblib")
+    record = _sample_records()[0]
+    record.update(PhoneService="No", MultipleLines="No phone service", InternetService="No")
+    for feature in (
+        "OnlineSecurity",
+        "OnlineBackup",
+        "DeviceProtection",
+        "TechSupport",
+        "StreamingTV",
+        "StreamingMovies",
+    ):
+        record[feature] = "No internet service"
+    explanation = explain_customer(record, bundle)
+    assert 0 <= explanation["churn_risk_probability"] <= 1
+    assert explanation["counterfactual_interventions"]
+
+
 def test_grounded_assistant_answers_and_enforces_guardrails() -> None:
     root = Path(".")
     assistant = GroundedEvidenceAssistant(root)
@@ -166,6 +184,22 @@ def test_x09_evaluation_benchmark_passes_all_cases() -> None:
     assert report["passed_questions"] == 12
     assert report["overclaim_rate"] == 0.0
     assert report["gate_passed"] is True
+
+
+def test_release_answer_reads_current_artifacts_instead_of_fixed_counts(tmp_path) -> None:
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    ledger = docs / "CLAIM_LEDGER_V4.md"
+    ledger.write_text("| A | OBSERVED |\n| B | CONDITIONAL |\n", encoding="utf-8")
+    assistant = GroundedEvidenceAssistant(tmp_path)
+    entry = next(e for e in assistant.entries if e.topic_id == "KB_RELEASE_TIER")
+    assert entry.metrics["release_tier"] == "NONE"
+    assert entry.metrics["claims_observed"] == 1
+    assert entry.metrics["claims_conditional"] == 1
+    assert entry.metrics["coverage_gate"] == "NOT_RUN"
+    assert "57 OBSERVED" not in entry.summary_en
+    refusal = assistant.ask("Prove that our IBM Telco model delivers measured ROI.")
+    assert refusal["key_metrics"]["release_tier"] == entry.metrics["release_tier"]
 
 
 def test_api_and_dashboard_routes_direct_invocation() -> None:

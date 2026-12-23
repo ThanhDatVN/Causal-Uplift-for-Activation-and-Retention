@@ -6,7 +6,8 @@ build-backend = "setuptools.build_meta"
 name = "telcochurn-decision-system"
 version = "0.1.0"
 description = "A reproducible churn-risk and budget-constrained retention decision system."
-requires-python = ">=3.11"
+requires-python = ">=3.11,<3.13"
+authors = [{name = "ThanhDatVN", email = "thanhdataivn@gmail.com"}]
 dependencies = [
   "catboost>=1.2.8,<2",
   "fastapi>=0.115,<1",
@@ -74,6 +75,11 @@ telco-replication = "telco_churn.external_replication:main"
 telco-fresh-evaluator = "telco_churn.fresh_evaluator:main"
 telco-replay = "telco_churn.replay:main"
 telco-assistant = "telco_churn.assistant:main"
+telco-decision-sensitivity = "telco_churn.decision_sensitivity:main"
+
+[project.urls]
+Repository = "https://github.com/ThanhDatVN/Causal-Uplift-for-Activation-and-Retention"
+Documentation = "https://github.com/ThanhDatVN/Causal-Uplift-for-Activation-and-Retention/tree/main/docs"
 
 [tool.setuptools.packages.find]
 where = ["src"]

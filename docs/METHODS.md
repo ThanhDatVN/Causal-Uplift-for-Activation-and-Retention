@@ -1,0 +1,70 @@
+# Phương pháp
+
+## Dữ liệu và đơn vị phân tích
+
+| Nguồn | Đơn vị / kết quả | Vai trò |
+|---|---|---|
+| IBM Telco, 7.043 hàng | Khách hàng; nhãn `Churn` | Dự báo rủi ro trên snapshot |
+| Orange/OpenML 45580, 11.896 hàng | Bản ghi khách hàng; churn và treatment | Uplift có điều kiện theo giả định phân bổ |
+| Hillstrom, 64.000 hàng | Khách hàng; conversion hai tuần sau email | Mens/No Email và Womens/No Email riêng biệt |
+| Lenta, 687.029 hàng nguồn | Khách hàng; phản hồi SMS | Exploratory trên mẫu development 60.000 hàng |
+| Temporal lab | Customer-month; churn mô phỏng | Kiểm tra chính sách khi biết truth và có drift |
+
+Mỗi nhánh giữ nguyên nhãn, thời gian quan sát và đơn vị đo. Conversion sau email, phản hồi SMS và churn là các endpoint khác nhau; kết quả được báo cáo riêng theo nguồn.
+
+## Dự báo rủi ro
+
+IBM được chia development 5.634 hàng và frozen test 1.409 hàng theo manifest đã lưu. Imputation, scaling và one-hot encoding nằm trong pipeline, chỉ fit ở phía train của từng fold. `customerID` dùng để đối chiếu và chia tập.
+
+So sánh Logistic L2, HistGradientBoosting và CatBoost bằng average precision (AP). Tìm kiếm siêu tham số và calibration dùng development; repeated CV 5 × 3 đo biến thiên theo fold. Mô hình phức tạp chỉ thay Logistic khi cải thiện AP development ít nhất 0,010. Calibration được chọn theo OOF Brier nếu AP không giảm quá 0,005.
+
+`churn_risk_probability` dự báo nhãn trong mẫu IBM. Nguồn không có timestamp để xác nhận cửa sổ dự báo 30 ngày. Thay đổi feature rồi chấm lại điểm cho biết phản ứng của mô hình, không đo tác động của một ưu đãi.
+
+## Uplift và giá trị chính sách
+
+Với outcome có chiều lớn hơn là tốt hơn:
+
+$$\tau(x)=\mathbb{E}[Y(1)-Y(0)\mid X=x].$$
+
+Khi nhãn gốc là churn, chuyển về churn tránh được để giữ chiều diễn giải. Giả định nhận dạng gồm consistency, không có interference, covariate trước can thiệp và xác suất phân bổ phù hợp thiết kế. Treatment predictability là chẩn đoán trong dữ liệu đã gộp; audit này không tự xác minh toàn bộ thiết kế thử nghiệm.
+
+Recipe trong [`candidates.py`](../src/telco_churn/candidates.py):
+
+| Recipe | Cách xếp hạng |
+|---|---|
+| M01 | Control-outcome Logistic |
+| M02 | Control-outcome HistGradientBoosting |
+| M03 | S-learner Logistic |
+| M04 | S-learner HistGradientBoosting |
+| M05 | T-learner Logistic |
+| M06 | T-learner HistGradientBoosting |
+| M07 | DR-learner, final stage Ridge |
+| M08 | DR-learner, final stage HistGradientBoosting |
+
+Benchmark Orange dùng tên riêng như `risk_logistic` và `s_hgb`; không quy đổi mã M theo tên của nhánh đó.
+
+Outcome nuisance model chỉ fit train fold rồi dự báo evaluation fold. Với propensity $e_i$ và dự báo $\hat\mu_w(X_i)$, điểm incremental doubly robust là:
+
+$$\hat\psi_i=\hat\mu_1(X_i)-\hat\mu_0(X_i)+\frac{W_i(Y_i-\hat\mu_1(X_i))}{e_i}-\frac{(1-W_i)(Y_i-\hat\mu_0(X_i))}{1-e_i}.$$
+
+Giá trị incremental trên toàn cohort của chính sách $\pi$ là $n^{-1}\sum_i\pi_i\hat\psi_i$. So sánh hai chính sách dùng điểm ghép cặp $(\pi_{A,i}-\pi_{B,i})\hat\psi_i$ trên cùng hàng. Giá trị trên toàn cohort và uplift trung bình trong nhóm được liên hệ có mẫu số khác nhau; báo cáo ghi rõ convention.
+
+Hillstrom dùng hashed split 80% development / 20% confirmation. Các so sánh công bố và thí nghiệm độ nhạy chỉ dùng development. Hai nhánh dùng chung No Email nên không phải hai dataset độc lập. Lenta sử dụng `e=0.75` như working assumption; repository không có log xác suất từ randomizer.
+
+## Phân bổ và kinh tế
+
+Trần liên hệ triển khai là $K=\lfloor b n\rfloor$. `allocate_batch` xếp score giảm dần, phá hòa bằng ID và có thể giữ slot trống khi giá trị không dương. Planner còn xét eligibility, cooldown và trần chi phí.
+
+Giá trị theo kịch bản của planner được tính từ xác suất churn, save rate, doanh thu, gross margin, horizon và chi phí người dùng nhập. Các tham số này không phải treatment effect học từ IBM.
+
+Thí nghiệm [độ nhạy chi phí](DECISION_SENSITIVITY_PROTOCOL.md) dùng conversion trên Hillstrom. Với giá trị mỗi conversion $m$, chi phí liên hệ $c$ và tỷ số $r=c/m$:
+
+$$\hat V_{net}(\pi;r)=\frac1n\sum_i\pi_i\hat\psi_i-r\frac1n\sum_i\pi_i.$$
+
+Điểm hòa vốn $r^*=\sum_i\pi_i\hat\psi_i/\sum_i\pi_i$ biểu thị tỷ số chi phí có thể chấp nhận theo estimate. Mỗi ô chi phí là một kịch bản của cùng chính sách.
+
+## Kiểm tra độ tin cậy
+
+Synthetic validity suite kiểm bias, coverage, false promotion và cấu trúc cluster trong cơ chế biết truth. R1 ghi nhận undercoverage ở 5/6 ô; bounded reference có coverage cao nhưng quá rộng để dùng như bằng chứng triển khai. Vì vậy kết quả CV được trình bày như phân tích development.
+
+Kiểm thử vận hành xét schema, hard cap, row-key alignment, API/batch parity và replay. Chúng xác nhận hành vi phần mềm trong phạm vi đã kiểm tra.

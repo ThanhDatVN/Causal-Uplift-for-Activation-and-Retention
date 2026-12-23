@@ -19,7 +19,7 @@ thay đổi code phục vụ inference. Cột 13/09 giữ nguyên làm lịch s�
 
 Measured on Python 3.11.9, Windows 10 build 26200, AMD64 Family 25 Model 68. Client and server ran on
 localhost; requests were sequential, not concurrent. The first request is not a full container/process
-cold start. These figures verify the portfolio engineering gate and must not be presented as a
+cold start. These figures verify local API performance and must not be presented as a
 production SLA.
 
 Raw measurement: `latency.json` (lần đo mới nhất). Reproduce after starting API:

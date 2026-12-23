@@ -1,0 +1,141 @@
+{
+  "study": "hillstrom_decision_sensitivity_v1",
+  "evidence_role": "exploratory_development_only",
+  "status": "COMPLETED",
+  "started_utc": "2026-12-23T09:52:39.284467+00:00",
+  "argv": [
+    "--output",
+    "reports/decision_sensitivity"
+  ],
+  "configuration": {
+    "seed": 20261223,
+    "outer_folds": 3,
+    "recipes": [
+      "M01",
+      "M03",
+      "M05"
+    ],
+    "capacities": [
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5
+    ],
+    "cost_ratios": [
+      0.0,
+      0.0025,
+      0.005,
+      0.01,
+      0.02
+    ],
+    "propensity": 0.5,
+    "readout_capacity": 0.2,
+    "readout_cost_ratio": 0.01
+  },
+  "source_sha256": {
+    "src/telco_churn/__init__.py": "f17d3a685feb958b02b94384efd74ba5dce9f2a047caeb298b9596b16e2b9faf",
+    "src/telco_churn/allocation.py": "3d88af2cef4be2cbfd4e633f743be4230e7061295962b77500abb383a9aca541",
+    "src/telco_churn/api.py": "5d1c9e932a5ee080d23da82c59922c450b61864645682ae4e6af02c493b5af52",
+    "src/telco_churn/assignment_audit.py": "9ac0eab35e601c102fda909ca46707ef8ea9a570df4c82252457d28ba047c5da",
+    "src/telco_churn/assistant.py": "7ef474b6514a1e5b12e394e247ef155325a316043130a7dd88ddf01e0ac671eb",
+    "src/telco_churn/asymmetry_transfer.py": "6e0fe0c67f462551a16a687e81353cf4567fd8b896b8e8a0e4ff9f9ad601ed7f",
+    "src/telco_churn/batch.py": "3ff5c3bedd1ce021394f721b2dce21bdaa99b18cc0df515b7331fb44f68bd901",
+    "src/telco_churn/batch_validation.py": "3b88d5b430e001e26b34a08cbe8b7681878000ddb0535a2745a147036df6839f",
+    "src/telco_churn/bounded_tuning.py": "0320083147b0c6fc6db569aa8d93409011ac4c7d022b66d00e7474039976e4d7",
+    "src/telco_churn/candidates.py": "e4bed973e1c628c6752d79d46288c15dd185085560ea398314a258561ef53f2c",
+    "src/telco_churn/challenge_suite.py": "2f16abb0a639c18309d4623153f572270e67976532b069de8774450d80d1581c",
+    "src/telco_churn/component_ablation.py": "0f5589717054f33e00969a605a97799692b583080b40bacbda4ea7b87076788c",
+    "src/telco_churn/component_factorial.py": "de2cb41e6bd54d8b802d7174d8c4dccb00d79f21638f374e982d352431b4d647",
+    "src/telco_churn/dashboard.py": "a65c791b2405b41b401a17da822f339f8c8ca21021026eb9e88b3156feb22edc",
+    "src/telco_churn/data.py": "ca22af33e36efd8ce3f21263a99d9fee73d7cd27a4398edf49b5b34ed7538f62",
+    "src/telco_churn/decision_sensitivity.py": "3666c61565c45965ba5dded0dadde156bd153bd32527a3ed23e3af4418f2f443",
+    "src/telco_churn/deployment_smoke.py": "df3a5b12003ae0ce7f7dc6501d9c1dced2d914be4db02a59c9c301fc6efe003e",
+    "src/telco_churn/economics.py": "0af13aefc8210ff0ee7fb56c703999c60b7a3ab45bc715b17d35e75de744c8ee",
+    "src/telco_churn/eda.py": "defd9543c11ff1d38b996d69a20d403ee664b63c004908ca7cb8c9567cdf740a",
+    "src/telco_churn/environment.py": "d6f58cc7c6804b93d84b81f15fa6d9af561f1594bf12f0c4f1705367d21609f7",
+    "src/telco_churn/evaluation.py": "5b17507ebcda290065f3719068dedef96a0990a71600ca960dc2ebf71f13a2fb",
+    "src/telco_churn/evidence.py": "bba203aefe7b04b4aea02c11fbb49d8e801a94a4b816f0293114932a0b3343a9",
+    "src/telco_churn/exact_allocator_followup.py": "6ec4e4aedf84327db2476a093a87adcea42a0ec376bde24f88926b4a67a207c1",
+    "src/telco_churn/exact_allocator_study.py": "f2105ea26dcc00e455ac51d05db00a1862da9af3eeea2bed3804e68c2df76839",
+    "src/telco_churn/external_replication.py": "cb1a9795ce86ad512a8fd7112e048ba4ea482d9f4d4390e583368f89e9199d2c",
+    "src/telco_churn/features.py": "af3b9fb6f2321a3f9d56cc6d5f4fd08c7fe15ceda61fd6b68afe5ba9507ba692",
+    "src/telco_churn/figures.py": "08d914ee86bc82df2f8c5666101dd34e47ea2b2786c78bba6bf9577e10fc666b",
+    "src/telco_churn/fresh_evaluator.py": "27ed64cc277a3e6b6d311b02483cd904b49c25bd44df81d028cdd670745fb080",
+    "src/telco_churn/hillstrom_data.py": "eee12fccc66c512e0dfe08d76e4fb51b0b6e49f535d7fb94d57feff2a8ca25a4",
+    "src/telco_churn/inference.py": "f0ab9cec218accb973faf504c7672023416f8c18a0d718470e64ad5ff9047722",
+    "src/telco_churn/inference_smoke.py": "80dba52d760b247347a40a26582ed0a93ee99aa605689ab5607221c7fd8dba77",
+    "src/telco_churn/integrity_gates.py": "236b5d1f1c90b3360d282911f53702b2eb0eae82e5fd5f98f211306a97253a93",
+    "src/telco_churn/learner_comparison.py": "709cdc7cb859756e28c34942b41d0d12e7ece6315742f1b3779c650a66b0bcdd",
+    "src/telco_churn/learning_curves.py": "672189d09f361cabf147f91040b40dcae1bcc1809a5c0b61dabdad3cfbe45834",
+    "src/telco_churn/lenta_data.py": "1d78aff215456931ef3749c1a73fc13d427cb4ab5c977866d9856c58bb34ab8a",
+    "src/telco_churn/model_tournament.py": "a6fe1737b15872634705d700b1925a2b591a42b367ad7edfe8a8749bff0e4797",
+    "src/telco_churn/next_evaluator_transfer.py": "288a1da94d65c074c139a0cc8a341b0ea18c87fea9e2498f1ef1eba6aac8fbcc",
+    "src/telco_churn/orange_benchmark.py": "9f50971845656dffdc52bd45d80b3ae54995dfd38fa41f2171a846b31a3a38c7",
+    "src/telco_churn/orange_data.py": "7ff551775e870b4055e93307f669233cf09a1e965fbdbd2584eec3f4ff30c972",
+    "src/telco_churn/outcome_adjudication.py": "f8e1d73f42a23bafd58c27bb2de001a7ba7ff11a61e169712b9b40a0395f5812",
+    "src/telco_churn/overlap_boundary.py": "bdbe2eace8e95b2d4bcdb163c1799721dde3d3481c969e418d5e2daa2c37f813",
+    "src/telco_churn/performance.py": "74a7e9762c5b5fc016593de29aecd7ca9297dc834132903b9f0f2fab729215af",
+    "src/telco_churn/policy.py": "9669a11cd52542ee968ed26e857ad9239f246041029b2b1fe5d7e1898b23609c",
+    "src/telco_churn/policy_comparison.py": "1fdc89726864d6ef7d2b2c2d84ff8e1a8b8a6ffa5f9f3b5fe21e0d4a5d63bb63",
+    "src/telco_churn/problem_contract.py": "8a1269b9d10ce265687da5cd55cbc21b93d1a161583d23e872204bc55dee874b",
+    "src/telco_churn/problem_contract_cli.py": "1b7d4145bb34c6f82c6abc3afe7ae621da7569edb92d6956d73f36bf433efb05",
+    "src/telco_churn/r1_repair.py": "3767ebbfdb920035eacff31080a90555ad3daf50bf6c5ec9dfa3ec15881430b3",
+    "src/telco_churn/recruitment_validation.py": "c5eed7f5e5cded4fd1ccb1898927e2c57937483403d257cdb3752fb48358aff1",
+    "src/telco_churn/replay.py": "d1f27a1612738c0a1a0b23d6e5945907a9ab5cb693d0922af9850db398eb146f",
+    "src/telco_churn/resampling.py": "eaa1c0a961ae46cdbc104c4f8ddd9da27df27e937feff34f4c7883e9e48860e3",
+    "src/telco_churn/research_runner.py": "e5dd12059071f40d2347a0353629ac1dbbbd645a080a3fd8c83f9794ce4ec070",
+    "src/telco_churn/sampling_economics.py": "796e4cdfd99c487350a62e4e45554eff517bdbf6767823a56addf05353361432",
+    "src/telco_churn/schema.py": "686bc84827fd9281b35d29c60a8d65401856e13ee58de5796c3ea40c2883e366",
+    "src/telco_churn/screening.py": "4d24a3f122b9ac5ba35bff32c1b83abcacb21fbfaae06b3722c482c6cd375391",
+    "src/telco_churn/selection_stress.py": "34bf15f8af6bdd7518b4ab37ef38c9ba01a35a932fa69d641af34afdf3c65308",
+    "src/telco_churn/simulation.py": "17d513f394749651c636bc7808b9da42feb399d218ef1dad211ea285faead22a",
+    "src/telco_churn/stability.py": "f31ce1d49ccf9bed490f772f14ad163813cfd532962224d6a91e86d77215267a",
+    "src/telco_churn/temporal_lab.py": "1dea9578e60f8f5344541e83c9469cc4fa767fde09c5274c3ac3bb604867bf13",
+    "src/telco_churn/temporal_replay.py": "b1e445ee52582f3e928a600458cf99a5aafa866c75888c3b512bc1217dee3067",
+    "src/telco_churn/train.py": "1db86460711b991a8ffbf3ce333500c1dfddcdb2f3497be342b0a5dd219801ad",
+    "src/telco_churn/tuning.py": "cef8a7f2289c8745e1a797399df5ba57270ffc47761fe3c0ec389788d8090736",
+    "src/telco_churn/uplift.py": "ebff5e8ac89ad9cd0c2f9a1837b657f094d70d0a2dcd5f5a37c4998b5cfa6798",
+    "src/telco_churn/validity_suite.py": "e787695a427c9fe8faf388dbd4b44b5473b9efe310596985c75699f475a76479"
+  },
+  "protocol_sha256": "6f91289002bc9d945e3e95283af7222439e53c0fa4dad9e1e5160c85deeeda96",
+  "environment": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.11.2"
+  },
+  "domains": {
+    "hillstrom_mens": {
+      "raw_sha256": "0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece",
+      "development_id_sha256": "0b54cb3d75f0b3112b4b542237af52bb98a9f2b74a8400a49e972fb259d1924b",
+      "role_counts": {
+        "development": 51174,
+        "confirmation": 12826
+      },
+      "development_pair_rows": 34092,
+      "development_conversion_events": 302,
+      "propensity_note": "source-declared equal three-arm assignment; conditional e=1/2"
+    },
+    "hillstrom_womens": {
+      "raw_sha256": "0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece",
+      "development_id_sha256": "66df9b97a23e67e8e2d3e8d3b61aeaf7753fcfdaddd46ad2cae244439b6b859a",
+      "role_counts": {
+        "development": 51174,
+        "confirmation": 12826
+      },
+      "development_pair_rows": 34174,
+      "development_conversion_events": 251,
+      "propensity_note": "source-declared equal three-arm assignment; conditional e=1/2"
+    }
+  },
+  "outputs_sha256": {
+    "fold_metrics.csv": "a6b5a83bf7ab34b7c061c9d6f67e8110cee08c9e6a426c6db6f4868bcef3e3e2",
+    "summary.csv": "fc271c90794f16c4f1bec9a5387f2dc125fb212fe9cd99f9471ff5bf266f9204",
+    "frontier.png": "fae4d1fe8535bc488de0a6d50d829530749feef3967781cf450ca3b157131722",
+    "REPORT.md": "34b4867318b2a2a94dc7ef93c6dbbd61931a0b0f15b8951df0f6fa50f2adc9ea"
+  },
+  "completed_utc": "2026-12-23T09:52:50.285618+00:00"
+}

@@ -1,0 +1,75 @@
+# Tái lập dự án
+
+## Môi trường
+
+Chạy từ repository root trong virtual environment Python 3.11 hoặc 3.12. Cài bằng `python -m pip install -e ".[dev]"`. Các script dùng interpreter của environment đang kích hoạt.
+
+`pyproject.toml` khai báo khoảng phiên bản hỗ trợ. `locks/research.lock.txt` là snapshot nghiên cứu lịch sử, được kiểm riêng bằng Python 3.11:
+
+```powershell
+python -m pip install -r locks/research.lock.txt
+python -m pip install -e . --no-deps
+python -m telco_churn.environment --lock locks/research.lock.txt --output runs/environment.json
+```
+
+Cài theo khoảng phiên bản không bảo đảm khớp snapshot. Marker `locked_environment` chỉ chạy sau khi cài đúng lock. Lock API và console dùng trong cấu hình container.
+
+## Dữ liệu
+
+| Nguồn | Lệnh | Kiểm tra |
+|---|---|---|
+| IBM | `python -m telco_churn.data fetch` | SHA-256, schema và ID |
+| Orange | `python -m telco_churn.orange_data --help` | OpenML 45580, checksum và schema |
+| Hillstrom | `python -m telco_churn.hillstrom_data fetch` | SHA-256, hashed split |
+| Lenta | `python -m telco_churn.lenta_data --help` | SHA-256, schema và split |
+
+Loader tải file vào `data/raw/`; repository giữ manifest và mã kiểm tra. Hillstrom chia role trước khi lấy outcome development. Confirmation không tham gia các so sánh công bố.
+
+## Benchmark IBM
+
+```powershell
+python scripts/reproduce_benchmark.py --fetch --output runs/quick --model-dir runs/quick/model
+python scripts/reproduce_benchmark.py --full --fetch --output runs/full --model-dir runs/full/model
+```
+
+Quick kiểm luồng với search budget nhỏ hơn. Full dùng giao thức đầy đủ. Mỗi lần tạo `RUN_MANIFEST.json` với source, input, split, model và report digest. Đối chiếu với [báo cáo gốc](../reports/benchmark/BENCHMARK_REPORT.md) theo [giao thức](FULL_BENCHMARK_REPRODUCTION_PROTOCOL_EN.md): cùng champion/calibration; sai khác tuyệt đối AP, AUC, Brier không quá 0,005; giữ 1.409 test rows.
+
+## Phân tích chính sách
+
+```powershell
+python -m telco_churn.hillstrom_data fetch
+python -m telco_churn.decision_sensitivity --output runs/decision-sensitivity
+```
+
+Đọc [giao thức](DECISION_SENSITIVITY_PROTOCOL.md) và `REPORT.md` trong output. Output gồm giá trị theo fold, bảng tổng hợp, đồ thị và manifest. Giá trị net dùng conversion-equivalent, không tự gán đơn vị tiền tệ cho dữ liệu công khai.
+
+Thí nghiệm lịch sử có CLI riêng:
+
+```powershell
+python -m telco_churn.learner_comparison --help
+python -m telco_churn.temporal_lab --help
+python -m telco_churn.r1_repair --help
+python -m telco_churn.research_runner --help
+```
+
+Tra seed, source digest và cấu hình trong manifest ở [chỉ mục báo cáo](../reports/README.md). [Kaggle CPU kit](../kaggle/README.md) cung cấp bộ chạy Lenta development mở rộng.
+
+## Kiểm tra
+
+```powershell
+python -m ruff check src tests scripts
+python -m ruff format --check src tests scripts
+python -m pytest -m "not locked_environment"
+```
+
+Với API đang chạy, kiểm tra trình duyệt:
+
+```powershell
+python -m pip install -e ".[browser]"
+python -m playwright install chromium
+python scripts/browser_smoke.py --model runs/quick/model/champion.joblib
+```
+
+Ghi lần chạy mới vào `runs/` để so sánh với `reports/`. Digest nhận diện artifact cụ thể; khác byte do serialization hoặc metadata cần đối chiếu thêm metric và prediction.
+
+[Bản ghi kiểm chứng ngày 23/12/2026](../reports/verification/VALIDATION.md) lưu kết quả kiểm thử, phiên bản môi trường và kiểm tra Chrome trên model được tái lập.

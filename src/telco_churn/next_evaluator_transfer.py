@@ -1,6 +1,6 @@
 """Prospective R1 evaluator transfer with a batch-vs-no-contact candidate.
 
-The frozen protocol is docs/NEXT_RESEARCH_EXPERIMENTS_EN.md. The existing
+The study methods are described in docs/METHODS.md. The existing
 batch_policy_contrast always fills both policies' caps, so its comparator is
 not no-contact. The candidate here bootstraps the *independent customer*
 units, reallocates the contact cap on each draw, and compares with no-contact.

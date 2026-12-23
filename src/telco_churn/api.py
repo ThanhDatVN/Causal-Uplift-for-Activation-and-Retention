@@ -181,7 +181,7 @@ def create_app(*, bundle: dict | None = None, model_path: Path | None = None) ->
     application = FastAPI(
         title="TelcoChurn Decision System",
         version="1.0.0",
-        description="Portfolio inference API; business value is simulated, not causal.",
+        description="Churn-risk scoring and campaign planning with scenario-based economics.",
     )
     resolved_path = model_path or Path(
         os.getenv("TELCO_MODEL_PATH", "artifacts/models/champion.joblib")

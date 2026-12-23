@@ -4,13 +4,20 @@
 
 ## Inputs and role boundary
 
-Build the upload ZIP locally with `python kaggle/build_bundle.py`. It contains the exact local wheel, both checksum-pinned public input files, the runner, requirements, and a notebook. The ZIP SHA-256 is printed by the builder. Upload it as a **private** Kaggle Dataset unless you have separately checked redistribution rights and attribution. Kaggle extracts uploaded ZIP files for Notebook input; use `Add Input` to attach that Dataset. The raw Lenta file is 144,735,744 bytes. The runner checks its SHA-256 before parsing.
+Build a wheel from the checkout, then pass its path to the bundle builder:
+
+```powershell
+python -m pip wheel . --no-deps --wheel-dir dist
+python kaggle/build_bundle.py --wheel dist/telcochurn_decision_system-0.1.0-py3-none-any.whl
+```
+
+Both raw files must already be present in `data/raw/`; fetch them with the project loaders. The builder verifies their pinned checksums and the frozen learner module inside the wheel, then records the actual wheel digest in `INPUT_MANIFEST.json`. It prints the ZIP digest after testing the archive. Upload as a **private** Kaggle Dataset unless redistribution terms have been checked separately. Attach that Dataset with `Add Input`.
 
 | Input | SHA-256 | Role |
 |---|---|---|
 | `data/raw/lenta.csv.gz` | `b531544f6c072d22f232d91e20ffcaca265acf224e02687502a40e6d56135682` | Raw public source; hashed split yields 549,867 development and 137,162 confirmation rows. Only development labels are indexed. |
 | `data/raw/hillstrom.csv` | `0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece` | Used only by the optional local reproduction. |
-| Project wheel | `9d9f0476cb619f40b5cb64915cc7ce71dae2cc699555d384c74d724086a3362e` | Unchanged core source from the verified portfolio build. |
+| Project wheel | Recorded at build time in `INPUT_MANIFEST.json` | Built from the checkout; frozen learner source is checked separately. |
 
 The Lenta `e=0.75` propensity is a working assumption inferred from observed assignment proportions. It is **not** a logged randomizer probability. The raw CSV parser reads all rows before role filtering, so the holdout is procedural rather than cryptographically sealed. Do not use this run to open confirmation outcomes, promote a causal claim, or claim measured ROI.
 

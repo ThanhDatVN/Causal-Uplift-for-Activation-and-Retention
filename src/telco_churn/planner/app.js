@@ -431,7 +431,7 @@ function renderArchetypes(result) {
   const total = Math.max(1, candidates.length);
   const buckets = [
     {
-      label: state.lang === "vi" ? "Ứng viên thuyết phục (Selected Persuadables)" : "Selected High-Value Candidates",
+      label: state.lang === "vi" ? "Được chọn theo giá trị kịch bản" : "Selected by Scenario Value",
       count: candidates.filter((c) => c.selected).length,
       color: "#16654e",
       desc: state.lang === "vi"
@@ -447,12 +447,12 @@ function renderArchetypes(result) {
         : "Positive scenario EV but deferred by hard capacity or spend limits.",
     },
     {
-      label: state.lang === "vi" ? "Nhóm an toàn / Dưới điểm hòa vốn (Sure Things)" : "Sure Things / Below Break-Even",
+      label: state.lang === "vi" ? "Dưới điểm hòa vốn" : "Below Scenario Break-Even",
       count: candidates.filter((c) => c.reason === "non_positive_value").length,
       color: "#7f9289",
       desc: state.lang === "vi"
-        ? "Rủi ro rời bỏ thấp; gửi ưu đãi gây lãng phí chi phí."
-        : "Low baseline risk; contacting wastes offer budget below break-even.",
+        ? "Giá trị ước tính chưa bù chi phí theo các giả định đang chọn."
+        : "Estimated scenario value does not cover the assumed contact cost.",
     },
     {
       label: state.lang === "vi" ? "Loại trừ do quy tắc (Cooldown / Không đủ ĐK)" : "Governance Excluded (Cooldown / Ineligible)",
@@ -502,7 +502,7 @@ function buildFallbackExplanations(records, result) {
       selected: Boolean(cand.selected),
       decision_reason: cand.reason || "scored",
       archetype: {
-        label: cand.selected ? "Persuadables Candidate (High-Risk / High-Value)" : "Evaluated Cohort Member",
+        label: cand.selected ? "Selected by Scenario Value" : "Evaluated Cohort Member",
         summary: "Scored by local risk pipeline under scenario assumptions.",
         recommended_channel: "Account review & contract upgrade check",
       },

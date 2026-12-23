@@ -1,0 +1,10 @@
+# Stable source and manifest bytes across Windows, Linux and macOS.
+* text=auto eol=lf
+
+# Raw upstream data and serialized artifacts retain their exact bytes.
+data/raw/* -text
+*.joblib -text
+*.png -text
+*.whl -text
+*.gz -text
+*.zip -text

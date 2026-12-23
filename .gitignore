@@ -25,7 +25,6 @@ artifacts/models/*
 !artifacts/models/orange_retention_policy.joblib
 .env
 reports/batch/
-reports/v4/portfolio_completion/wheel_smoke_target*/
 
 # Immutable per-run directories from research_runner
 runs/

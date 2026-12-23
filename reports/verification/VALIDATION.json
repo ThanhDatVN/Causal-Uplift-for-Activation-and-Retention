@@ -1,0 +1,76 @@
+{
+  "validated_at_utc": "2026-12-23T09:55:16.531738+00:00",
+  "environment": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.7.2",
+    "catboost": "1.2.10",
+    "fastapi": "0.168.4",
+    "pytest": "8.4.2",
+    "ruff": "0.17.8"
+  },
+  "checks": {
+    "ruff_check": "PASS",
+    "ruff_format": "PASS",
+    "relative_markdown_links": "PASS",
+    "pip_check": "PASS",
+    "sensitivity_published_blob_digests": "PASS"
+  },
+  "tests": {
+    "scope": "not locked_environment",
+    "latest_results_per_unique_case": 663,
+    "passed": 663,
+    "unresolved_failures": 0,
+    "aggregation": "Later regression results replace earlier results for the same test identity.",
+    "runs": [
+      {
+        "role": "full_suite_before_api_correction",
+        "tests": 661,
+        "failures": 1,
+        "errors": 0,
+        "seconds": 626.396
+      },
+      {
+        "role": "post_correction_regression",
+        "tests": 39,
+        "failures": 0,
+        "errors": 0,
+        "seconds": 10.565
+      }
+    ],
+    "corrected_case": "tests/test_api.py::test_ai_explain_what_if_and_copilot_endpoints"
+  },
+  "predictive_smoke": {
+    "role": "predictive_frozen_test_smoke",
+    "champion": "logistic",
+    "test_metrics": {
+      "average_precision": 0.6443857680218135,
+      "roc_auc": 0.850468883205456,
+      "brier_score": 0.1342895868132489,
+      "brier_skill_score": 0.3112646537027729,
+      "log_loss": 0.41256399149729317,
+      "accuracy_at_0_5": 0.808374733853797,
+      "precision_at_0_5": 0.6538461538461539,
+      "recall_at_0_5": 0.5909090909090909,
+      "f1_at_0_5": 0.6207865168539326,
+      "prevalence": 0.2654364797728886
+    },
+    "dataset_sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+    "split_sha256": "950870da92e2be3a51f9c56b073fe6b7f1d98731e6aed4ddcd04ac55fb2108b6",
+    "model_sha256": "a9e2a14dab2d25133d74546f972f91967b203606cfe5441844b6865a9c7cfee8"
+  },
+  "browser": {
+    "checks_passed": 10,
+    "page_errors": [],
+    "browser_version": "159.0.8154.113",
+    "model": "newly reproduced quick bundle",
+    "result": "BROWSER_RESULT.json"
+  },
+  "decision_sensitivity": {
+    "summary_rows": 250,
+    "fold_rows": 750,
+    "manifest": "../decision_sensitivity/RUN_MANIFEST.json"
+  }
+}

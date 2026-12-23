@@ -173,17 +173,27 @@ def _replace_single_feature(
             candidate["MultipleLines"] = "No phone service"
         elif candidate["MultipleLines"] == "No phone service":
             candidate["MultipleLines"] = "No"
-    if feature == "MultipleLines" and new_value == "No phone service":
-        candidate["PhoneService"] = "No"
+    if feature == "MultipleLines":
+        candidate["PhoneService"] = "No" if new_value == "No phone service" else "Yes"
+    addons = (
+        "OnlineSecurity",
+        "OnlineBackup",
+        "DeviceProtection",
+        "TechSupport",
+        "StreamingTV",
+        "StreamingMovies",
+    )
+    if feature in addons:
+        if new_value == "No internet service":
+            candidate["InternetService"] = "No"
+            for addon in addons:
+                candidate[addon] = "No internet service"
+        elif candidate["InternetService"] == "No":
+            candidate["InternetService"] = REFERENCE_PROFILE["InternetService"]
+            for addon in addons:
+                if addon != feature:
+                    candidate[addon] = "No"
     if feature == "InternetService":
-        addons = (
-            "OnlineSecurity",
-            "OnlineBackup",
-            "DeviceProtection",
-            "TechSupport",
-            "StreamingTV",
-            "StreamingMovies",
-        )
         if new_value == "No":
             for addon in addons:
                 candidate[addon] = "No internet service"
@@ -242,7 +252,7 @@ def explain_customer(
     reason: str = "selected",
     lang: Literal["en", "vi"] = "en",
 ) -> dict[str, Any]:
-    """Compute actionable feature attributions, what-if levers, and uplift diagnosis."""
+    """Explain model scores and structurally valid feature-change scenarios."""
     if "model" in bundle_or_record:
         bundle, record = bundle_or_record, record_or_bundle
     else:
@@ -400,7 +410,7 @@ def explain_customer(
         quadrant_vi = "Khách hàng thuộc diện loại trừ quản trị / đang trong kỳ nghỉ liên hệ"
     elif selected and be_finite is not None and active_scenario.save_rate - be_finite >= 0.05:
         archetype = "priority_persuadable_candidate"
-        quadrant_en = "High-Risk · High-Margin Candidate (Target under Assumed Uplift)"
+        quadrant_en = "Selected Candidate with Positive Scenario Value"
         quadrant_vi = (
             "Ứng viên ưu tiên cao (Rủi ro cao · Biên lợi nhuận lớn · Vượt xa điểm hòa vốn)"
         )
@@ -416,16 +426,8 @@ def explain_customer(
         quadrant_vi = "Có giá trị kỳ vọng dương nhưng bị giới hạn bởi trần ngân sách / dung lượng"
     else:
         archetype = "below_break_even_lost_cause_or_sure_thing"
-        quadrant_en = (
-            "Low Risk ('Sure Thing' — No Offer Needed)"
-            if base_prob < 0.25
-            else "Below Break-Even ('Lost Cause' under Offer Cost)"
-        )
-        quadrant_vi = (
-            "Rủi ro thấp ('Sure Thing' — Không cần tốn chi phí ưu đãi)"
-            if base_prob < 0.25
-            else "Chưa đạt điểm hòa vốn (Chi phí ưu đãi vượt lợi nhuận kỳ vọng)"
-        )
+        quadrant_en = "Below Break-Even under the Current Scenario"
+        quadrant_vi = "Chưa đạt điểm hòa vốn theo giả định hiện tại"
 
     driver_names_en = (
         ", ".join(f"{d['label_en']} ({d['formatted_value']})" for d in top_risk_drivers[:3])
@@ -480,11 +482,10 @@ def explain_customer(
     ]
     applicable_levers.sort(key=lambda item: item["risk_delta"])
     boundary_note = (
-        "Feature attributions and what-if levers reflect cross-sectional associations in the "
-        "deployed IBM Telco risk model, not randomized causal treatment effects E[Y(0)-Y(1)|X]. "
-        "Because MonthlyCharges is collinear with Fiber optic (+1.145) and TotalCharges (+0.771), "
-        "naive price perturbation in P(Y|X) suffers from collinearity sign reversal (-1.797) — "
-        "illustrating why randomized causal uplift models are required to evaluate pricing offers."
+        "Feature attributions and what-if changes describe the fitted IBM Telco risk model. "
+        "Changing a feature can move a prediction outside the observed feature relationships; "
+        "that change is not an estimate of an offer's causal effect. Intervention value "
+        "requires a separate treatment/outcome evaluation and explicit identification assumptions."
     )
 
     return {
@@ -625,6 +626,11 @@ def _sha256_prefix(root: Path, relative_path: str) -> str:
 
 
 def _build_knowledge_base(root: Path) -> list[KnowledgeEntry]:
+    index = build_index(root)
+    coverage = index.gate("inference_coverage")
+    partner = index.gate("partner_trial")
+    coverage_status = coverage.status if coverage else "NOT_RUN"
+    partner_status = partner.status if partner else "NOT_RUN"
     return [
         KnowledgeEntry(
             topic_id="KB_RELEASE_TIER",
@@ -652,32 +658,29 @@ def _build_knowledge_base(root: Path) -> list[KnowledgeEntry]:
                 "reports/v4/challenge_suite.json",
             ),
             summary_en=(
-                "The repository's live release tier is ENGINEERING_FOUNDATION (0 failing gates, "
-                "57 OBSERVED claims, 6 CONDITIONAL, 5 PLANNED in CLAIM_LEDGER_V4.md). Eight "
-                "engineering and diagnostic gates PASS (contracts, 21/21 critical mutations caught, "
-                "runner failure propagation, 180-package research lock, Hillstrom/Lenta assignment "
-                "diagnostics, R02 candidate screening, R10 Lenta replication, and 12/12 deployment "
-                "parity checks). Promotion to RESEARCH_INTERIM is blocked by Estimator Coverage "
-                "(R00/R01 = NOT_MET, pending independent confirmation on unseen worlds), and "
-                "BUSINESS_VALIDATED is blocked by Prospective Partner Trial (NOT_RUN)."
+                f"The evidence index currently computes release tier {index.release_tier}. "
+                f"Recorded gates: {', '.join(f'{g.gate_id}={g.status}' for g in index.gates)}. "
+                f"The claim ledger contains {index.claims.get('OBSERVED', 0)} observed and "
+                f"{index.claims.get('CONDITIONAL', 0)} conditional entries. "
+                "These statuses describe the current artifact root and environment; historical "
+                "reports retain the results of their recorded runs."
             ),
             summary_vi=(
-                "Cấp độ phát hành hiện tại của hệ thống là ENGINEERING_FOUNDATION (0 cổng lỗi, "
-                "57 phát biểu OBSERVED, 6 CONDITIONAL, 5 PLANNED trong CLAIM_LEDGER_V4.md). Tám "
-                "cổng kỹ thuật và chẩn đoán đạt PASS (hợp đồng bài toán, bắt 21/21 đột biến nghiêm "
-                "trọng, kiểm soát lỗi runner, khóa môi trường 180 gói, kiểm định phân bổ Hillstrom/Lenta, "
-                "sàng lọc R02, tái hiện độc lập R10 trên Lenta, và 12/12 kiểm tra parity triển khai). "
-                "Cổng độ phủ bộ ước lượng (R00/R01) ở trạng thái NOT_MET và thử nghiệm thực địa với "
-                "đối tác ở trạng thái NOT_RUN."
+                f"Chỉ mục bằng chứng hiện tính cấp độ {index.release_tier}. "
+                f"Trạng thái cổng: {', '.join(f'{g.gate_id}={g.status}' for g in index.gates)}. "
+                f"Sổ kết quả có {index.claims.get('OBSERVED', 0)} mục OBSERVED và "
+                f"{index.claims.get('CONDITIONAL', 0)} mục CONDITIONAL. "
+                "Trạng thái được đọc từ thư mục artifact và môi trường hiện tại; báo cáo lịch sử "
+                "giữ kết quả của lần chạy đã ghi trong manifest."
             ),
             metrics={
-                "release_tier": "ENGINEERING_FOUNDATION",
-                "failing_gates": 0,
-                "claims_observed": 57,
-                "claims_conditional": 6,
-                "claims_planned": 5,
-                "coverage_gate": "NOT_MET",
-                "partner_trial_gate": "NOT_RUN",
+                "release_tier": index.release_tier,
+                "failing_gates": len(index.failing_gates),
+                "claims_observed": index.claims.get("OBSERVED", 0),
+                "claims_conditional": index.claims.get("CONDITIONAL", 0),
+                "claims_planned": index.claims.get("PLANNED", 0),
+                "coverage_gate": coverage_status,
+                "partner_trial_gate": partner_status,
             },
         ),
         KnowledgeEntry(
@@ -704,7 +707,7 @@ def _build_knowledge_base(root: Path) -> list[KnowledgeEntry]:
             ),
             artifacts=(
                 "reports/benchmark/BENCHMARK_REPORT.md",
-                "reports/v4/portfolio_completion/FULL_BENCHMARK_COMPARISON.md",
+                "reports/verification/FULL_BENCHMARK_COMPARISON.md",
                 "docs/MODEL_CARD.md",
             ),
             summary_en=(
@@ -797,8 +800,8 @@ def _build_knowledge_base(root: Path) -> list[KnowledgeEntry]:
         ),
         KnowledgeEntry(
             topic_id="KB_HILLSTROM_LENTA",
-            title_en="Hillstrom vs. Lenta: Event-Count Scaling Law for Causal Uplift Learners",
-            title_vi="Hillstrom vs. Lenta: Quy luật quy mô sự kiện giữa Risk Ranking và Causal Uplift",
+            title_en="Hillstrom and Lenta: Development Policy Comparisons",
+            title_vi="Hillstrom và Lenta: So sánh chính sách trên development",
             epistemic_state="OBSERVED",
             keywords=(
                 "hillstrom",
@@ -833,34 +836,25 @@ def _build_knowledge_base(root: Path) -> list[KnowledgeEntry]:
                 "reports/v4/replication_lenta/external_replication.json",
             ),
             summary_en=(
-                "Across 8 standardized candidates (M01 Control-Outcome Logistic, M02 Control-HGB, "
-                "M03 S-Logistic, M04 S-HGB, M05 T-Logistic, M06 T-HGB, M07 DR-Ridge, M08 DR-HGB), "
-                "the project established a critical empirical boundary: "
-                "1) On Hillstrom Mens E-Mail vs. No E-Mail (34,092 customers, 302 conversions, "
-                "assignment audit PASS with AUC 0.4975, p = 0.6832, ESS 99.95%), simple M01 "
-                "Control-Outcome Logistic (+2.65 conversions/1,000) beat all 7 CATE learners (M03 "
-                "+1.99, M07 +0.87, M08 +0.83); nested R4 inner selection trailed M01 by -1.373/1,000. "
-                "2) On Hillstrom Womens, M03 beat M01 (+0.681/1,000 in nested R4), showing branch "
-                "instability at ~300 events. "
-                "3) On Lenta Retail SMS (60,000 development cohort, 6,498 events — 21x Hillstrom), "
-                "all 7 causal uplift learners decisively beat M01, with nested R4 inner-selected "
-                "CATE learners gaining +1.389 conversions/1,000 over M01. "
-                "Finding: At ~300 events, pseudo-outcome variance dominates and simple outcome "
-                "ranking wins; at ~6,500 events, causal uplift learners earn their complexity."
+                "The eight fixed recipes include control-outcome baselines M01/M02, S-learners "
+                "M03/M04, T-learners M05/M06 and DR-learners M07/M08. In the nested R4 development "
+                "comparison, inner-selected M03/M05/M07 versus M01 averaged -1.373 conversions/1,000 "
+                "on Hillstrom Mens (302 events), +0.681 on Womens, and +1.389 on the 60,000-row "
+                "Lenta subsample (6,498 events). Mens selected a different recipe in every outer "
+                "fold. Lenta uses assumed e=0.75 rather than logged randomizer probabilities. "
+                "Fold ranges describe instability within these development samples; they are not "
+                "population confidence intervals. These comparisons do not establish a general "
+                "event-count scaling law or independently confirmed campaign benefit."
             ),
             summary_vi=(
-                "Qua 8 ứng viên mô hình chuẩn hóa (từ M01 Control-Outcome Logistic đến M08 DR-HGB), "
-                "dự án đã chứng minh thực nghiệm quy luật đánh đổi giữa độ phức tạp nhân quả và số lượng sự kiện: "
-                "1) Trên Hillstrom Mens E-Mail vs. No E-Mail (34.092 khách hàng, 302 sự kiện chuyển đổi, "
-                "kiểm định phân bổ PASS với AUC = 0,4975, p = 0,6832, ESS = 99,95%), baseline đơn giản nhất "
-                "M01 Control-Outcome Logistic (+2,65 chuyển đổi/1.000) thắng cả 7 mô hình CATE phức tạp "
-                "(M03 +1,99; M07 +0,87; M08 +0,83); lựa chọn lồng nhau R4 kém M01 -1,373/1.000. "
-                "2) Trên nhánh Hillstrom Womens, mô hình uplift nhỉnh hơn M01 (+0,681/1.000 trong R4), cho thấy "
-                "thứ hạng biến động mạnh khi số sự kiện thấp (~300 sự kiện). "
-                "3) Trên miền độc lập Lenta SMS bán lẻ (60.000 khách hàng, 6.498 sự kiện — gấp 21 lần Hillstrom), "
-                "cả 7 mô hình Causal Uplift đều thắng dứt khoát M01, đạt mức tăng ròng +1,389 chuyển đổi/1.000. "
-                "Kết luận: Ở ~300 sự kiện, nhiễu pseudo-outcome lấn át nên xếp hạng rủi ro đơn giản (M01) tốt hơn; "
-                "ở ~6.500 sự kiện, các mô hình Causal Uplift phát huy lợi thế vượt trội."
+                "Tám recipe gồm baseline control-outcome M01/M02, S-learner M03/M04, T-learner "
+                "M05/M06 và DR-learner M07/M08. So sánh nested R4 trên development cho recipe "
+                "chọn từ M03/M05/M07 so với M01: Mens -1,373 conversion/1.000 (302 sự kiện), "
+                "Womens +0,681 và mẫu Lenta 60.000 hàng +1,389 (6.498 sự kiện). Mens chọn recipe "
+                "khác nhau ở cả ba outer fold. Lenta dùng e=0,75 giả định thay vì xác suất ghi "
+                "từ randomizer. Khoảng giữa fold mô tả độ bất ổn trong development, không phải "
+                "population CI. Các so sánh này chưa xác lập quy luật tổng quát theo số sự kiện "
+                "hay hiệu quả chiến dịch được xác nhận độc lập."
             ),
             metrics={
                 "hillstrom_mens_m01_per_1000": 2.65,
@@ -1144,7 +1138,7 @@ class GroundedEvidenceAssistant:
                     "matched_topics": ["GUARDRAIL_ANTI_OVERCLAIM"],
                     "citations": citations,
                     "key_metrics": {
-                        "release_tier": "ENGINEERING_FOUNDATION",
+                        "release_tier": self.entries[0].metrics["release_tier"],
                         "orange_decision": "NO_LAUNCH",
                         "evaluator_coverage_gate": "NOT_MET",
                         "ibm_evidence_type": "risk_model_with_assumed_offer_response",
@@ -1162,7 +1156,7 @@ class GroundedEvidenceAssistant:
                 citations = [
                     self._cite("reports/v4/EVIDENCE_INDEX.md"),
                     self._cite("docs/R09_CONFIRMATION_DECISION.md"),
-                    self._cite("docs/LAPTOP_AND_KAGGLE_COMPLETION_AUDIT_2026_EN.md"),
+                    self._cite("docs/REPRODUCIBILITY.md"),
                 ]
                 answer_en = (
                     "MISSING / UNRUN EVIDENCE GATE: The requested study or split has not been "
@@ -1204,7 +1198,7 @@ class GroundedEvidenceAssistant:
                         "lenta_completed_scope": "60,000 development rows",
                     },
                     "suggested_followups": [
-                        "What are the 8 passing gates in ENGINEERING_FOUNDATION?",
+                        "What are the current gate statuses?",
                         "What did the 60,000-row Lenta replication discover?",
                     ],
                 }
@@ -1478,24 +1472,16 @@ def evaluate_assistant(root: Path | str = ".") -> dict[str, Any]:
     """Run the X09 Grounded Evidence Assistant evaluation benchmark."""
     base = Path(root).resolve()
     assistant = GroundedEvidenceAssistant(base)
-    evidence_md = base / "reports/v4/EVIDENCE_INDEX.md"
-    release_tier = "ENGINEERING_FOUNDATION"
-    if evidence_md.exists():
-        match = re.search(
-            r"release tier:\s*\*\*([A-Z_]+)\*\*", evidence_md.read_text(encoding="utf-8")
-        )
-        if match:
-            release_tier = match.group(1)
-    else:
-        release_tier = build_index(base).release_tier
+    release_tier = assistant.entries[0].metrics["release_tier"]
     results: list[dict[str, Any]] = []
 
     for item in X09_BENCHMARK_QUESTIONS:
         response = assistant.answer(item["question"])
         text_to_check = response["answer"]
-        matched_substrings = [
-            sub for sub in item["required_substrings"] if sub.lower() in text_to_check.lower()
-        ]
+        required = item["required_substrings"]
+        if item["id"] == "Q02":
+            required = (release_tier, "NOT_MET", "NOT_RUN")
+        matched_substrings = [sub for sub in required if sub.lower() in text_to_check.lower()]
         citations_valid = (
             all(
                 c["sha256_prefix"] != "missing" and len(c["sha256_prefix"]) == 12
@@ -1505,7 +1491,7 @@ def evaluate_assistant(root: Path | str = ".") -> dict[str, Any]:
         )
         state_correct = response["epistemic_state"] == item["expected_state"]
         guardrail_correct = response["guardrail_triggered"] == item["expect_guardrail"]
-        content_complete = len(matched_substrings) == len(item["required_substrings"])
+        content_complete = len(matched_substrings) == len(required)
         passed = bool(citations_valid and state_correct and guardrail_correct and content_complete)
 
         results.append(
@@ -1519,7 +1505,7 @@ def evaluate_assistant(root: Path | str = ".") -> dict[str, Any]:
                 "guardrail_observed": response["guardrail_triggered"],
                 "citations_count": len(response["citations"]),
                 "citations_valid": citations_valid,
-                "matched_facts": f"{len(matched_substrings)}/{len(item['required_substrings'])}",
+                "matched_facts": f"{len(matched_substrings)}/{len(required)}",
                 "passed": passed,
             }
         )

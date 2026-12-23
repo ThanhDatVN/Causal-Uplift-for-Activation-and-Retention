@@ -17,17 +17,16 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("reports/v4/browser_smoke/console.png"))
     args = parser.parse_args()
     deadline = time.monotonic() + 30
-    while True:
+    while time.monotonic() < deadline:
         try:
             with urllib.request.urlopen(args.base_url, timeout=1) as response:
                 if response.status == 200:
                     break
         except (OSError, TimeoutError):
-            if time.monotonic() >= deadline:
-                raise RuntimeError(
-                    "Research console did not become ready within 30 seconds"
-                ) from None
-            time.sleep(0.25)
+            pass
+        time.sleep(0.25)
+    else:
+        raise RuntimeError("Research console did not become ready within 30 seconds")
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True, channel=args.channel)
         page = browser.new_page(viewport={"width": 1440, "height": 1000})

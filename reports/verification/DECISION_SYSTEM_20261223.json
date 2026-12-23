@@ -82,6 +82,6 @@
     "src/telco_churn/webui/app.js": "2a4ea7f0be9e0cddb63879126d72072657928e344fa2d1aff738ac5116697e59",
     "src/telco_churn/webui/index.html": "25a1499ae4c9fbd59dda075ac2140e918cdcbc042bebc29f05a4d552d890b156",
     "scripts/check_docs.py": "8dae2e58fdf18df3e19017c61cb42c550dc86d8c1e35d85b77da69a1fe28908f",
-    "scripts/browser_console_smoke.py": "459a7e2a9335b2f46d226f03335cd72797a218434c0e5a9079c6af83567b7bd3"
+    "scripts/browser_console_smoke.py": "5550799a5a083843a24f659a5114f2f5865e59c6569be38316b982eaa9b089fa"
   }
 }

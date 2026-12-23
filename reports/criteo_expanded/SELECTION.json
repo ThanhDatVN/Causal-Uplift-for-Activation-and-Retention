@@ -1,0 +1,533 @@
+{
+  "study": "criteo_expanded_v1",
+  "primary_cost_ratio": 0.001,
+  "challenger": {
+    "family": "s_catboost",
+    "target_share": 0.15,
+    "threshold": 0.0005277778268883141,
+    "contacts": 303299,
+    "contact_rate": 0.14999995054386908,
+    "validation_net": 0.0009741014290355619
+  },
+  "reference": {
+    "family": "control_logistic",
+    "target_share": 0.1,
+    "threshold": 0.0016049424448836473,
+    "contacts": 202200,
+    "contact_rate": 0.10000029673678557,
+    "validation_net": 0.0009583395874713861
+  },
+  "validation_grid": [
+    {
+      "family": "control_logistic",
+      "target_share": 0,
+      "threshold": null,
+      "contacts": 0,
+      "contact_rate": 0.0,
+      "validation_net": 0.0
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.01,
+      "threshold": 0.030070029693107292,
+      "contacts": 20220,
+      "contact_rate": 0.010000029673678556,
+      "validation_net": 0.0005443898149543104
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.025,
+      "threshold": 0.009904064156569867,
+      "contacts": 50550,
+      "contact_rate": 0.02500007418419639,
+      "validation_net": 0.0008134915034211814
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.05,
+      "threshold": 0.004057010254071758,
+      "contacts": 101100,
+      "contact_rate": 0.05000014836839278,
+      "validation_net": 0.0008781868281973223
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.1,
+      "threshold": 0.0016049424448836473,
+      "contacts": 202200,
+      "contact_rate": 0.10000029673678557,
+      "validation_net": 0.0009583395874713861
+    },
+    {
+      "family": "control_logistic",
+      "target_share": 0.15,
+      "threshold": 0.0008290438542940262,
+      "contacts": 303299,
+      "contact_rate": 0.14999995054386908,
+      "validation_net": 0.0009486569630181008
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0,
+      "threshold": null,
+      "contacts": 0,
+      "contact_rate": 0.0,
+      "validation_net": 0.0
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.01,
+      "threshold": 0.01568114156371832,
+      "contacts": 20220,
+      "contact_rate": 0.010000029673678556,
+      "validation_net": 0.0006192621234908561
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.025,
+      "threshold": 0.006072881584069039,
+      "contacts": 50550,
+      "contact_rate": 0.02500007418419639,
+      "validation_net": 0.0007982054415091981
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.05,
+      "threshold": 0.0027463972658294715,
+      "contacts": 101100,
+      "contact_rate": 0.05000014836839278,
+      "validation_net": 0.0008856050661026757
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.1,
+      "threshold": 0.0011659091974614998,
+      "contacts": 202200,
+      "contact_rate": 0.10000029673678557,
+      "validation_net": 0.0009300886852942989
+    },
+    {
+      "family": "t_logistic",
+      "target_share": 0.15,
+      "threshold": 0.0007180910323631273,
+      "contacts": 303299,
+      "contact_rate": 0.14999995054386908,
+      "validation_net": 0.0009126762227309861
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0,
+      "threshold": null,
+      "contacts": 0,
+      "contact_rate": 0.0,
+      "validation_net": 0.0
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.01,
+      "threshold": 0.019289188086986542,
+      "contacts": 20220,
+      "contact_rate": 0.010000029673678556,
+      "validation_net": 0.0005525469961410603
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.025,
+      "threshold": 0.009144212119281292,
+      "contacts": 50550,
+      "contact_rate": 0.02500007418419639,
+      "validation_net": 0.0007493538199186342
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.05,
+      "threshold": 0.005072352476418018,
+      "contacts": 101100,
+      "contact_rate": 0.05000014836839278,
+      "validation_net": 0.000867322615790199
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.1,
+      "threshold": 0.00285107153467834,
+      "contacts": 202200,
+      "contact_rate": 0.10000029673678557,
+      "validation_net": 0.0009238916526372086
+    },
+    {
+      "family": "dr_ridge",
+      "target_share": 0.15,
+      "threshold": 0.001821790006943047,
+      "contacts": 303299,
+      "contact_rate": 0.14999995054386908,
+      "validation_net": 0.0009072676062678385
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0,
+      "threshold": null,
+      "contacts": 0,
+      "contact_rate": 0.0,
+      "validation_net": 0.0
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.01,
+      "threshold": 0.01626517810109622,
+      "contacts": 20220,
+      "contact_rate": 0.010000029673678556,
+      "validation_net": 0.0006417873630225225
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.025,
+      "threshold": 0.0062197281975721695,
+      "contacts": 50550,
+      "contact_rate": 0.02500007418419639,
+      "validation_net": 0.0008515783175438748
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.05,
+      "threshold": 0.002584879949310888,
+      "contacts": 101100,
+      "contact_rate": 0.05000014836839278,
+      "validation_net": 0.000910683013025318
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.1,
+      "threshold": 0.0009470923169361994,
+      "contacts": 202200,
+      "contact_rate": 0.10000029673678557,
+      "validation_net": 0.0009617910079507538
+    },
+    {
+      "family": "s_catboost",
+      "target_share": 0.15,
+      "threshold": 0.0005277778268883141,
+      "contacts": 303299,
+      "contact_rate": 0.14999995054386908,
+      "validation_net": 0.0009741014290355619
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0,
+      "threshold": null,
+      "contacts": 0,
+      "contact_rate": 0.0,
+      "validation_net": 0.0
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.01,
+      "threshold": 0.020198443423898302,
+      "contacts": 20220,
+      "contact_rate": 0.010000029673678556,
+      "validation_net": 0.0005502312204717788
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.025,
+      "threshold": 0.007958469345128793,
+      "contacts": 50550,
+      "contact_rate": 0.02500007418419639,
+      "validation_net": 0.000782370847670846
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.05,
+      "threshold": 0.0034034535258828107,
+      "contacts": 101100,
+      "contact_rate": 0.05000014836839278,
+      "validation_net": 0.0008859661392198958
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.1,
+      "threshold": 0.0012303764974502531,
+      "contacts": 202200,
+      "contact_rate": 0.10000029673678557,
+      "validation_net": 0.0008807627411461859
+    },
+    {
+      "family": "t_catboost",
+      "target_share": 0.15,
+      "threshold": 0.000593484807866444,
+      "contacts": 303299,
+      "contact_rate": 0.14999995054386908,
+      "validation_net": 0.0009047257908320592
+    },
+    {
+      "family": "s_catboost_deep",
+      "target_share": 0,
+      "threshold": null,
+      "contacts": 0,
+      "contact_rate": 0.0,
+      "validation_net": 0.0
+    },
+    {
+      "family": "s_catboost_deep",
+      "target_share": 0.01,
+      "threshold": 0.018144507790790337,
+      "contacts": 20220,
+      "contact_rate": 0.010000029673678556,
+      "validation_net": 0.0006334758580063754
+    },
+    {
+      "family": "s_catboost_deep",
+      "target_share": 0.025,
+      "threshold": 0.00704095613207542,
+      "contacts": 50550,
+      "contact_rate": 0.02500007418419639,
+      "validation_net": 0.000844824354436938
+    },
+    {
+      "family": "s_catboost_deep",
+      "target_share": 0.05,
+      "threshold": 0.003004317756807415,
+      "contacts": 101100,
+      "contact_rate": 0.05000014836839278,
+      "validation_net": 0.0008949780065600904
+    },
+    {
+      "family": "s_catboost_deep",
+      "target_share": 0.1,
+      "threshold": 0.0011249668594335094,
+      "contacts": 202200,
+      "contact_rate": 0.10000029673678557,
+      "validation_net": 0.0009629543417629931
+    },
+    {
+      "family": "s_catboost_deep",
+      "target_share": 0.15,
+      "threshold": 0.0006488398404249371,
+      "contacts": 303283,
+      "contact_rate": 0.14999203756292057,
+      "validation_net": 0.0009645959222307749
+    },
+    {
+      "family": "t_catboost_deep",
+      "target_share": 0,
+      "threshold": null,
+      "contacts": 0,
+      "contact_rate": 0.0,
+      "validation_net": 0.0
+    },
+    {
+      "family": "t_catboost_deep",
+      "target_share": 0.01,
+      "threshold": 0.02242101420434166,
+      "contacts": 20220,
+      "contact_rate": 0.010000029673678556,
+      "validation_net": 0.0005386557537854119
+    },
+    {
+      "family": "t_catboost_deep",
+      "target_share": 0.025,
+      "threshold": 0.007907555095599917,
+      "contacts": 50550,
+      "contact_rate": 0.02500007418419639,
+      "validation_net": 0.0007499325342788742
+    },
+    {
+      "family": "t_catboost_deep",
+      "target_share": 0.05,
+      "threshold": 0.0030182229945297095,
+      "contacts": 101100,
+      "contact_rate": 0.05000014836839278,
+      "validation_net": 0.0008277277326708412
+    },
+    {
+      "family": "t_catboost_deep",
+      "target_share": 0.1,
+      "threshold": 0.0011209415403010585,
+      "contacts": 202200,
+      "contact_rate": 0.10000029673678557,
+      "validation_net": 0.000841796504413775
+    },
+    {
+      "family": "t_catboost_deep",
+      "target_share": 0.15,
+      "threshold": 0.0005604860135073545,
+      "contacts": 303299,
+      "contact_rate": 0.14999995054386908,
+      "validation_net": 0.0008461703381007321
+    },
+    {
+      "family": "r_catboost",
+      "target_share": 0,
+      "threshold": null,
+      "contacts": 0,
+      "contact_rate": 0.0,
+      "validation_net": 0.0
+    },
+    {
+      "family": "r_catboost",
+      "target_share": 0.01,
+      "threshold": 0.018778411063947977,
+      "contacts": 20220,
+      "contact_rate": 0.010000029673678556,
+      "validation_net": 0.000605806622735408
+    },
+    {
+      "family": "r_catboost",
+      "target_share": 0.025,
+      "threshold": 0.007061405493199603,
+      "contacts": 50550,
+      "contact_rate": 0.02500007418419639,
+      "validation_net": 0.0007852930267025202
+    },
+    {
+      "family": "r_catboost",
+      "target_share": 0.05,
+      "threshold": 0.0032519913870819673,
+      "contacts": 101100,
+      "contact_rate": 0.05000014836839278,
+      "validation_net": 0.0008995650718495447
+    },
+    {
+      "family": "r_catboost",
+      "target_share": 0.1,
+      "threshold": 0.0014719184483211298,
+      "contacts": 202200,
+      "contact_rate": 0.10000029673678557,
+      "validation_net": 0.000925829558142314
+    },
+    {
+      "family": "r_catboost",
+      "target_share": 0.15,
+      "threshold": 0.0008533838021077768,
+      "contacts": 303299,
+      "contact_rate": 0.14999995054386908,
+      "validation_net": 0.0009068595536697907
+    },
+    {
+      "family": "x_catboost",
+      "target_share": 0,
+      "threshold": null,
+      "contacts": 0,
+      "contact_rate": 0.0,
+      "validation_net": 0.0
+    },
+    {
+      "family": "x_catboost",
+      "target_share": 0.01,
+      "threshold": 0.018789904132790546,
+      "contacts": 20220,
+      "contact_rate": 0.010000029673678556,
+      "validation_net": 0.0006203675858670711
+    },
+    {
+      "family": "x_catboost",
+      "target_share": 0.025,
+      "threshold": 0.006999712978594049,
+      "contacts": 50550,
+      "contact_rate": 0.02500007418419639,
+      "validation_net": 0.0008093867000985937
+    },
+    {
+      "family": "x_catboost",
+      "target_share": 0.05,
+      "threshold": 0.0031884149953540033,
+      "contacts": 101100,
+      "contact_rate": 0.05000014836839278,
+      "validation_net": 0.0008978393616098609
+    },
+    {
+      "family": "x_catboost",
+      "target_share": 0.1,
+      "threshold": 0.001384129900738366,
+      "contacts": 202200,
+      "contact_rate": 0.10000029673678557,
+      "validation_net": 0.0009421548124710106
+    },
+    {
+      "family": "x_catboost",
+      "target_share": 0.15,
+      "threshold": 0.0007435978568655698,
+      "contacts": 303299,
+      "contact_rate": 0.14999995054386908,
+      "validation_net": 0.0009251365580046687
+    }
+  ],
+  "data_manifest": {
+    "dataset": "criteo_uplift_v2.1_expanded",
+    "raw_sha256": "2716e1bf0fd157a93b5bf86924d9088419dfbac2022c6cd90030220634f616dc",
+    "raw_rows": 13979592,
+    "role_counts": {
+      "train": 5257767,
+      "validation": 2021994,
+      "confirmation": 3557419,
+      "quarantined": 3142412
+    },
+    "original_role_counts": {
+      "train": 2098237,
+      "validation": 838977,
+      "confirmation": 3142412,
+      "excluded": 7899966
+    },
+    "previous_manifest_sha256": "39f3f47741b7de4358c365cdf66a5d968ffb0f461e1fb033bd52b25184a0247d",
+    "pandas": "2.3.3",
+    "numpy": "2.5.5",
+    "role_unit_id_sha256": {
+      "train": "6dfa0a03bf8ebe07b11d2c405da76e545159219ee452b4d7ef1a6045802949d3",
+      "validation": "035cff3ad16c414dc8e5cfefc5227e36a3800ea740736d8a1d7bee480cf55863",
+      "confirmation": "f7f3edf3cebcf1590fdb6b453cc6e49c4dc3d80b2812e50186b066dff89aa78d"
+    },
+    "role_file_sha256": {
+      "train": "6425108e7fca9ef1900fcdcdebdada05eb4585b0e4df3f9da794eb23cc262ed3",
+      "validation": "cceb15d3d6e3dca62597d5eafbd38c17d14dc82c394e5035f041e9bada08d969",
+      "confirmation": "e55b49ee7626363ca473039c73ad09c509a3467a7cfa1ade348eb2ffe81b0ea8"
+    },
+    "source_sha256": "2f8eebd03e31078fa5e738c13fc3c84624dbc45c7b2e4c9ed4144e275f1b581c",
+    "protocol_sha256": "774880952e1ffe785f1d64940614c1895a532925987902278e77efe8598e415a",
+    "confirmation_outcomes_inspected": false
+  },
+  "assignment_audit": {
+    "training_only": true,
+    "n": 500000,
+    "auc": 0.5068256796785477,
+    "flag": false,
+    "note": "Predictability diagnostic; passing does not establish exchangeability."
+  },
+  "training": {
+    "rows": 5257767,
+    "validation_rows": 2021994,
+    "training_propensity_working": 0.849991260548442,
+    "fit_seconds": {
+      "linear_arm_models": 5.165581102999997,
+      "dr_ridge_crossfit": 12.726533882999998,
+      "s_catboost": 47.295863520000005,
+      "t_catboost": 53.863303632
+    },
+    "device": "GPU",
+    "extra_fit_seconds": {
+      "s_catboost_deep": 154.385872166,
+      "t_catboost_deep": 167.189653648,
+      "r_catboost_with_crossfit": 90.220056537,
+      "x_catboost": 63.38526452799999
+    }
+  },
+  "environment": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "catboost": "1.2.10",
+    "pyarrow": "20.0.0"
+  },
+  "python": "3.12.16",
+  "source_sha256": "1b227ffd3fffa180f59ff7ed268cd8c793583724b45166cd6fb464af27090309",
+  "confirmation_opened": false,
+  "model_sha256": "a1e1ef5f98439b602ce119a56ac1745203ed986e715b5e51c77ac6410ae78bed",
+  "dependency_sha256": {
+    "criteo_expanded.py": "1b227ffd3fffa180f59ff7ed268cd8c793583724b45166cd6fb464af27090309",
+    "criteo_expanded_data.py": "2f8eebd03e31078fa5e738c13fc3c84624dbc45c7b2e4c9ed4144e275f1b581c",
+    "criteo_data.py": "3b58d0299a17695455eaf78b293609fd609e450e1469f343d512b12bedb738e6",
+    "cost_aware_benchmark.py": "585db25f5252ebcc6d1fe87a21a9d068f1132525b688a0503380358a9d352753",
+    "frozen_policy.py": "16a6d984cc52a5ba8c335178bba0ea2ac8efbf2f043ee43fefe74c4df7abee0f"
+  },
+  "source_commit": "ee1d0be42ea74a11fdaf96d3fe3fc52f54298792",
+  "protocol": "docs/CRITEO_EXPANDED_PROTOCOL.md"
+}

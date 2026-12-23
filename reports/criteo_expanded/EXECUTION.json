@@ -1,0 +1,19 @@
+{
+  "training_source_commit": "ee1d0be42ea74a11fdaf96d3fe3fc52f54298792",
+  "backend": "Modal L4, 4 CPU, 16 GiB RAM",
+  "attempts": [
+    {
+      "stage": "worker_initialization",
+      "status": "driver referenced a local-only metadata path; failed before fitting"
+    },
+    {
+      "stage": "complete_training",
+      "status": "driver corrected; all nine declared recipes completed; durable artifacts saved"
+    }
+  ],
+  "scientific_recipes_changed": false,
+  "confirmation_outcomes_inspected": false,
+  "original_confirmation_quarantined": 3142412,
+  "fresh_confirmation_rows": 3557419,
+  "validation_interoperability": "INTEROPERABILITY.json"
+}

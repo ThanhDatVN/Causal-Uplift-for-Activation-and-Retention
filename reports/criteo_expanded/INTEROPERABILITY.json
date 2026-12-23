@@ -1,0 +1,29 @@
+{
+  "selection_sha256": "c8eb749eacddcb221ed91cda5f4b9dde2ceb0b111a8d025bc8a4ee69a3ff5e41",
+  "source_sha256": "b7adea1f3e0b45ade1b0bc638ff05fd1f69543e63dfcfebaf3f04e7182db19ec",
+  "confirmation_read": false,
+  "checks": {
+    "challenger": {
+      "family": "s_catboost",
+      "contacts": 303299,
+      "validation_net": 0.0009741014290355619,
+      "matches": true
+    },
+    "reference": {
+      "family": "control_logistic",
+      "contacts": 202200,
+      "validation_net": 0.0009583395874713861,
+      "matches": true
+    }
+  },
+  "python": "3.12.16",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "catboost": "1.2.10",
+    "pyarrow": "26.0.1",
+    "joblib": "1.6.0"
+  }
+}

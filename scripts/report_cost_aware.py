@@ -22,6 +22,10 @@ NAMES = {
     "dr_ridge": "DR-Ridge",
     "s_catboost": "S-CatBoost",
     "t_catboost": "T-CatBoost",
+    "s_catboost_deep": "S-CatBoost deep",
+    "t_catboost_deep": "T-CatBoost deep",
+    "r_catboost": "R-CatBoost",
+    "x_catboost": "X-CatBoost",
 }
 
 
@@ -74,6 +78,8 @@ def main() -> None:
     fig, ax = plt.subplots(figsize=(8.5, 4.8), layout="constrained")
     for family, label in NAMES.items():
         points = fixed[fixed.family == family].sort_values("cost_ratio")
+        if points.empty:
+            continue
         ax.plot(points.cost_ratio * 100, points.net_per_1000, marker="o", markersize=4, label=label)
     ax.axhline(0, color="#777777", lw=0.9, ls="--", label="No contact")
     ax.axvline(primary_cost * 100, color="#777777", lw=0.8, ls=":")
@@ -82,7 +88,7 @@ def main() -> None:
         ylabel="Net conversion-equivalent / 1,000 eligible",
         title="Frozen thresholds: descriptive cost sensitivity",
     )
-    ax.legend(frameon=False, ncol=2, fontsize=9)
+    ax.legend(frameon=False, ncol=3 if len(summary) > 5 else 2, fontsize=8.5)
     ax.grid(alpha=0.15)
     fig.savefig(args.output / "cost_frontier.png", dpi=180)
     plt.close(fig)
@@ -115,8 +121,20 @@ def main() -> None:
     challenger, reference = selection["challenger"], selection["reference"]
     count = result["confirmation_units"]
     selected = contrasts["reference"]
+    expanded = selection["study"] == "criteo_expanded_v1"
+    protocol = "CRITEO_EXPANDED_PROTOCOL.md" if expanded else "FROZEN_POLICY_PROTOCOL.md"
+    runner = "EXPANDED.md" if expanded else "COST_AWARE.md"
+    bundle_dir = "criteo_expanded_v1" if expanded else "criteo_cost_aware_v1"
+    commit = selection.get("source_commit", "381106be4f083a563380cc1b7581a8925d535bf4")
+    source_note = (
+        f"Training/confirmation source: [commit {commit[:7]}](https://github.com/ThanhDatVN/Causal-Uplift-for-Activation-and-Retention/tree/{commit})."
+        if len(commit) == 40 and all(c in "0123456789abcdef" for c in commit)
+        else "The source commit was not recorded; source-file digests are in the selection record."
+    )
     lines = [
-        "# Criteo: cost-aware policy confirmation",
+        "# Criteo: expanded-data R/X confirmation"
+        if expanded
+        else "# Criteo: cost-aware policy confirmation",
         "",
         f"**Decision: `{result['status']}`.** Evaluated once on {count:,} confirmation rows after freezing the validation-selected rules.",
         "",
@@ -185,16 +203,27 @@ def main() -> None:
         "- [Frozen selection and training environment](SELECTION.json)",
         "- [Confirmation result](RESULT.json), [opening record](OPENED.json)",
         "- [Validation grid](validation_grid.csv), [policy summary](policy_summary.csv), [cost scenarios](cost_scenarios.csv)",
-        "- [Protocol](../../docs/FROZEN_POLICY_PROTOCOL.md), [runner and CSV scoring](../../kaggle/COST_AWARE.md)",
-        "- [Execution history](EXECUTION.json), [original selection before artifact-transfer recovery](ORIGINAL_SELECTION.json)",
+        f"- [Protocol](../../docs/{protocol}), [runner and CSV scoring](../../kaggle/{runner})",
         "- [Secondary visit readout](SECONDARY_VISIT.json), [evaluation environment and interoperability](EVALUATION_ENVIRONMENT.json)",
-        "- [CPU-ready bundle and example](../../artifacts/benchmarks/criteo_cost_aware_v1/MODEL_CARD.md)",
+        f"- [CPU-ready bundle and example](../../artifacts/benchmarks/{bundle_dir}/MODEL_CARD.md)",
         "",
-        "The original training finished before an artifact-transfer connection failure. A recovery fit preserved both primary rule dictionaries exactly before confirmation; GPU tree fits can vary. The training/confirmation source is [commit 381106b](https://github.com/ThanhDatVN/Causal-Uplift-for-Activation-and-Retention/tree/381106be4f083a563380cc1b7581a8925d535bf4). Later CSV scoring changes retain the reference according to NO_PROMOTION and do not change the historical confirmation.",
+        source_note + " GPU tree fits can vary; exact replay uses the frozen model digest. CSV scoring follows the recorded confirmation decision.",
         "",
         "Source: [Criteo Uplift v2.1](https://huggingface.co/datasets/criteo/criteo-uplift), CC-BY-NC-SA-4.0; Diemert et al., *A Large Scale Benchmark for Uplift Modeling*, AdKDD 2018.",
         "",
     ]
+    if (args.output / "EXECUTION.json").exists():
+        lines += ["[Execution history](EXECUTION.json)", ""]
+    if (args.output / "ORIGINAL_SELECTION.json").exists():
+        lines += [
+            "The original training completed before an artifact-transfer failure. The recovery fit preserved both primary rule dictionaries exactly before confirmation. [Original selection](ORIGINAL_SELECTION.json).",
+            "",
+        ]
+    if expanded:
+        lines += [
+            "The first study's 3,142,412 confirmation rows remain quarantined. Fresh confirmation includes only groups excluded from every original training, validation and confirmation role. Expanded development preserves the original train/validation groups and adds separate previously unused groups.",
+            "",
+        ]
     (args.output / "REPORT.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
     manifest = {
         "created_at_utc": datetime.now(UTC).isoformat(),

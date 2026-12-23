@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite this repository when using its software or experiment artifacts."
+title: "Causal Uplift for Activation and Retention"
+authors:
+  - family-names: "ThanhDatVN"
+repository-code: "https://github.com/ThanhDatVN/Causal-Uplift-for-Activation-and-Retention"
+url: "https://github.com/ThanhDatVN/Causal-Uplift-for-Activation-and-Retention"
+keywords:
+  - causal inference
+  - uplift modeling
+  - policy evaluation
+  - customer retention
+  - reproducible research

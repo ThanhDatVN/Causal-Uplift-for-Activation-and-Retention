@@ -3,6 +3,7 @@
 | Study | Runner | Inputs | Output |
 |---|---|---|---|
 | Criteo cost-aware policies | [GPU kit](COST_AWARE.md) | Feature-group-isolated train and validation; confirmation excluded | Frozen model bundle, validation selection, training times and environment |
+| Expanded Criteo R/X | [Expanded GPU kit](EXPANDED.md) | Expanded development; original confirmation quarantined | Nine recipes and a fresh confirmation decision |
 | Lenta nested learner comparison | `full_lenta_cpu.ipynb`, `run_learner.py` | Pinned Lenta development; original confirmation excluded | Three outer-fold comparisons and provenance manifest |
 
 Both kits use private inputs and private notebooks/scripts. Authentication stays in the local Kaggle CLI configuration or environment. Credentials are excluded from the input bundles.

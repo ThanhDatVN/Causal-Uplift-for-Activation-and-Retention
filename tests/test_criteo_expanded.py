@@ -9,6 +9,24 @@ from telco_churn.criteo_data import FEATURES, sha256
 from telco_churn.criteo_expanded_data import expanded_roles
 
 
+def test_x_learner_weighting_favors_control_imputation_when_treatment_is_large():
+    class Constant:
+        def __init__(self, value):
+            self.value = value
+
+        def predict(self, frame):
+            return np.full(len(frame), self.value)
+
+    bundle = {
+        "working_propensity": 0.8,
+        "expanded_models": {"x_catboost": [{0: Constant(-0.2), 1: Constant(0.4)}]},
+    }
+    features = pd.DataFrame(np.zeros((3, 12), dtype="float32"), columns=FEATURES)
+    scores = expanded.predict_scores(bundle, features, families=("x_catboost",))
+    assert set(scores) == {"x_catboost"}
+    np.testing.assert_allclose(scores["x_catboost"], -0.08, atol=1e-15)
+
+
 def test_fresh_confirmation_excludes_every_previously_used_role():
     frame = pd.DataFrame(np.random.default_rng(61).normal(size=(10000, 12)), columns=FEATURES)
     roles, groups, original = expanded_roles(frame)
